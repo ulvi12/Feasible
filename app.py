@@ -118,11 +118,18 @@ async def guarded(work, ctx: RunContext, stream: bool = False):
     task = asyncio.create_task(execute(work, ctx))
 
     async def lines():
+        getter = None
         while True:
-            getter = asyncio.create_task(queue.get())
-            done, _ = await asyncio.wait({getter, task}, return_when=asyncio.FIRST_COMPLETED)
+            getter = getter or asyncio.create_task(queue.get())
+            # A model can think for 30+ seconds without an event. Proxies and load balancers drop connections that
+            # go quiet that long, so send a tiny keep-alive line every 10 seconds; the page ignores it.
+            done, _ = await asyncio.wait({getter, task}, timeout=10, return_when=asyncio.FIRST_COMPLETED)
+            if not done:
+                yield '{"type":"ping"}\n'
+                continue
             if getter in done:
                 yield json.dumps(getter.result(), default=str) + "\n"
+                getter = None
                 continue
             getter.cancel()
             break

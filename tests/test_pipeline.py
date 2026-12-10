@@ -1,4 +1,5 @@
 """End-to-end pipeline with a scripted stand-in for Gemini (no network)."""
+import asyncio
 import copy
 import json
 from pathlib import Path
@@ -466,3 +467,25 @@ def test_a_slightly_worse_plan_is_not_called_a_tie():
     check = {"reported": 30, "broken": [], "structural": False, "status": "optimal", "objective": 488.1}
     v = agents.compare_verdict({"status": "optimal", "objective": 486.65, "sense": "minimize"}, said, check)
     assert v["kind"] == "worse" and "488.1" in v["text"] and "486.65" in v["text"]
+
+
+def test_stream_sends_keep_alive_lines_while_a_model_thinks(monkeypatch, client):
+    # A silent 30-second reviewer call must not let proxies drop the connection.
+    import app as app_module
+
+    async def slow():
+        await asyncio.sleep(0.25)
+        return {"action": "ok"}
+    monkeypatch.setattr(app_module.asyncio, "wait", _fast_wait(asyncio.wait))
+
+    async def run():
+        resp = await app_module.guarded(slow(), app_module.RunContext(), stream=True)
+        return [line async for line in resp.body_iterator]
+    lines = asyncio.run(run())
+    assert any('"ping"' in line for line in lines) and '"result"' in lines[-1]
+
+
+def _fast_wait(real):
+    async def wait(aws, timeout=None, return_when=asyncio.ALL_COMPLETED):
+        return await real(aws, timeout=0.05 if timeout else None, return_when=return_when)
+    return wait

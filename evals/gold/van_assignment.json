@@ -1,0 +1,172 @@
+{
+ "title": "Minimize delivery cost",
+ "sets": [
+  {
+   "name": "V",
+   "elements": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  {
+   "name": "N",
+   "elements": [
+    "North",
+    "South",
+    "East",
+    "West",
+    "Downtown"
+   ]
+  }
+ ],
+ "params": [
+  {
+   "name": "cap",
+   "index": [
+    "V"
+   ],
+   "entries": [
+    {
+     "key": [
+      "A"
+     ],
+     "value": 45
+    },
+    {
+     "key": [
+      "B"
+     ],
+     "value": 40
+    },
+    {
+     "key": [
+      "C"
+     ],
+     "value": 35
+    }
+   ],
+   "default": null
+  },
+  {
+   "name": "stops",
+   "index": [
+    "N"
+   ],
+   "entries": [
+    {
+     "key": [
+      "North"
+     ],
+     "value": 18
+    },
+    {
+     "key": [
+      "South"
+     ],
+     "value": 22
+    },
+    {
+     "key": [
+      "East"
+     ],
+     "value": 15
+    },
+    {
+     "key": [
+      "West"
+     ],
+     "value": 20
+    },
+    {
+     "key": [
+      "Downtown"
+     ],
+     "value": 25
+    }
+   ],
+   "default": null
+  },
+  {
+   "name": "rate",
+   "index": [
+    "V"
+   ],
+   "entries": [
+    {
+     "key": [
+      "A"
+     ],
+     "value": 2.1
+    },
+    {
+     "key": [
+      "B"
+     ],
+     "value": 1.8
+    },
+    {
+     "key": [
+      "C"
+     ],
+     "value": 2.4
+    }
+   ],
+   "default": null
+  }
+ ],
+ "variables": [
+  {
+   "name": "a",
+   "index": [
+    "V",
+    "N"
+   ],
+   "type": "binary",
+   "lower": 0,
+   "upper": null,
+   "meaning": "van v covers n"
+  },
+  {
+   "name": "used",
+   "index": [
+    "V"
+   ],
+   "type": "binary",
+   "lower": 0,
+   "upper": null,
+   "meaning": "van v goes out"
+  }
+ ],
+ "constraints": [
+  {
+   "label": "Each neighborhood gets exactly one van",
+   "kind": "rule",
+   "source": "",
+   "forall": "for n in N",
+   "expr": "sum(a[v,n] for v in V) == 1"
+  },
+  {
+   "label": "Van capacity",
+   "kind": "rule",
+   "source": "",
+   "forall": "for v in V",
+   "expr": "sum(stops[n]*a[v,n] for n in N) <= cap[v]*used[v]"
+  },
+  {
+   "label": "Van C can't serve Downtown",
+   "kind": "rule",
+   "source": "",
+   "forall": "",
+   "expr": "a['C','Downtown'] == 0"
+  }
+ ],
+ "objective": {
+  "sense": "minimize",
+  "expr": "sum(rate[v]*stops[n]*a[v,n] for v in V for n in N) + 30*sum(used[v] for v in V)",
+  "label": "Minimize delivery cost"
+ },
+ "views": [],
+ "assumptions": [],
+ "unsupported": []
+}

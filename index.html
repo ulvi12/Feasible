@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feasible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Code+Pro:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<style>
+  :root {
+    --page: #ffffff; --side: #f2f4f7; --ink: #1c2230; --soft: #5a6375; --line: #dde1e8;
+    --blue: #2448c8; --blue-hover: #1b389f; --blue-tint: #e9eefc; --red: #b42318; --red-tint: #fdecea;
+    --sans: "Source Sans 3", system-ui, sans-serif;
+    --math: "Source Code Pro", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 400 17px/1.5 var(--sans); }
+  .katex { font-size: 1.02em; }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  header { height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid var(--line); }
+  .wordmark { font-weight: 700; font-size: 19px; letter-spacing: -0.2px; }
+  .plain { background: none; border: none; color: var(--soft); padding: 6px 8px; border-radius: 6px; }
+  .plain:hover { color: var(--ink); background: var(--side); }
+
+  main { display: grid; grid-template-columns: var(--chat-w, 480px) 9px 1fr; height: calc(100% - 56px); }
+  #splitter { cursor: col-resize; position: relative; background: var(--page); touch-action: none; }
+  #splitter::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--line); transition: background .12s, width .12s; }
+  #splitter:hover::before, #splitter.dragging::before, #splitter:focus-visible::before { width: 3px; background: var(--blue); }
+  #splitter:focus-visible { outline: none; }
+  body.resizing { cursor: col-resize; user-select: none; }
+
+  /* Conversation */
+  #chat { background: var(--side); display: flex; flex-direction: column; min-height: 0; }
+  #log { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .msg { max-width: 100%; }
+  .msg.user { align-self: flex-end; background: var(--ink); color: #fff; padding: 9px 13px; border-radius: 14px 14px 4px 14px; white-space: pre-wrap; max-width: 88%; }
+  .msg.assistant { color: var(--ink); }
+  .msg.assistant p { margin: 0 0 6px; } .msg.assistant p:last-child { margin: 0; }
+  .msg.assistant ul { margin: 4px 0; padding-left: 20px; }
+  .msg.error { color: var(--red); }
+  .working { color: var(--soft); font-size: 15px; }
+  /* Live work view in the main panel */
+  #work { position: relative; }
+  #live { position: sticky; top: 0; z-index: 3; background: rgba(255, 255, 255, .94); border-bottom: 1px solid var(--line); backdrop-filter: saturate(1.2); }
+  .live-inner { max-width: 760px; padding: 28px 40px 24px; }
+  .live-title { font-size: 26px; font-weight: 700; letter-spacing: -0.3px; margin: 0 0 12px; }
+  .bar { height: 3px; background: var(--blue-tint); border-radius: 2px; overflow: hidden; margin-bottom: 18px; position: relative; }
+  .bar::after { content: ""; position: absolute; top: 0; bottom: 0; width: 30%; background: var(--blue); border-radius: 2px; animation: slide 1.3s ease-in-out infinite; }
+  @keyframes slide { from { left: -30%; } to { left: 100%; } }
+  .live-steps { list-style: none; margin: 0; padding: 0; font-size: 19px; line-height: 1.45; }
+  .live-steps li { padding: 5px 0; }
+  .live-steps li.done { color: var(--soft); }
+  .live-steps li.now { color: var(--ink); font-weight: 600; animation: rise .2s ease-out both; }
+  .live-steps .secs { color: var(--soft); font-weight: 400; margin-left: 10px; font-variant-numeric: tabular-nums; }
+  #work.is-working .doc { opacity: .3; pointer-events: none; transition: opacity .25s; }
+  #work.is-working .doc .empty { display: none; }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li { color: var(--soft); padding: 2px 0; }
+  .steps li:last-child { color: var(--ink); }
+  .steps li .secs { color: var(--soft); margin-left: 6px; font-variant-numeric: tabular-nums; }
+  #attachments:empty { display: none; }
+  #attachments { margin-bottom: 8px; }
+  .att { display: flex; align-items: baseline; gap: 10px; padding: 4px 2px; }
+  .att-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .att-meta { color: var(--soft); white-space: nowrap; }
+  .att .plain { margin-left: auto; padding: 2px 6px; }
+  .msg .attached { display: block; margin-top: 6px; font-size: 14px; opacity: .8; }
+  .composer { padding: 12px 16px 16px; border-top: 1px solid var(--line); position: relative; }
+  .composer textarea { width: 100%; resize: none; height: 92px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; color: var(--ink); background: #fff; }
+  .composer textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+  .composer-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+  .send { background: var(--blue); color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-weight: 600; }
+  .send:hover { background: var(--blue-hover); }
+  .send:disabled, .solve:disabled { opacity: .45; cursor: default; }
+  #exampleMenu { position: absolute; bottom: 58px; left: 16px; right: 16px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(28, 34, 48, .12); padding: 6px; z-index: 5; }
+  #exampleMenu button { display: block; width: 100%; text-align: left; background: none; border: none; padding: 8px 10px; border-radius: 6px; color: var(--ink); }
+  #exampleMenu button:hover { background: var(--side); }
+  #exampleMenu small { display: block; color: var(--soft); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Workspace */
+  #work { overflow-y: auto; }
+  .doc { max-width: 760px; padding: 36px 40px 64px; }
+  .empty h1 { font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -0.4px; margin: 8vh 0 12px; max-width: 22ch; }
+  .empty p { color: var(--soft); max-width: 52ch; margin: 0 0 24px; }
+
+  h1.title { font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.3px; margin: 0 0 16px; }
+  .title-row { margin-bottom: 18px; }
+  .title-row h1.title { margin: 0 0 8px; }
+  .toggle-math { border: 1px solid var(--line) !important; margin-left: -1px; }
+  .toggle-math[aria-pressed="true"] { color: var(--ink); background: var(--side); }
+  .doc.wide { max-width: 1180px; }
+  .rule .row, .goal.row { display: grid; grid-template-columns: 1fr; align-items: center; column-gap: 32px; }
+  .doc.wide .rule .row, .doc.wide .goal.row { grid-template-columns: minmax(240px, 2fr) 3fr; }
+  .rule .row > button, .rule .static { width: 100%; display: flex; gap: 12px; align-items: baseline; background: none; border: none; padding: 11px 0; text-align: left; color: var(--ink); }
+  .rule .row > button:hover .rule-label { color: var(--blue); }
+  .rule .kind { color: var(--soft); }
+  .rule .f, .goal .f { overflow-x: auto; padding: 6px 0; }
+  .doc.wide .rule.conflict .f { color: var(--red); }
+  .legend { background: var(--side); border-radius: 8px; padding: 14px 18px; margin-bottom: 18px;
+            display: grid; grid-template-columns: fit-content(58%) 1fr; gap: 9px 36px; align-items: baseline; }
+  .legend .sym { min-width: 0; line-height: 1.6; }
+  .legend .sym .katex { white-space: nowrap; }
+  .legend .means { color: var(--soft); font-size: 16px; }
+  .legend .gap { display: inline-block; width: 16px; }
+  .raw { font: 14px var(--math); }
+  h2 { font-size: 15px; font-weight: 700; margin: 32px 0 8px; }
+  .rules { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .rule { border-bottom: 1px solid var(--line); }
+
+  .rule .caret { color: var(--soft); font-size: 12px; width: 12px; flex: none; transition: transform .15s; }
+  .rule.open .caret { transform: rotate(90deg); }
+  .rule .rule-label { flex: 1; }
+  .rule .flag { color: var(--red); font-size: 14px; font-weight: 600; }
+  .rule.conflict .rule-label { color: var(--red); }
+  .rule .detail { display: none; padding: 0 0 12px 24px; }
+  .rule.open .detail { display: block; }
+  .detail q { display: block; color: var(--soft); margin-bottom: 6px; }
+  .math { font: 14px/1.5 var(--math); white-space: pre-wrap; word-break: break-word; color: var(--ink); background: var(--side); padding: 8px 10px; border-radius: 6px; }
+  .goal { margin: 16px 0 0; }
+  .goal.row > div:first-child { padding: 4px 0 4px 24px; }
+  .goal b { font-weight: 700; }
+  details.helpers { margin-top: 12px; color: var(--soft); }
+  details summary { cursor: pointer; width: fit-content; }
+  details summary:hover { color: var(--ink); }
+  details.helpers .rules { margin-top: 8px; }
+  .tag { color: var(--blue); font-size: 14px; font-weight: 600; margin-left: 8px; }
+  button.who { border: none; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; line-height: inherit; }
+  button.who.pin:hover:not(:disabled) { text-decoration: line-through; box-shadow: 0 0 0 1px currentColor; }
+  button.who.pin:disabled { cursor: default; }
+  .hint { color: var(--soft); font-size: 15px; margin: 2px 0 6px; }
+  .unpin { margin-left: auto; padding: 0 6px; }
+  .rule.removed .rule-label { text-decoration: line-through; color: var(--soft); }
+  .who.added { box-shadow: 0 0 0 2px currentColor; }
+  .who.gone { background: none !important; color: var(--soft) !important; text-decoration: line-through; box-shadow: inset 0 0 0 1px var(--line); }
+  .was { color: var(--soft); font-size: 14px; margin-left: 6px; font-weight: 400; }
+  .changes { margin: 4px 0 12px; color: var(--soft); }
+  .changes b { color: var(--ink); }
+  details.data { margin-top: 14px; }
+  details.data .scroll { max-height: 320px; overflow: auto; margin-top: 6px; }
+  .notes { margin: 20px 0 0; padding: 0; list-style: none; }
+  .notes li { margin: 6px 0; color: var(--soft); }
+  .notes li.bad { color: var(--red); }
+  .actions { margin-top: 28px; display: flex; align-items: center; gap: 16px; }
+  .solve { background: var(--blue); color: #fff; border: none; border-radius: 8px; padding: 11px 22px; font-weight: 600; }
+  .solve:hover { background: var(--blue-hover); }
+
+  #result { margin: 0; }
+  .verdict { font-size: 24px; font-weight: 700; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.2px; }
+  .verdict.bad { color: var(--red); }
+  .measure { color: var(--soft); margin: 0 0 16px; }
+  .measure b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .summary p { margin: 0 0 10px; max-width: 64ch; }
+  .conflict-box { margin: 16px 0; }
+  .conflict-box ul { margin: 6px 0 0; padding-left: 20px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 700; font-size: 14px; color: var(--soft); }
+  td.num { text-align: right; padding-right: 0; } th.num { text-align: right; padding-right: 0; }
+  .who { display: inline-block; padding: 2px 9px; border-radius: 5px; margin: 0 4px 4px 0; font-size: 15px; font-weight: 600; }
+  .fixes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .fixes button { background: #fff; color: var(--blue); border: 1px solid var(--blue); border-radius: 8px; padding: 8px 14px; font-weight: 600; }
+  .fixes button:hover { background: var(--blue-tint); }
+  details.all { margin-top: 20px; }
+
+  details.activity { margin-top: 48px; color: var(--soft); font-size: 14px; }
+  .trace { margin-top: 10px; }
+  .trace td, .trace th { padding: 6px 12px 6px 0; font-size: 14px; color: var(--ink); }
+  .trace td:first-child { color: var(--soft); white-space: nowrap; }
+  .trace .bad { color: var(--red); }
+  .trace details { margin-top: 4px; }
+  .trace details div { background: var(--side); border-radius: 6px; padding: 8px 10px; margin-top: 4px; max-height: 240px; overflow-y: auto; }
+  .trace details p { margin: 0 0 6px; }
+
+  /* Plain-chatbot comparison */
+  .compare { scroll-margin-top: 170px; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .compare-btn { background: #fff; color: var(--ink); border: 1px solid var(--ink); border-radius: 8px; padding: 9px 16px; font-weight: 600; }
+  .compare-btn:hover { background: var(--side); }
+  .compare h2 { margin-top: 0; font-size: 18px; }
+  .scores { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 14px 0 16px; }
+  .score .label { color: var(--soft); font-size: 14px; }
+  .score .num { position: relative; display: inline-block; font-size: 30px; font-weight: 700; letter-spacing: -0.4px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .score.ours .num { color: var(--blue); }
+  .score.struck .num { color: var(--red); }
+  .score.struck .num::after { content: ""; position: absolute; left: -2px; right: -2px; top: 54%; height: 3px; background: var(--red); transform-origin: left; }
+  .score.dim .num { color: var(--soft); }
+  .verdict-box { border-radius: 8px; padding: 14px 18px; background: var(--side); }
+  .verdict-box.bad { background: var(--red-tint); }
+  .verdict-box .vtitle { margin: 0 0 6px; font-weight: 700; font-size: 17px; }
+  .verdict-box.bad .vtitle { color: var(--red); }
+  .verdict-box p { margin: 0; }
+  .problems { list-style: none; margin: 0; padding: 0; }
+  .problems li { padding: 7px 0; border-top: 1px solid rgba(180, 35, 24, .15); }
+  .problems li:first-child { border-top: none; padding-top: 2px; }
+  .problems li b { display: block; }
+  .problems li span { color: var(--ink); opacity: .75; }
+  table.side-by-side { max-width: 520px; }
+  td.differs { font-weight: 700; }
+  .fx-compare .score.struck .num::after { animation: strike .35s .6s ease-out both; }
+  .compare .why { margin: 0 0 8px; max-width: 62ch; }
+  .compare .why.bad { color: var(--red); font-weight: 600; }
+  .compare details { color: var(--soft); }
+  .compare details p { color: var(--ink); white-space: pre-wrap; max-width: 70ch; }
+
+  /* Motion: one-shot entrances that answer an action, never on re-render */
+  @keyframes wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes settle { 0% { opacity: 0; transform: scale(.97); } 70% { opacity: 1; transform: scale(1.01); } 100% { transform: scale(1); } }
+  @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+  @keyframes strike { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .fx #result { animation: wipe .45s cubic-bezier(.2,.7,.2,1) both; }
+  .fx .verdict { animation: settle .5s .15s cubic-bezier(.2,.7,.2,1) both; }
+  .fx .who.added { animation: pop .38s cubic-bezier(.3,1.4,.5,1) both; animation-delay: calc(.35s + var(--i, 0) * 40ms); }
+  .fx-diff .who.added { animation: pop .34s cubic-bezier(.3,1.4,.5,1) both; animation-delay: calc(var(--i, 0) * 35ms); }
+  .fx-diff .changes, .fx-diff .measure .was { animation: rise .25s ease-out both; }
+  .fx-compare .compare-body { animation: wipe .45s cubic-bezier(.2,.7,.2,1) both; }
+  .steps li:last-child { animation: rise .18s ease-out both; }
+  button:active:not(:disabled) { transform: scale(.97); }
+  .solve, .send, .fixes button, .compare-btn { transition: transform .08s ease-out, background .12s; }
+  /* Stage the focus: when rules clash, the rules that aren't involved step back. */
+  .doc.clash .rule:not(.conflict) { opacity: .45; transition: opacity .3s; }
+  .doc.clash .rule:not(.conflict):hover { opacity: 1; }
+
+  @media (max-width: 860px) {
+    main { grid-template-columns: 1fr; height: auto; }
+    #splitter { display: none; }
+    #chat { border-right: none; border-bottom: 1px solid var(--line); }
+    #log { max-height: 55vh; }
+    #log:empty { display: none; }
+    .doc { padding: 24px 20px 48px; }
+    .live-inner { padding: 20px; }
+    .doc.wide .rule .row, .doc.wide .goal.row { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+  /* model header + tabs */
+  header.model-head { height: auto; display: block; position: sticky; top: 0; z-index: 2; background: var(--page); margin: -36px -40px 28px; padding: 26px 40px 0; border-bottom: 1px solid var(--line); }
+  .head-row { display: flex; align-items: flex-start; gap: 20px; justify-content: space-between; }
+  .head-text { min-width: 0; }
+  .model-head h1.title { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -0.3px; }
+  .status { margin: 4px 0 0; color: var(--soft); }
+  .status.ok { color: var(--ink); font-weight: 600; }
+  .status.bad { color: var(--red); font-weight: 600; }
+  .model-head .solve { flex: none; }
+  .tabs { display: flex; gap: 4px; margin-top: 18px; }
+  .tab { background: none; border: none; padding: 9px 12px 11px; color: var(--soft); font-weight: 600; border-bottom: 3px solid transparent; margin-bottom: -1px; display: flex; gap: 8px; align-items: baseline; }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--blue); }
+  .tab .count { color: var(--soft); font-weight: 400; }
+  .badge { font-size: 13px; color: var(--blue); background: var(--blue-tint); border-radius: 4px; padding: 0 6px; }
+  .badge.bad { color: var(--red); background: var(--red-tint); }
+  .fx-tab .tabpanel { animation: rise .2s ease-out both; }
+  .panel-tools { display: flex; justify-content: flex-end; margin: -8px 0 10px; }
+  .check-first { background: var(--side); border-radius: 8px; padding: 14px 18px; margin-bottom: 24px; }
+  .check-first h2 { font-size: 16px; margin: 0 0 6px; }
+  .check-first ul { margin: 0; padding-left: 20px; }
+  .check-first li { margin: 4px 0; max-width: 68ch; }
+  .check-first li.bad { color: var(--red); }
+  .no-plan { color: var(--soft); padding: 24px 0; }
+  .link { background: none; border: none; color: var(--blue); padding: 0; font-weight: 600; }
+  .outdated .banner { background: var(--side); border-radius: 8px; padding: 10px 14px; margin: 0 0 18px; }
+  .outdated .dim { opacity: .45; filter: grayscale(.6); pointer-events: none; }
+  .data-table { margin-bottom: 28px; }
+  .data-table h2 { margin: 0; }
+  .activity-sum { margin: 0 0 8px; }
+  /* result */
+  .hero { display: flex; align-items: center; gap: 22px; margin: 0 0 20px; }
+  .hero-num { font-size: 56px; font-weight: 700; letter-spacing: -1.5px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--blue); }
+  .hero .verdict { margin: 0 0 2px; font-size: 22px; }
+  .hero .measure { margin: 0; }
+  .plan-table, .clash-list, .next { margin-top: 28px; }
+  .table-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .table-head h2, .clash-list h2, .next h2 { margin: 0 0 4px; font-size: 18px; }
+  .clash-list ul { margin: 4px 0 16px; padding-left: 20px; }
+  .clash-list li { color: var(--red); }
+  /* chatbot check */
+  .broken { margin: 6px 0 16px; padding-left: 20px; }
+  .broken li { margin: 4px 0; color: var(--red); }
+  .broken li b { color: var(--ink); }
+  .compare h3 { font-size: 16px; margin: 24px 0 4px; }
+  .side-by-side td.breach { background: var(--red-tint); color: var(--red); font-weight: 700; }
+  .who.hot { box-shadow: 0 0 0 2px var(--red); }
+  .grid-wrap { margin-top: 14px; overflow-x: auto; }
+  .pgrid { width: auto; min-width: 60%; background: var(--page); border-radius: 6px; }
+  .pgrid th, .pgrid td { padding: 6px 14px; font-size: 15px; }
+  .pgrid th small { display: block; font-weight: 400; color: var(--soft); font-size: 12px; }
+  .pgrid td.num, .pgrid th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  details.assumed { color: var(--soft); margin: 0 0 18px; }
+  details.assumed ul { margin: 6px 0 0; padding-left: 20px; color: var(--ink); }
+  .runs { border-top: 1px solid var(--line); }
+  details.run { border-bottom: 1px solid var(--line); }
+  details.run > summary { display: flex; gap: 12px; align-items: baseline; padding: 12px 0; cursor: pointer; list-style: none; }
+  details.run > summary::-webkit-details-marker { display: none; }
+  .run-n { color: var(--soft); font-variant-numeric: tabular-nums; width: 18px; }
+  .run-title { font-weight: 600; flex: 1; }
+  .run-meta { color: var(--soft); font-size: 14px; white-space: nowrap; }
+  details.run[open] > summary .run-title { color: var(--blue); }
+  details.run .trace { margin: 0 0 14px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="wordmark">Feasible</span>
+  <button class="plain" id="reset" type="button">New problem</button>
+</header>
+<main>
+  <section id="chat" aria-label="Conversation">
+    <div id="log" aria-live="polite"></div>
+    <form class="composer" id="form">
+      <div id="exampleMenu" hidden></div>
+      <div id="attachments"></div>
+      <textarea id="input" aria-label="Message" placeholder="Describe who or what you're planning, the rules, and the goal"></textarea>
+      <div class="composer-row">
+        <span>
+          <button class="plain" id="examplesBtn" type="button" aria-expanded="false" aria-controls="exampleMenu">Examples</button>
+          <button class="plain" id="attachBtn" type="button">Attach data</button>
+          <input type="file" id="fileInput" accept=".csv,.tsv,.txt,.xlsx,.xlsm" hidden>
+        </span>
+        <button class="send" id="send" type="submit">Send</button>
+      </div>
+    </form>
+  </section>
+  <div id="splitter" role="separator" aria-orientation="vertical" aria-label="Resize panels" tabindex="0"></div>
+  <section id="work" aria-label="Model and result">
+    <div class="doc" id="doc"></div>
+  </section>
+</main>
+<script>
+const state = { tab: "rules", compare: null, showCompare: false, chat: [], tables: [], modelTablesSig: "", ruleChanges: null, prevPlan: null, showMath: false, formulation: null, messages: [], model: null, token: null, checklist: [], critic: null, busy: false, conflict: [], solved: false, result: null, examples: [], trace: [], cost: null, runs: [] };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Minimal Markdown: bold, italics, code, bullet lists, paragraphs. Input is escaped first.
+function md(src) {
+  const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*]+)\*/g, "$1<i>$2</i>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  const out = []; let list = null;
+  for (const line of String(src ?? "").split(/\n/)) {
+    const item = line.match(/^\s*(?:[-*]|\d+\.)\s+(.*)$/);
+    if (item) { (list ||= []).push(`<li>${inline(item[1])}</li>`); continue; }
+    if (list) { out.push(`<ul>${list.join("")}</ul>`); list = null; }
+    if (line.trim()) out.push(`<p>${inline(line)}</p>`);
+  }
+  if (list) out.push(`<ul>${list.join("")}</ul>`);
+  return out.join("");
+}
+
+// Each name keeps one tint everywhere it appears in a result.
+const TINTS = [["#e4ebff", "#1f3a8f"], ["#e3f2e8", "#1d5531"], ["#fdeadb", "#83400f"], ["#efe6fb", "#56288a"], ["#dff2f4", "#115a62"], ["#fbe5ea", "#8b1c3d"], ["#f1efdc", "#5c5416"]];
+const tintFor = {};
+function chip(name, cls = "", extra = "") {
+  if (!(name in tintFor)) tintFor[name] = TINTS[Object.keys(tintFor).length % TINTS.length];
+  const [bg, fg] = tintFor[name];
+  return `<span class="who${cls ? " " + cls : ""}" style="background:${bg};color:${fg};${extra}">${esc(name)}</span>`;
+}
+
+function say(role, text, cls = "", attached = []) {
+  state.chat.push({ role, text, cls, attached });
+  drawMessage(state.chat[state.chat.length - 1]);
+}
+
+function drawMessage(m) {
+  const div = document.createElement("div");
+  div.className = `msg ${m.role} ${m.cls || ""}`;
+  if (m.role === "assistant") div.innerHTML = md(m.text);
+  else {
+    div.textContent = m.text;
+    if (m.attached && m.attached.length) {
+      const a = document.createElement("span"); a.className = "attached"; a.textContent = `Attached: ${m.attached.join(", ")}`; div.appendChild(a);
+    }
+  }
+  $("log").appendChild(div);
+  $("log").scrollTop = $("log").scrollHeight;
+}
+
+// ---------- session: survives a page reload ----------
+const SAVED = ["chat", "messages", "model", "token", "checklist", "formulation", "critic", "conflict", "solved", "result",
+               "trace", "cost", "runs", "tables", "modelTablesSig", "ruleChanges", "prevPlan", "showMath", "sentTables", "compare", "showCompare", "tab"];
+let fx = {};  // one-shot animations for the next render only
+function save() {
+  const snap = Object.fromEntries(SAVED.map((k) => [k, state[k]]));
+  try { localStorage.setItem("feasible.session", JSON.stringify(snap)); }
+  catch {  // too big for this browser's storage: keep the conversation and model, drop the bulky parts
+    try { localStorage.setItem("feasible.session", JSON.stringify({ ...snap, tables: [], result: null, prevPlan: null, trace: [], runs: [] })); } catch {}
+  }
+}
+function restore() {
+  let snap = null;
+  try { snap = JSON.parse(localStorage.getItem("feasible.session") || "null"); } catch {}
+  if (!snap) return;
+  for (const k of SAVED) if (k in snap && snap[k] !== undefined) state[k] = snap[k];
+  state.chat.forEach(drawMessage);
+}
+function sig(tables) {  // short fingerprint of the attached data
+  let h = 5381; const t = JSON.stringify(tables || []);
+  for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0;
+  return String(h);
+}
+
+// While the agents work, the main panel shows each step large (that's where people look);
+// the chat keeps one quiet line. Earlier content dims underneath.
+let ticker = null, liveTimer = null, steps = [], stepStart = 0, workStart = 0, workTitle = "";
+function busy(on, label) {
+  state.busy = on;
+  $("send").disabled = on;
+  document.querySelectorAll(".solve, .fixes button, #attachBtn, .compare-btn, .who.pin, .unpin").forEach((b) => b.disabled = on);
+  clearInterval(ticker);
+  document.getElementById("working")?.remove();
+  document.getElementById("live")?.remove();
+  if (!on) { clearTimeout(liveTimer); $("work").classList.remove("is-working"); return; }
+  const line = document.createElement("div");
+  line.id = "working"; line.className = "working";
+  $("log").appendChild(line);
+  steps = []; stepStart = workStart = Date.now();
+  // Quick work (like a clicked edit) shouldn't flash a loading screen; show it only past 400 ms.
+  clearTimeout(liveTimer);
+  liveTimer = setTimeout(() => {
+    if (!state.busy || document.getElementById("live")) return;
+    const live = document.createElement("section");
+    live.id = "live"; live.setAttribute("role", "status"); live.setAttribute("aria-live", "polite");
+    $("work").prepend(live);
+    $("work").classList.add("is-working");
+    $("work").scrollTo({ top: 0, behavior: "smooth" });
+    drawSteps();
+  }, 400);
+  workTitle = { "Drafting the model": "Building your model", "Reading your change": "Updating the rules", "Solving": "Solving", "Re-planning": "Re-planning" }[label] || label;
+  step(label);
+  ticker = setInterval(drawSteps, 1000);
+}
+function step(text) {
+  if (!text || steps[steps.length - 1] === text) return;
+  steps.push(text); stepStart = Date.now(); drawSteps();
+}
+// Steps are appended once; the timer only changes the seconds, so nothing re-animates while you watch.
+let drawnSteps = 0;
+function drawSteps() {
+  const total = Math.round((Date.now() - workStart) / 1000);
+  const line = document.getElementById("working");
+  if (line) { line.textContent = `Working, ${total} s`; $("log").scrollTop = $("log").scrollHeight; }
+  const live = document.getElementById("live");
+  if (!live) return;
+  let list = live.querySelector(".live-steps");
+  if (!list) {
+    live.innerHTML = `<div class="live-inner"><h2 class="live-title">${esc(workTitle)}</h2><div class="bar" aria-hidden="true"></div><ol class="live-steps"></ol></div>`;
+    list = live.querySelector(".live-steps");
+    drawnSteps = 0;
+  }
+  for (; drawnSteps < steps.length; drawnSteps++) {
+    list.querySelector("li.now")?.classList.replace("now", "done");
+    list.querySelector(".secs")?.remove();
+    const li = document.createElement("li");
+    li.className = "now";
+    li.innerHTML = `${esc(steps[drawnSteps])}<span class="secs"></span>`;
+    list.appendChild(li);
+  }
+  const secs = list.querySelector(".secs");
+  if (secs) secs.textContent = `${Math.round((Date.now() - stepStart) / 1000)} s`;
+}
+// Turn agent events into plain-language progress.
+function stepText(e) {
+  const problems = { timeout: "the model took too long to answer", compile: "a formula didn't work", unbounded: "the goal had no limit", infeasible: "its helper rules contradicted each other", schema: "the reply was malformed", unquoted: "a rule quoted words you never wrote", weakened: "it loosened one of your rules", fractional: "it allowed fractions of whole items" };
+  if (e.phase === "start") {
+    if (e.agent === "formulator") return /attempt 1\b/.test(e.note || "") ? (state.model ? "Rewriting the rules" : "Drafting the model") : `Redrafting with ${e.effort} reasoning on ${e.model}`;
+    if (e.agent === "critic") return "Reviewer is checking the rules against your words";
+    if (e.agent === "explainer") return "Writing the explanation";
+    return null;
+  }
+  if (e.agent === "checks") return e.ok ? "The model builds and runs" : `The draft had a problem: ${problems[e.problem] || e.problem}`;
+  if (e.agent === "review" && e.verdict === "unavailable") return "Reviewer didn't answer in time. Using the automatic checks";
+  if (e.agent === "review") return e.verdict === "approve" ? "Reviewer approved the rules" : `Reviewer sent it back: ${(e.issues || [""])[0].replace(/^\[[^\]]*\]\s*/, "")}`;
+  if (e.agent === "solver") return e.status === "infeasible" ? "No plan fits. Finding which rules clash" : "Solved";
+  if (e.agent === "diagnoser") return "Found the smallest change that would work";
+  if (e.agent === "guardrail") return "That doesn't look like a planning problem";
+  if (e.agent === "review_filter") return "Ignored a reviewer suggestion you never asked for";
+  return null;
+}
+
+async function stream(path, body) {
+  let res;
+  try {
+    res = await fetch(`${path}?stream=1`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  } catch { return { action: "error", message: "Couldn't reach the server. Check your connection and try again." }; }
+  const type = res.headers.get("content-type") || "";
+  if (!type.includes("ndjson") || !res.body) {  // validation errors come back as plain JSON
+    let data; try { data = await res.json(); } catch { data = {}; }
+    return data.detail ? { action: "error", message: typeof data.detail === "string" ? data.detail : "The request was rejected." }
+                       : (data.action ? data : { action: "error", message: `The server returned an error (${res.status}). Try again.` });
+  }
+  const reader = res.body.getReader(), dec = new TextDecoder();
+  let buf = "", result = null;
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let nl;
+    while ((nl = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1);
+      if (!line) continue;
+      let msg; try { msg = JSON.parse(line); } catch { continue; }
+      if (msg.type === "progress") step(stepText(msg.event));
+      else if (msg.type === "result") result = msg.body;
+    }
+  }
+  return result || { action: "error", message: "The connection closed before the answer arrived. Try again." };
+}
+
+async function post(path, body) {
+  const res = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  let data;
+  try { data = await res.json(); } catch { data = { action: "error", message: `The server returned an error (${res.status}). Try again.` }; }
+  if (!res.ok && data.detail) data = { action: "error", message: typeof data.detail === "string" ? data.detail : "The request was rejected." };
+  return data;
+}
+
+async function send(text) {
+  text = text.trim();
+  if (!text || state.busy) return;
+  closeExamples();
+  $("input").value = "";
+  const sent = new Set(state.sentTables || []);
+  const fresh = state.tables.map((t) => t.name).filter((n) => !sent.has(n));
+  say("user", text, "", fresh);
+  state.messages.push({ role: "user", content: text });
+  startChatbot();  // the plain chatbot works in parallel with our agents, so the comparison is ready when we are
+  busy(true, state.model ? "Reading your change" : "Drafting the model");
+  const r = await stream("/api/formulate", { messages: state.messages, model: state.model, tables: state.tables });
+  busy(false);
+  keepTrace(r, state.model ? `Change: ${text}` : "Built the model");
+  if (r.action === "model") {
+    state.sentTables = state.tables.map((t) => t.name);
+    // Remember the last good plan and the old rules so the next result can show what changed.
+    if (state.result && (state.result.status === "optimal" || state.result.status === "feasible")) state.prevPlan = state.result;
+    state.ruleChanges = state.checklist.length ? ruleDiff(state.checklist, r.checklist) : null;
+    Object.assign(state, { model: r.model, token: r.approval_token, checklist: r.checklist, formulation: r.formulation, critic: r.critic,
+                           conflict: [], solved: false, result: null, compare: null, showCompare: false, modelTablesSig: sig(state.tables), tab: "rules" });
+    fx.tab = true;
+    const reply = r.message || "Here's the model.";
+    say("assistant", `${reply} Check the rules, then solve.`);
+    requestAnimationFrame(() => $("work").scrollTo({ top: 0 }));
+    state.messages.push({ role: "assistant", content: reply });
+  } else if (r.action === "error") {
+    say("assistant", r.message || "Something went wrong. Try again.", "error");
+    state.messages.pop();
+  } else {
+    say("assistant", r.message);
+    state.messages.push({ role: "assistant", content: r.message });
+  }
+  render(); save();
+}
+
+async function solve() {
+  if (state.busy) return;
+  busy(true, "Solving");
+  const r = await stream("/api/solve", { messages: state.messages, model: state.model, approval_token: state.token, approved: true, tables: state.tables });
+  busy(false);
+  keepTrace(r, "Solved");
+  if (r.action === "error") { say("assistant", r.message, "error"); render(); save(); return; }
+  Object.assign(state, { result: r, solved: true, conflict: (r.diagnosis && r.diagnosis.conflict) || [], compare: null, showCompare: false, tab: "plan" });
+  fx.result = true;
+  prefetchCompare(r);
+  const short = { optimal: "Done. The plan is on the right.", feasible: "Done. The plan is on the right.",
+    infeasible: "No plan fits every rule. I've marked the rules that clash and the smallest change that would work." }[r.status]
+    || "The solver couldn't finish. Details are on the right.";
+  say("assistant", short);
+  // The model keeps the full explanation as context for follow-up questions.
+  state.messages.push({ role: "assistant", content: r.summary || short });
+  render(); save();
+  $("work").scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ---------- direct edits: click a name to take it off, no language model involved ----------
+const PIN_SOURCE = "Set by you in the plan";
+async function editPlan(add, remove, note) {
+  if (state.busy) return;
+  busy(true, "Re-planning");
+  let r;
+  try {
+    const res = await fetch("/api/edit_plan", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model: state.model, approval_token: state.token, tables: state.tables, add, remove }) });
+    r = await res.json();
+    if (!res.ok) r = { action: "error", message: typeof r.detail === "string" ? r.detail : "That change couldn't be applied." };
+  } catch { r = { action: "error", message: "Couldn't reach the server." }; }
+  busy(false);
+  keepTrace(r, "Edited the plan");
+  if (r.action === "error") { say("assistant", r.message, "error"); render(); save(); return; }
+  if (state.result && (state.result.status === "optimal" || state.result.status === "feasible")) state.prevPlan = state.result;
+  state.ruleChanges = ruleDiff(state.checklist, r.checklist);
+  Object.assign(state, { model: r.model, token: r.approval_token, checklist: r.checklist, formulation: r.formulation, critic: r.critic,
+                         result: r, solved: true, conflict: (r.diagnosis && r.diagnosis.conflict) || [], compare: null, showCompare: false,
+                         modelTablesSig: sig(state.tables), tab: "plan" });
+  say("assistant", r.summary || note);
+  state.messages.push({ role: "assistant", content: r.summary || note });
+  fx.diff = true;
+  if (r.status === "infeasible") fx.result = true;
+  render(); save();
+}
+
+// ---------- plain chatbot comparison ----------
+// Starts in the background right after a solve, so the answer is usually ready by the time someone asks for it.
+let compareStarted = 0, compareTicker = null;
+// The chatbot's answer depends only on the user's words and data, so it starts the moment they send.
+let chatbotRun = null;  // { key, promise }
+const chatbotKey = () => JSON.stringify([state.messages.filter((m) => m.role === "user").map((m) => m.content), sig(state.tables)]);
+function startChatbot() {
+  const key = chatbotKey();
+  if (chatbotRun && chatbotRun.key === key) return chatbotRun.promise;
+  chatbotStarted = Date.now();
+  const promise = fetch("/api/chatbot", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: state.messages.filter((m) => m.role === "user"), tables: state.tables }) })
+    .then(async (res) => { const d = await res.json(); return res.ok && d.chatbot ? d : { failed: true, message: d.message || "" }; })
+    .catch(() => ({ failed: true, message: "Couldn't reach the server." }));
+  chatbotRun = { key, promise };
+  return promise;
+}
+let chatbotStarted = 0;
+
+async function prefetchCompare(r, fresh = false) {
+  if (!["optimal", "feasible", "infeasible"].includes(r.status)) return;
+  const token = state.token;
+  state.compare = { pending: true };
+  if (fresh) chatbotRun = null;
+  const early = startChatbot();  // already running (or done) unless the page was reloaded
+  compareStarted = chatbotStarted;
+  let data;
+  try {
+    const answer = await early;
+    if (answer.failed) throw new Error(answer.message || "The chatbot didn't answer.");
+    const res = await fetch("/api/compare", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: state.messages, tables: state.tables, status: r.status, objective: r.objective ?? null, sense: r.sense || "minimize",
+                             model: state.model, approval_token: state.token, chatbot: answer.chatbot, chatbot_signature: answer.signature }) });
+    data = await res.json();
+    if (!res.ok || data.action === "error") throw new Error(data.message || "The chatbot didn't answer.");
+  } catch (err) {
+    chatbotRun = null;  // let "Ask the chatbot again" start over
+    const msg = String(err && err.message || "");
+    data = { failed: true, message: /timeout/i.test(msg) ? "The chatbot took too long to answer (it has no solver, so it works the whole problem out by reasoning)." : (msg || "The chatbot didn't answer.") };
+  }
+  if (state.token !== token || !state.result) return;  // the rules changed meanwhile; drop the stale answer
+  state.compare = data;
+  if (state.showCompare) fx.compare = true;
+  clearInterval(compareTicker);
+  render(); save();
+}
+
+function compareHtml(r) {
+  if (!["optimal", "feasible", "infeasible"].includes(r.status) || !state.compare) return "";
+  const c = state.compare;
+  if (!state.showCompare) return `<section class="compare"><button class="compare-btn" type="button" data-compare>Compare with a plain chatbot</button></section>`;
+  const head = `<h2>Compared with a plain chatbot</h2>`;
+  if (c.pending) {
+    const secs = Math.round((Date.now() - compareStarted) / 1000);
+    return `<section class="compare">${head}<p class="working">Asking Gemini the same question, with no solver <span id="compareSecs">${secs} s</span></p></section>`;
+  }
+  if (c.failed) return `<section class="compare">${head}<p class="why">${esc(c.message)}</p><div class="fixes"><button type="button" data-compare-retry>Ask the chatbot again</button></div></section>`;
+  const bot = c.chatbot, v = c.verdict, chk = c.check || null;
+  const bad = ["impossible", "wrong", "breaks"].includes(v.kind);
+  const round = (x) => typeof x === "number" ? Math.round(x * 100) / 100 : x;
+
+  // ---- what went wrong, in plain words ----
+  const problems = [];
+  if (chk) {
+    for (const b of chk.broken) {
+      const t = spotText(b);
+      const amount = b.by ? `${b.direction === "short" ? "short" : "over the limit"} by ${fmtNum(b.by)}` : "";
+      problems.push(`<b>${esc(b.rule)}</b><span>${esc(t ? t : amount ? amount[0].toUpperCase() + amount.slice(1) + "." : "")}</span>`);
+    }
+    for (const f of chk.fractional || []) problems.push(`<b>${esc(f.key || f.variable)}: ${esc(fmtNum(f.value))}</b><span>Not a whole number. You can't make part of one.</span>`);
+  }
+  const claimed = bot.status !== "infeasible" && bot.objective !== null && bot.objective !== undefined ? bot.objective : null;
+  // What its plan really scores: the solver's value with its plan locked in, or its numbers added up.
+  const planWorks = chk && !chk.broken.length && !(chk.fractional || []).length && ["optimal", "feasible"].includes(chk.status);
+  const actual = planWorks && chk.objective !== null && chk.objective !== undefined ? chk.objective
+    : chk && chk.plan_value !== null && chk.plan_value !== undefined ? chk.plan_value : null;
+
+  const title = { breaks: "The chatbot's plan breaks your rules", impossible: "The chatbot's answer can't be right",
+    wrong: "The chatbot got it wrong", worse: "The chatbot's plan works, but it's worse",
+    match: planWorks ? "The chatbot's plan is also a best plan" : "The chatbot got the same number",
+    agree: "The chatbot agreed no plan fits" }[v.kind] || "The chatbot's answer";
+
+  // ---- the numbers side by side ----
+  const score = (label, value, cls = "") => `<div class="score ${cls}"><div class="label">${label}</div><div class="num">${value}</div></div>`;
+  const ours = c.proven.status === "infeasible" ? "No plan fits" : esc(fmtNum(c.proven.objective));
+  const scores = planWorks ? [
+    score("Chatbot's plan", esc(fmtNum(actual)), v.kind === "match" ? "" : "dim"),
+    score("Feasible, proven by the solver", ours, "ours"),
+  ].join("") : [
+    score("Chatbot claims", bot.status === "infeasible" ? "No plan fits" : claimed === null ? "No number" : esc(fmtNum(claimed)), bad ? "struck" : ""),
+    score("Feasible, proven by the solver", ours, "ours"),
+  ].join("");
+
+  // ---- its plan next to ours ----
+  let planTable = "";
+  const theirs = chk && chk.views && chk.views[0];
+  if (theirs) {
+    const numeric = theirs.columns.length === 2 && theirs.rows.every((row) => typeof row[1] === "number" || row[1] === "");
+    const mine = (r.views || []).find((x) => x.title === theirs.title);
+    if (numeric) {
+      const mineBy = mine ? Object.fromEntries(mine.rows.map((row) => [String(row[0]), row[1]])) : {};
+      const fracKeys = new Set((chk.fractional || []).map((f) => f.key));
+      planTable = `<h3>Its plan next to the proven one</h3><table class="side-by-side"><thead><tr><th></th><th class="num">Chatbot</th><th class="num">Feasible</th></tr></thead><tbody>${
+        theirs.rows.map((row) => {
+          const a = row[1] === "" ? 0 : row[1], b = mineBy[String(row[0])] ?? 0;
+          const cls = fracKeys.has(String(row[0])) ? "breach" : a !== b ? "differs" : "";
+          return `<tr><td>${esc(row[0])}</td><td class="num ${cls}">${esc(round(a))}</td><td class="num">${esc(round(b))}</td></tr>`;
+        }).join("")}</tbody></table>`;
+    } else {
+      const spots = chk.broken.flatMap((b) => (b.spots || []).flat());
+      planTable = `<h3>${spots.length ? "Its plan, with the broken spots marked" : "The chatbot's plan"}</h3>${tableHtml(theirs, true, null, false, spots)}`;
+    }
+  }
+  return `<section class="compare"><div class="compare-body">
+    ${head}
+    <p class="hint">Same question, sent to ${esc(bot.model)} with no solver. Its plan was then checked against your rules.</p>
+    <div class="scores">${scores}</div>
+    <div class="verdict-box ${bad ? "bad" : v.kind === "match" ? "ok" : ""}">
+      <p class="vtitle">${esc(title)}</p>
+      ${problems.length ? `<ul class="problems">${problems.map((p) => `<li>${p}</li>`).join("")}</ul>` : `<p>${esc(v.text)}</p>`}
+    </div>
+    ${planTable}
+    <details><summary>Chatbot's reply</summary><p>${esc(bot.plan)}</p></details>
+  </div></section>`;
+}
+
+// One broken instance in words: same person ("Maria: Wed Close, then Thu Open") or same slot ("Jon and Ana on Tue Open").
+function instText(inst) {
+  const first = new Set(inst.map((sp) => sp[0])), rest = new Set(inst.map((sp) => sp.slice(1).join(" ")));
+  if (first.size === 1 && inst.length > 1) return `${inst[0][0]}: ${inst.map((sp) => sp.slice(1).join(" ")).join(", then ")}`;
+  if (rest.size === 1) return `${inst.map((sp) => sp[0]).join(" and ")}${inst[0].length > 1 ? ` on ${[...rest][0]}` : ""}`;
+  return inst.map((sp) => sp.join(" ")).join(" with ");
+}
+function spotText(b) {
+  if (!b.spots || !b.spots.length) return "";
+  const shown = b.spots.slice(0, 4).map(instText).join("; ");
+  return b.spots.length > 4 ? `${shown}; and ${b.spots.length - 4} more` : shown;
+}
+const fmtNum = (v) => v === null || v === undefined ? "none" : (Math.round(v * 100) / 100).toLocaleString("en-US");
+
+// ---------- what changed ----------
+function ruleDiff(before, after) {
+  const old = Object.fromEntries(before.map((c) => [c.label, c.math]));
+  const now = new Set(after.map((c) => c.label));
+  const added = [], changed = [];
+  for (const c of after) {
+    if (!(c.label in old)) added.push(c.label);
+    else if (old[c.label] !== c.math) changed.push(c.label);
+  }
+  const removed = before.filter((c) => c.kind === "rule" && !now.has(c.label)).map((c) => c.label);
+  return added.length || changed.length || removed.length ? { added, changed, removed } : null;
+}
+
+// Cell-by-cell comparison of a result table with the same table in the previous plan.
+function planDiff(view) {
+  const prev = state.prevPlan;
+  if (!prev) return null;
+  const old = (prev.views || []).find((v) => v.title === view.title && v.columns.join("|") === view.columns.join("|"));
+  if (!old) return null;
+  const oldRows = Object.fromEntries(old.rows.map((r) => [String(r[0]), r]));
+  const cells = {}, countBefore = {}, countAfter = {};
+  let moves = 0;
+  const names = (c) => String(c ?? "").split(", ").map((x) => x.replace(/ \(-?[\d.]+\)$/, "")).filter((x) => x && x !== "✓");
+  view.rows.forEach((row, ri) => {
+    const o = oldRows[String(row[0])];
+    row.forEach((cell, ci) => {
+      if (ci === 0) return;
+      const was = o ? o[ci] : "";
+      if (typeof cell === "number" || typeof was === "number") {
+        if (cell !== was) { cells[`${ri},${ci}`] = { was }; moves++; }
+        return;
+      }
+      const a = names(cell), b = names(was);
+      a.forEach((n) => { countAfter[n] = (countAfter[n] || 0) + 1; });
+      b.forEach((n) => { countBefore[n] = (countBefore[n] || 0) + 1; });
+      const added = a.filter((n) => !b.includes(n)), gone = b.filter((n) => !a.includes(n));
+      if (added.length || gone.length) { cells[`${ri},${ci}`] = { added, gone }; moves += Math.max(added.length, gone.length); }
+    });
+  });
+  const people = [...new Set([...Object.keys(countBefore), ...Object.keys(countAfter)])]
+    .filter((n) => (countBefore[n] || 0) !== (countAfter[n] || 0))
+    .map((n) => `${n} ${countBefore[n] || 0} to ${countAfter[n] || 0}`);
+  return { cells, moves, people };
+}
+
+// Every step's agent run is kept, so building the model stays visible after solving.
+function keepTrace(r, title) {
+  if (!r.trace) return;
+  state.trace = r.trace; state.cost = r.cost;
+  state.runs = [...(state.runs || []), { title: title.length > 70 ? title.slice(0, 67) + "..." : title, trace: r.trace, cost: r.cost }].slice(-12);
+}
+
+// ---------- rendering ----------
+
+function renderAttachments() {
+  $("attachments").innerHTML = state.tables.map((t, i) => `<div class="att"><span class="att-name">${esc(t.name)}</span>
+    <span class="att-meta">${t.rows.length} rows, ${t.columns.length} columns</span>
+    <button class="plain" type="button" data-remove="${i}" aria-label="Remove ${esc(t.name)}">Remove</button></div>`).join("");
+  $("attachments").querySelectorAll("[data-remove]").forEach((b) => b.onclick = () => {
+    state.tables.splice(+b.dataset.remove, 1); render(); save();
+  });
+}
+
+function render() {
+  popIndex = 0;
+  renderAttachments();
+  $("input").placeholder = state.model ? "Describe a change, or ask a what-if" : "Describe who or what you're planning, the rules, and the goal";
+  const doc = $("doc");
+  doc.classList.toggle("wide", state.showMath && !!state.model && state.tab === "rules");
+  doc.innerHTML = state.model ? headerHtml() + `<div class="tabpanel" role="tabpanel">${panelHtml()}</div>` : emptyHtml();
+  doc.classList.toggle("clash", !!(state.result && state.result.status === "infeasible" && state.conflict.length));
+  doc.classList.toggle("fx", !!fx.result);
+  doc.classList.toggle("fx-diff", !!fx.diff && !fx.result);
+  doc.classList.toggle("fx-compare", !!fx.compare);
+  doc.classList.toggle("fx-tab", !!fx.tab);
+  fx = {};
+  wire();
+}
+
+function emptyHtml() {
+  return `<div class="empty">
+    <h1>Describe a planning problem in your own words.</h1>
+    <p>Staff schedules, production runs, deliveries, budgets. You'll see every rule before anything is solved, and the plan that comes back is guaranteed to follow them.</p>
+  </div>`;
+}
+
+function tex(src, raw) {
+  if (src && window.katex) {
+    try { return katex.renderToString(src, { throwOnError: false, output: "html" }); } catch {}
+  }
+  return `<span class="raw">${esc(raw ?? src ?? "")}</span>`;
+}
+
+// ---------- header: what this is, where it stands, the one thing to do next ----------
+function statusOf() {
+  const r = state.result, stale = sig(state.tables) !== state.modelTablesSig;
+  if (stale) return { text: "The attached data changed. Send a message to update the rules.", tone: "bad", action: null };
+  if (r && (r.status === "optimal" || r.status === "feasible")) return { text: r.status === "optimal" ? "Best plan found" : "Good plan found (not proven best)", tone: "ok", action: null };
+  if (r && r.status === "infeasible") return { text: "No plan fits these rules", tone: "bad", action: null };
+  if (r) return { text: "The solver couldn't finish", tone: "bad", action: null };
+  if (state.prevPlan) return { text: "Rules changed. Solve to update the plan.", tone: "todo", action: "Solve again" };
+  return { text: "Check the rules, then solve", tone: "todo", action: "Solve with these rules" };
+}
+
+function headerHtml() {
+  const st = statusOf();
+  const rules = state.checklist.filter((c) => c.kind === "rule").length;
+  const ch = state.ruleChanges, changed = ch ? ch.added.length + ch.changed.length + ch.removed.length : 0;
+  const clash = state.conflict.length;
+  const tab = (id, label, badge = "", tone = "") => `<button type="button" role="tab" class="tab" data-tab="${id}" aria-selected="${state.tab === id}">${label}${badge ? `<span class="badge ${tone}">${badge}</span>` : ""}</button>`;
+  return `<header class="model-head">
+    <div class="head-row">
+      <div class="head-text">
+        <h1 class="title">${esc(state.model.title)}</h1>
+        <p class="status ${st.tone}">${esc(st.text)}</p>
+      </div>
+      ${st.action ? `<button class="solve" type="button">${st.action}</button>` : ""}
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Model">
+      ${tab("plan", "Plan")}
+      ${tab("rules", `Rules <span class="count">${rules}</span>`, clash ? `${clash} in conflict` : changed ? `${changed} changed` : "", clash ? "bad" : "")}
+      ${state.tables.length ? tab("data", "Data", "") : ""}
+      ${tab("activity", "Agent activity")}
+    </nav>
+  </header>`;
+}
+
+function panelHtml() {
+  if (state.tab === "rules") return rulesPanel();
+  if (state.tab === "data") return dataPanel();
+  if (state.tab === "activity") return activityPanel();
+  return planPanel();
+}
+
+// ---------- Plan tab ----------
+function planPanel() {
+  if (state.result) return resultHtml(state.result);
+  if (state.prevPlan) {
+    return `<div class="outdated"><p class="banner">This is the plan from before your last change. Solve to update it; the new plan will show what moved.</p>
+      <div class="dim">${resultHtml(state.prevPlan, { outdated: true })}</div></div>`;
+  }
+  return `<div class="no-plan"><p>No plan yet. Check the rules first; nothing is solved until you approve them.</p>
+    <button class="link" type="button" data-tab="rules">Go to the rules</button></div>`;
+}
+
+// ---------- Rules tab ----------
+function ruleHtml(c, f) {
+  const bad = state.conflict.includes(c.label);
+  const math = state.showMath ? `<div class="f">${tex(f && f.tex ? "\\displaystyle " + f.tex : null, f ? f.raw : c.math)}</div>` : "";
+  if (c.source === PIN_SOURCE) {
+    return `<li class="rule ${bad ? "conflict" : ""}"><div class="row"><div class="static"><span class="caret"></span>
+      <span class="rule-label">${esc(c.label)} <span class="kind">(set by you)</span></span>
+      ${bad ? `<span class="flag">In conflict</span>` : ""}<button type="button" class="plain unpin" data-unpin="${esc(c.label)}">Remove</button></div>${math}</div></li>`;
+  }
+  const ch = state.ruleChanges;
+  const tag = ch && ch.added.includes(c.label) ? `<span class="tag">New</span>` : ch && ch.changed.includes(c.label) ? `<span class="tag">Changed</span>` : "";
+  const flag = (bad ? `<span class="flag">In conflict</span>` : "") || tag;
+  const helper = c.kind === "structure" ? ` <span class="kind">(helper)</span>` : "";
+  const label = `<span class="caret" aria-hidden="true">${c.source ? "▸" : ""}</span><span class="rule-label">${esc(c.label)}${helper}</span>${flag}`;
+  const head = c.source ? `<button type="button" aria-expanded="false">${label}</button>` : `<div class="static">${label}</div>`;
+  return `<li class="rule ${bad ? "conflict" : ""}">
+    <div class="row">${head}${math}</div>
+    ${c.source ? `<div class="detail"><q>${esc(c.source)}</q></div>` : ""}
+  </li>`;
+}
+
+function checkFirstHtml() {
+  const m = state.model, critic = state.critic || {};
+  const bad = [
+    ...(critic.unresolved || []).map((i) => `The reviewer still disagrees with “${i.label}”: ${i.problem}`),
+    ...(m.unsupported || []).map((u) => `Not included: ${u}`),
+  ];
+  // The reviewer sometimes restates an assumption; keep one copy of each.
+  const words = (t) => new Set(t.toLowerCase().match(/[a-z]{4,}/g) || []);
+  const assumed = [];
+  [...(m.assumptions || []), ...(critic.notes || [])].map((t) => t.replace(/^(Assumed|Note that):?\s*/i, "")).forEach((t) => {
+    const w = words(t);
+    const dup = assumed.some((a) => { const o = words(a); const common = [...w].filter((x) => o.has(x)).length; return common >= 0.6 * Math.min(w.size, o.size); });
+    if (!dup) assumed.push(t);
+  });
+  return (bad.length ? `<section class="check-first"><h2>Check before you solve</h2><ul>${bad.map((t) => `<li class="bad">${esc(t)}</li>`).join("")}</ul></section>` : "")
+    + (assumed.length ? `<details class="assumed"><summary>${assumed.length === 1 ? "1 assumption" : `${assumed.length} assumptions`} the model made</summary><ul>${assumed.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>` : "");
+}
+
+function rulesPanel() {
+  const m = state.model, f = state.formulation;
+  const byLabel = Object.fromEntries((f ? f.constraints : []).map((c) => [c.label, c]));
+  const shown = [...state.checklist.filter((c) => c.kind === "rule"),
+                 ...(state.showMath ? state.checklist.filter((c) => c.kind !== "rule") : [])];
+  const o = f ? f.objective : null;
+  const goalMath = state.showMath && o && o.tex ? `<div class="f">${tex(`\\displaystyle ${o.prefix}\\ ${o.tex}`)}</div>` : "";
+  return `${checkFirstHtml()}
+    <div class="panel-tools"><button class="plain toggle-math" type="button" aria-pressed="${state.showMath}">${state.showMath ? "Hide math" : "Show math"}</button></div>
+    ${state.showMath ? legendHtml() : ""}
+    <ul class="rules">${shown.map((c) => ruleHtml(c, byLabel[c.label])).join("")}${(state.ruleChanges ? state.ruleChanges.removed : []).map((l) =>
+      `<li class="rule removed"><div class="row"><div class="static"><span class="caret"></span><span class="rule-label">${esc(l)}</span><span class="tag">Removed</span></div></div></li>`).join("")}</ul>
+    <div class="row goal"><div><b>Goal:</b> ${esc(m.objective.label)}</div>${goalMath}</div>`;
+}
+
+// ---------- Data tab ----------
+function dataPanel() {
+  return state.tables.map((t) => `<section class="data-table"><h2>${esc(t.name)}</h2><p class="hint">${t.rows.length} rows, ${t.columns.length} columns</p>
+    <div class="scroll">${tableHtml(t2v(t), false)}</div></section>`).join("") || `<p class="hint">No data attached.</p>`;
+}
+
+// ---------- Activity tab ----------
+function activityPanel() {
+  const runs = (state.runs && state.runs.length) ? state.runs : state.trace.length ? [{ title: "Last step", trace: state.trace, cost: state.cost }] : [];
+  if (!runs.length) return `<p class="hint">Nothing has run yet.</p>`;
+  const usd = runs.reduce((a, x) => a + ((x.cost || {}).usd || 0), 0), calls = runs.reduce((a, x) => a + ((x.cost || {}).llm_calls || 0), 0);
+  const one = (x, i, open) => {
+    const c = x.cost || {}, secs = x.trace.length ? x.trace[x.trace.length - 1].t : 0;
+    return `<details class="run" ${open ? "open" : ""}><summary><span class="run-n">${i + 1}</span><span class="run-title">${esc(x.title)}</span>
+      <span class="run-meta">${c.llm_calls ?? 0} model call${c.llm_calls === 1 ? "" : "s"}, $${(c.usd || 0).toFixed(4)}, ${secs} s</span></summary>
+      <table class="trace"><tbody>${x.trace.map(traceRow).join("")}</tbody></table></details>`;
+  };
+  return `<p class="activity-sum">This session: <b>${runs.length} step${runs.length === 1 ? "" : "s"}</b>, ${calls} model call${calls === 1 ? "" : "s"}, $${usd.toFixed(4)}</p>
+    <div class="runs">${runs.map((x, i) => one(x, i, i === 0 || i === runs.length - 1)).join("")}</div>`;
+}
+
+const t2v = (t) => ({ columns: t.columns, rows: t.rows });
+
+// "x[v,n] = 1 if van v..." -> "1 if van v...": the symbol is already shown beside it.
+const meaning = (t) => String(t || "").replace(/^\s*[A-Za-z_]\w*(\[[^\]]*\])?\s*=\s*/, "");
+
+// What the symbols mean, shown above the rules when math is on.
+// What the symbols mean: one row each, math on the left, plain words on the right, always the same layout.
+// "bakery_products" -> "bakery_products.csv": name the attached file as the user knows it.
+const tableKey = (n) => n.trim().replace(/\.(csv|tsv|txt|xlsx|xlsm)$/i, "").toLowerCase().replace(/[^0-9a-z]+/g, "_").replace(/^_+|_+$/g, "");
+const fileName = (key) => (state.tables.find((t) => tableKey(t.name) === tableKey(key)) || {}).name || key;
+
+function legendHtml() {
+  const f = state.formulation;
+  if (!f) return "";
+  const rows = [];
+  const value = (p) => p.entries[0] ? p.entries[0].value : (p.default ?? "");
+  for (const x of f.sets) {
+    const table = x.source ? fileName(x.source.split(", column")[0]) : "";
+    const words = x.size > 8 || !x.members ? `${x.size} from ${table || "the request"}` : x.members.join(", ");
+    rows.push([tex(x.symbol || x.name, x.name), esc(words)]);
+  }
+  const scalars = f.params.filter((p) => p.scalar);
+  if (scalars.length) rows.push([scalars.map((p) => tex(`${p.tex} = ${value(p)}`, `${p.name} = ${value(p)}`)).join(`<span class="gap"></span>`), "given in the request"]);
+  const fromTable = {};
+  f.params.filter((p) => !p.scalar && p.source).forEach((p) => { const t = p.source.split(", column")[0]; (fromTable[t] = fromTable[t] || []).push(p); });
+  for (const [t, ps] of Object.entries(fromTable)) rows.push([ps.map((p) => tex(p.tex, p.name)).join(`<span class="gap"></span>`), `from ${esc(fileName(t))}`]);
+  for (const p of f.params.filter((p) => !p.scalar && !p.source)) {
+    const n = p.entries.length + p.more;
+    rows.push([tex(p.tex, p.name), n <= 6 ? p.entries.map((e) => `${esc(e.key)}: ${esc(e.value)}`).join(", ") : `${n} values from the request`]);
+  }
+  for (const v of f.variables) rows.push([tex(v.tex, v.name), esc(meaning(v.meaning))]);
+  return `<div class="legend">${rows.map(([l, r]) => `<div class="sym">${l}</div><div class="means">${r}</div>`).join("")}</div>`;
+}
+
+let popIndex = 0;
+function cellHtml(value, mark, handles, where, hot = null) {
+  const text = String(value ?? "");
+  let html;
+  if (text === "" || text === "✓" || /^-?\d+(\.\d+)?$/.test(text)) html = esc(text);
+  else html = text.split(", ").map((part) => {
+    const m = part.match(/^(.*) \((-?[\d.]+)\)$/);
+    const name = m ? m[1] : part;
+    const isNew = mark && mark.added && mark.added.includes(name);
+    const h = handles && handles.find((x) => x.label === name);
+    if (h && !m) {
+      const label = `${name} off ${where}`;
+      const pin = esc(JSON.stringify({ variable: handles.variable, key: h.key, value: 0, label }));
+      const [bg, fg] = (chip(name), tintFor[name]);
+      return `<button type="button" class="who pin${isNew ? " added" : ""}" data-pin="${pin}" title="Take ${esc(name)} off ${esc(where)}" aria-label="Take ${esc(name)} off ${esc(where)}"
+        style="background:${bg};color:${fg};${isNew ? `--i:${popIndex++}` : ""}">${esc(name)}</button>`;
+    }
+    const c = isNew ? chip(name, "added", `--i:${popIndex++}`) : chip(name, hot && hot.has(name) ? "hot" : "");
+    return m ? `${c}<span>${esc(m[2])}</span>` : c;
+  }).join("");
+  if (mark && mark.gone) html += mark.gone.map((n) => chip(n, "gone")).join("");
+  if (mark && "was" in mark) html += `<span class="was">was ${esc(mark.was === "" ? "0" : mark.was)}</span>`;
+  return html;
+}
+
+function tableHtml(v, chips, diff, editable = false, spots = null) {
+  editable = editable && !!v.cells;
+  // spots: exact assignments (e.g. ["Jon","Mon","AM"]) that break a rule; mark the cell and the names in it.
+  const hotFor = (row, col) => {
+    if (!spots || !spots.length) return null;
+    const hit = spots.filter((sp) => sp.includes(String(row)) && (col === undefined || sp.includes(String(col))));
+    return hit.length ? new Set(hit.flat()) : null;
+  };
+  const numeric = v.columns.map((_, i) => v.rows.length && v.rows.every((r) => r[i] === "" || typeof r[i] === "number"));
+  // A one- or two-letter first header is a set's code name (like "D"), not something a reader needs.
+  // The first header of a plan table is just the row sets' code names (like "D" or "D, S"); readers don't need it.
+  const codes = new Set(((state.formulation || {}).sets || []).map((x) => x.name));
+  const header = (c, i) => (i === 0 && (chips || String(c).length <= 2)) || (chips && codes.has(String(c))) ? "" : esc(c);
+  return `<table><thead><tr>${v.columns.map((c, i) => `<th class="${numeric[i] && i ? "num" : ""}">${header(c, i)}</th>`).join("")}</tr></thead>
+    <tbody>${v.rows.map((row, ri) => `<tr>${row.map((c, i) => {
+      if (i === 0) return `<td>${esc(c)}</td>`;
+      const hot = hotFor(row[0], v.columns.length > 2 ? v.columns[i] : undefined);
+      return `<td class="${numeric[i] ? "num" : ""}${hot ? " breach" : ""}">${chips ? cellHtml(typeof c === "number" ? Math.round(c * 100) / 100 : c, diff && diff.cells[`${ri},${i}`], editable ? Object.assign([...(v.cells[ri][i - 1] || [])], { variable: v.variable }) : null, `${row[0]} ${v.columns[i]}`, hot) : esc(c)}</td>`;
+    }).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+// Without math on, name each value by what it means instead of its symbol.
+function friendly(v) {
+  if (state.showMath || !state.formulation) return v;
+  const meanings = Object.fromEntries(state.formulation.variables.map((x) => [x.name, meaning(x.meaning)]));
+  return { ...v, columns: ["", "Value"], rows: v.rows.map(([name, val]) => {
+    const m = String(name).match(/^(\w+)(\[(.*)\])?$/);
+    const base = m && meanings[m[1]];
+    return [base ? (m[3] ? `${base} (${m[3]})` : base) : name, val];
+  }) };
+}
+
+const where = (w) => String(w || "").split(", ").map((p) => p.split("=").pop()).join(", ");
+
+function resultHtml(r, opts = {}) {
+  const ok = r.status === "optimal" || r.status === "feasible";
+  let head;
+  if (ok) {
+    const before = !opts.outdated && state.prevPlan && state.prevPlan.objective_label === r.objective_label ? state.prevPlan.objective : null;
+    const has = r.objective !== null && r.objective !== undefined;
+    head = `<div class="hero ok">
+      ${has ? `<div class="hero-num">${esc(fmtNum(r.objective))}</div>` : ""}
+      <div class="hero-text"><p class="verdict">${r.status === "optimal" ? "Best plan found" : "Good plan found"}</p>
+        ${has ? `<p class="measure">${esc(r.objective_label)}${before !== null && before !== undefined && before !== r.objective ? `<span class="was">was ${esc(fmtNum(before))}</span>` : ""}</p>` : ""}
+        ${r.status === "feasible" ? `<p class="measure">The time limit ran out before the solver could prove nothing better exists.</p>` : ""}</div>
+    </div>`;
+  } else if (r.status === "infeasible") {
+    head = `<div class="hero bad"><div class="hero-text"><p class="verdict bad">No plan can follow every rule</p>
+      <p class="measure">${state.conflict.length} rules clash. Everything else is fine.</p></div></div>`;
+  } else if (r.status === "unbounded") {
+    head = `<div class="hero bad"><div class="hero-text"><p class="verdict bad">The goal has no limit</p><p class="measure">A limit is probably missing. Describe it in the chat.</p></div></div>`;
+  } else {
+    head = `<div class="hero bad"><div class="hero-text"><p class="verdict bad">The solver stopped without an answer</p></div></div>`;
+  }
+  let body = "";
+  if (r.summary && !opts.outdated) body += `<div class="summary">${md(r.summary)}</div>`;
+  const d = r.diagnosis;
+  if (d && d.kind === "structure") body += `<p class="conflict-box">${esc(d.message)}</p>`;
+  if (d && d.kind === "rules") {
+    body += `<section class="clash-list"><h2>The rules that clash</h2><ul>${state.conflict.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+      ${d.relaxation.length ? `<h2>Smallest change that would work</h2><ul>${d.relaxation.map((x) =>
+        `<li>${esc(x.rule)}${x.where ? ` (${esc(where(x.where))})` : ""}: ${x.direction === "short" ? "short" : "over"} by ${esc(x.by)}</li>`).join("")}</ul>` : ""}</section>`;
+  }
+  const views = r.views || [];
+  const all = views.length ? views[views.length - 1] : null;  // the engine always appends every nonzero value last
+  const main = views.slice(0, -1);
+  if (main.length) {
+    body += main.map((v) => {
+      const diff = ok && !opts.outdated ? planDiff(v) : null;
+      const note = diff ? (diff.moves ? `<p class="changes">Compared with the previous plan: <b>${diff.moves} ${diff.moves === 1 ? "entry" : "entries"} changed</b>${diff.people.length ? `. Count per person: ${esc(diff.people.join(", "))}` : ""}.</p>` : `<p class="changes">Same as the previous plan.</p>`) : "";
+      const canEdit = false;  // click-to-remove was confusing in practice; changes go through the chat
+      return `<section class="plan-table"><div class="table-head"><h2>${esc(v.title)}</h2>${canEdit ? `<p class="hint">Click a name to take them off that slot. It re-solves instantly.</p>` : ""}</div>${note}${tableHtml(v, true, diff, canEdit)}</section>`;
+    }).join("");
+    if (state.showMath && all) body += `<details class="all"><summary>Variable values (${all.rows.length})</summary>${tableHtml(all, false)}</details>`;
+  } else if (all && all.rows.length) {
+    body += `<section class="plan-table"><h2>${state.showMath ? "Variable values" : "Plan"}</h2>${tableHtml(friendly(all), false)}</section>`;
+  }
+  if (opts.outdated) return `<section id="result">${head}${body}</section>`;
+  // If the user's own clicks caused the clash, offer to undo the ones that would each fix it.
+  const pinned = new Set(state.checklist.filter((c) => c.source === PIN_SOURCE).map((c) => c.label));
+  const undo = d && d.kind === "rules" ? (d.single_fixes || []).filter((l) => pinned.has(l)) : [];
+  const fixButtons = [
+    ...undo.map((l) => `<button type="button" data-unpin="${esc(l)}">Undo “${esc(l)}”</button>`),
+    ...(r.suggestions || []).map((s, i) => `<button type="button" data-fix="${i}">${esc(s.title)}</button>`),
+  ];
+  if (fixButtons.length) body += `<section class="next"><h2>${ok ? "Try a change" : "Ways to fix it"}</h2><div class="fixes">${fixButtons.join("")}</div></section>`;
+  return `<section id="result">${head}${body}</section>${compareHtml(r)}`;
+}
+
+function traceRow(e) {
+  let what = "";
+  if (e.agent === "router") what = `Starts at step ${e.rung + 1} of the escalation ladder (${esc(e.reason)})`;
+  else if (e.model) {
+    what = `${esc(e.model)}, ${esc(e.effort)} effort, ${e.tokens_in} in, ${e.tokens_out} out${e.reasoning_tokens ? ` (${e.reasoning_tokens} thinking)` : ""}, ${e.seconds} s${e.note ? `, ${esc(e.note)}` : ""}`;
+    if (e.thoughts) what += `<details><summary>Reasoning summary</summary><div>${md(e.thoughts)}</div></details>`;
+  }
+  else if (e.agent === "checks") what = e.ok ? `Compiles. Preview: ${esc(e.status)}, ${e.variables} variables, ${e.constraints} constraints` : `<span class="bad">Failed (${esc(e.problem)}): ${esc(e.detail || "")}</span>`;
+  else if (e.agent === "review" && e.verdict === "unavailable") what = `<span class="bad">Didn't answer in time (${esc(e.detail || "")}); continued with the automatic checks</span>`;
+  else if (e.skipped) what = `<span class="bad">Skipped: no answer in time (${esc(e.detail || "")})</span>`;
+  else if (e.agent === "review") what = e.verdict === "approve" ? "Approved" : `<span class="bad">Sent back: ${(e.issues || []).map(esc).join("; ")}</span>`;
+  else if (e.agent === "guardrail") what = `<span class="bad">Stopped by ${esc(e.tripped)}: ${esc(e.detail || "")}</span>`;
+  else if (e.agent === "solver") what = `${esc(e.status)}${e.objective !== null && e.objective !== undefined ? `, objective ${esc(e.objective)}` : ""}, ${e.seconds} s`;
+  else if (e.agent === "review_filter") what = `Ignored the reviewer's request for a rule you never stated: ${(e.ignored || []).map(esc).join("; ")}`;
+  else if (e.agent === "diagnoser") what = `Conflicting rules: ${(e.conflict || []).map(esc).join("; ")}`;
+  else if (e.gave_up) what = `<span class="bad">Gave up: ${esc(e.last_problem)}</span>`;
+  const name = e.agent === "review_filter" ? "quote check" : e.agent.replace("_", " ");
+  return `<tr><td>${e.t} s</td><td>${esc(name[0].toUpperCase() + name.slice(1))}</td><td>${what}</td></tr>`;
+}
+
+function wire() {
+  document.querySelectorAll(".rule .row > button").forEach((b) => b.onclick = () => {
+    const li = b.closest(".rule"); li.classList.toggle("open"); b.setAttribute("aria-expanded", li.classList.contains("open"));
+  });
+  document.querySelector(".solve")?.addEventListener("click", solve);
+  document.querySelectorAll("[data-tab]").forEach((b) => b.onclick = () => { state.tab = b.dataset.tab; fx.tab = true; render(); save(); $("work").scrollTo({ top: 0 }); });
+  document.querySelectorAll("[data-pin]").forEach((b) => b.onclick = () => {
+    const pin = JSON.parse(b.dataset.pin);
+    editPlan([pin], [], `Took ${pin.label}.`);
+  });
+  document.querySelectorAll("[data-unpin]").forEach((b) => b.onclick = () => editPlan([], [b.dataset.unpin], "Removed that change."));
+  document.querySelector(".toggle-math")?.addEventListener("click", () => { state.showMath = !state.showMath; render(); save(); });
+  document.querySelector("[data-compare]")?.addEventListener("click", () => {
+    state.showCompare = true;
+    if (!state.compare.pending) fx.compare = true;
+    clearInterval(compareTicker);
+    if (state.compare.pending) compareTicker = setInterval(() => {
+      const el = document.getElementById("compareSecs");
+      if (el) el.textContent = `${Math.round((Date.now() - compareStarted) / 1000)} s`;
+    }, 1000);
+    render(); save();
+    document.querySelector(".compare")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  document.querySelector("[data-compare-retry]")?.addEventListener("click", () => {
+    prefetchCompare(state.result, true); render(); save();
+    compareTicker = setInterval(() => {
+      const el = document.getElementById("compareSecs");
+      if (el) el.textContent = `${Math.round((Date.now() - compareStarted) / 1000)} s`;
+    }, 1000);
+  });
+  document.querySelectorAll("[data-fix]").forEach((b) => b.onclick = () => send(state.result.suggestions[+b.dataset.fix].request));
+  document.querySelectorAll("[data-example]").forEach((b) => b.onclick = () => useExample(+b.dataset.example));
+  document.querySelectorAll(".solve, .fixes button").forEach((b) => b.disabled = state.busy);
+}
+
+// ---------- examples ----------
+
+function useExample(i) {
+  closeExamples();
+  const ex = state.examples[i];
+  if (ex.tables && ex.tables.length) { state.tables = ex.tables.map((t) => ({ ...t })); render(); save(); }
+  $("input").value = ex.prompt; $("input").focus();
+}
+
+$("attachBtn").onclick = () => $("fileInput").click();
+$("fileInput").onchange = async () => {
+  const file = $("fileInput").files[0];
+  $("fileInput").value = "";
+  if (!file) return;
+  const form = new FormData(); form.append("file", file);
+  let data = null;
+  try {
+    const res = await fetch("/api/parse_table", { method: "POST", body: form });
+    data = await res.json();
+    if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : "That file couldn't be read.");
+  } catch (err) { say("assistant", `${file.name}: ${err.message || "That file couldn't be read."}`, "error"); save(); return; }
+  if (state.tables.length >= 5 && !state.tables.some((t) => t.name === data.name)) { say("assistant", "You can attach up to 5 tables. Remove one first.", "error"); return; }
+  state.tables = [...state.tables.filter((t) => t.name !== data.name), data];
+  render(); save();
+};
+function closeExamples() { $("exampleMenu").hidden = true; $("examplesBtn").setAttribute("aria-expanded", "false"); }
+$("examplesBtn").onclick = () => {
+  const menu = $("exampleMenu");
+  menu.innerHTML = state.examples.map((e, i) => `<button type="button" data-example="${i}">${esc(e.title)}<small>${esc(e.prompt)}</small></button>`).join("");
+  menu.querySelectorAll("button").forEach((b) => b.onclick = () => useExample(+b.dataset.example));
+  menu.hidden = !menu.hidden;
+  $("examplesBtn").setAttribute("aria-expanded", String(!menu.hidden));
+};
+document.addEventListener("click", (e) => { if (!e.target.closest("#exampleMenu, #examplesBtn")) closeExamples(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeExamples(); });
+
+$("form").onsubmit = (e) => { e.preventDefault(); send($("input").value); };
+$("input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send($("input").value); } });
+$("reset").onclick = () => {
+  if (state.busy) return;
+  Object.assign(state, { tab: "rules", compare: null, showCompare: false, chat: [], tables: [], sentTables: [], modelTablesSig: "", ruleChanges: null, prevPlan: null,
+                         messages: [], model: null, token: null, checklist: [], formulation: null, critic: null, conflict: [], solved: false, result: null, trace: [], cost: null, runs: [] });
+  for (const k in tintFor) delete tintFor[k];
+  try { localStorage.removeItem("feasible.session"); } catch {}
+  $("log").innerHTML = ""; render();
+};
+
+// ---------- resizable split ----------
+const MIN_CHAT = 300, MIN_WORK = 420;
+function setChatWidth(px) {
+  const max = Math.max(MIN_CHAT, window.innerWidth - MIN_WORK);
+  const w = Math.round(Math.min(Math.max(px, MIN_CHAT), max));
+  document.querySelector("main").style.setProperty("--chat-w", `${w}px`);
+  $("splitter").setAttribute("aria-valuenow", w);
+  try { localStorage.setItem("feasible.chatWidth", w); } catch {}
+}
+(() => {
+  let saved = null;
+  try { saved = +localStorage.getItem("feasible.chatWidth"); } catch {}
+  setChatWidth(saved || Math.min(560, Math.max(420, window.innerWidth * 0.36)));
+  const sp = $("splitter");
+  sp.addEventListener("pointerdown", (e) => {
+    e.preventDefault(); sp.setPointerCapture(e.pointerId); sp.classList.add("dragging"); document.body.classList.add("resizing");
+  });
+  sp.addEventListener("pointermove", (e) => { if (sp.classList.contains("dragging")) setChatWidth(e.clientX); });
+  const stop = () => { sp.classList.remove("dragging"); document.body.classList.remove("resizing"); };
+  sp.addEventListener("pointerup", stop); sp.addEventListener("pointercancel", stop);
+  sp.addEventListener("dblclick", () => setChatWidth(Math.min(560, window.innerWidth * 0.36)));
+  sp.addEventListener("keydown", (e) => {
+    const cur = $("chat").getBoundingClientRect().width;
+    if (e.key === "ArrowLeft") { e.preventDefault(); setChatWidth(cur - 32); }
+    if (e.key === "ArrowRight") { e.preventDefault(); setChatWidth(cur + 32); }
+  });
+})();
+window.addEventListener("load", () => { if (state.showMath && state.model) render(); });
+
+(async () => {
+  restore();
+  render();
+  try { state.examples = await (await fetch("/api/examples")).json(); } catch {}
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+{
+ "title": "Cheapest lunch",
+ "sets": [
+  {
+   "name": "F",
+   "elements": [
+    "rice",
+    "beans",
+    "chicken",
+    "veg"
+   ]
+  }
+ ],
+ "params": [
+  {
+   "name": "cost",
+   "index": [
+    "F"
+   ],
+   "entries": [
+    {
+     "key": [
+      "rice"
+     ],
+     "value": 0.4
+    },
+    {
+     "key": [
+      "beans"
+     ],
+     "value": 0.6
+    },
+    {
+     "key": [
+      "chicken"
+     ],
+     "value": 1.5
+    },
+    {
+     "key": [
+      "veg"
+     ],
+     "value": 0.5
+    }
+   ],
+   "default": null
+  },
+  {
+   "name": "protein",
+   "index": [
+    "F"
+   ],
+   "entries": [
+    {
+     "key": [
+      "rice"
+     ],
+     "value": 4
+    },
+    {
+     "key": [
+      "beans"
+     ],
+     "value": 8
+    },
+    {
+     "key": [
+      "chicken"
+     ],
+     "value": 25
+    },
+    {
+     "key": [
+      "veg"
+     ],
+     "value": 2
+    }
+   ],
+   "default": null
+  },
+  {
+   "name": "cal",
+   "index": [
+    "F"
+   ],
+   "entries": [
+    {
+     "key": [
+      "rice"
+     ],
+     "value": 200
+    },
+    {
+     "key": [
+      "beans"
+     ],
+     "value": 150
+    },
+    {
+     "key": [
+      "chicken"
+     ],
+     "value": 180
+    },
+    {
+     "key": [
+      "veg"
+     ],
+     "value": 50
+    }
+   ],
+   "default": null
+  }
+ ],
+ "variables": [
+  {
+   "name": "q",
+   "index": [
+    "F"
+   ],
+   "type": "continuous",
+   "lower": 0,
+   "upper": null,
+   "meaning": "servings"
+  }
+ ],
+ "constraints": [
+  {
+   "label": "Protein",
+   "kind": "rule",
+   "source": "",
+   "forall": "",
+   "expr": "sum(protein[f]*q[f] for f in F) >= 20"
+  },
+  {
+   "label": "Calories min",
+   "kind": "rule",
+   "source": "",
+   "forall": "",
+   "expr": "sum(cal[f]*q[f] for f in F) >= 400"
+  },
+  {
+   "label": "Calories max",
+   "kind": "rule",
+   "source": "",
+   "forall": "",
+   "expr": "sum(cal[f]*q[f] for f in F) <= 600"
+  },
+  {
+   "label": "Veg",
+   "kind": "rule",
+   "source": "",
+   "forall": "",
+   "expr": "q['veg'] >= 1"
+  }
+ ],
+ "objective": {
+  "sense": "minimize",
+  "expr": "sum(cost[f]*q[f] for f in F)",
+  "label": "Cheapest lunch"
+ },
+ "views": [],
+ "assumptions": [],
+ "unsupported": []
+}

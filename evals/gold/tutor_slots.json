@@ -1,0 +1,162 @@
+{
+ "title": "Minimize dislike",
+ "sets": [
+  {
+   "name": "T",
+   "elements": [
+    "Priya",
+    "Sam",
+    "Lena"
+   ]
+  },
+  {
+   "name": "D",
+   "elements": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu"
+   ]
+  }
+ ],
+ "params": [
+  {
+   "name": "dislike",
+   "index": [
+    "T",
+    "D"
+   ],
+   "entries": [
+    {
+     "key": [
+      "Priya",
+      "Mon"
+     ],
+     "value": 0
+    },
+    {
+     "key": [
+      "Priya",
+      "Tue"
+     ],
+     "value": 2
+    },
+    {
+     "key": [
+      "Priya",
+      "Wed"
+     ],
+     "value": 1
+    },
+    {
+     "key": [
+      "Priya",
+      "Thu"
+     ],
+     "value": 3
+    },
+    {
+     "key": [
+      "Sam",
+      "Mon"
+     ],
+     "value": 1
+    },
+    {
+     "key": [
+      "Sam",
+      "Tue"
+     ],
+     "value": 0
+    },
+    {
+     "key": [
+      "Sam",
+      "Wed"
+     ],
+     "value": 3
+    },
+    {
+     "key": [
+      "Sam",
+      "Thu"
+     ],
+     "value": 1
+    },
+    {
+     "key": [
+      "Lena",
+      "Mon"
+     ],
+     "value": 2
+    },
+    {
+     "key": [
+      "Lena",
+      "Tue"
+     ],
+     "value": 1
+    },
+    {
+     "key": [
+      "Lena",
+      "Wed"
+     ],
+     "value": 0
+    },
+    {
+     "key": [
+      "Lena",
+      "Thu"
+     ],
+     "value": 2
+    }
+   ],
+   "default": null
+  }
+ ],
+ "variables": [
+  {
+   "name": "y",
+   "index": [
+    "T",
+    "D"
+   ],
+   "type": "binary",
+   "lower": 0,
+   "upper": null,
+   "meaning": "tutor t takes slot d"
+  }
+ ],
+ "constraints": [
+  {
+   "label": "One tutor per slot",
+   "kind": "rule",
+   "source": "",
+   "forall": "for d in D",
+   "expr": "sum(y[t,d] for t in T) == 1"
+  },
+  {
+   "label": "Max 2 slots",
+   "kind": "rule",
+   "source": "",
+   "forall": "for t in T",
+   "expr": "sum(y[t,d] for d in D) <= 2"
+  },
+  {
+   "label": "Sam not Wed",
+   "kind": "rule",
+   "source": "",
+   "forall": "",
+   "expr": "y['Sam','Wed'] == 0"
+  }
+ ],
+ "objective": {
+  "sense": "minimize",
+  "expr": "sum(dislike[t,d]*y[t,d] for t in T for d in D)",
+  "label": "Minimize dislike"
+ },
+ "views": [],
+ "assumptions": [],
+ "unsupported": []
+}

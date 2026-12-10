@@ -1,0 +1,126 @@
+{
+ "title": "Minimize cost",
+ "sets": [
+  {
+   "name": "W",
+   "elements": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  }
+ ],
+ "params": [
+  {
+   "name": "dem",
+   "index": [
+    "W"
+   ],
+   "entries": [
+    {
+     "key": [
+      "1"
+     ],
+     "value": 80
+    },
+    {
+     "key": [
+      "2"
+     ],
+     "value": 120
+    },
+    {
+     "key": [
+      "3"
+     ],
+     "value": 60
+    },
+    {
+     "key": [
+      "4"
+     ],
+     "value": 150
+    }
+   ],
+   "default": null
+  }
+ ],
+ "variables": [
+  {
+   "name": "r",
+   "index": [
+    "W"
+   ],
+   "type": "continuous",
+   "lower": 0,
+   "upper": null,
+   "meaning": "regular"
+  },
+  {
+   "name": "o",
+   "index": [
+    "W"
+   ],
+   "type": "continuous",
+   "lower": 0,
+   "upper": null,
+   "meaning": "overtime"
+  },
+  {
+   "name": "inv",
+   "index": [
+    "W"
+   ],
+   "type": "continuous",
+   "lower": 0,
+   "upper": null,
+   "meaning": "end stock"
+  }
+ ],
+ "constraints": [
+  {
+   "label": "Regular cap",
+   "kind": "rule",
+   "source": "",
+   "forall": "for w in W",
+   "expr": "r[w] <= 100"
+  },
+  {
+   "label": "Overtime cap",
+   "kind": "rule",
+   "source": "",
+   "forall": "for w in W",
+   "expr": "o[w] <= 30"
+  },
+  {
+   "label": "Week 1 balance",
+   "kind": "structure",
+   "source": "",
+   "forall": "",
+   "expr": "inv[1] == r[1] + o[1] - dem[1]"
+  },
+  {
+   "label": "Balance",
+   "kind": "structure",
+   "source": "",
+   "forall": "for w in W if w > 1",
+   "expr": "inv[w] == inv[w-1] + r[w] + o[w] - dem[w]"
+  },
+  {
+   "label": "Nothing left at the end",
+   "kind": "rule",
+   "source": "",
+   "forall": "",
+   "expr": "inv[4] == 0"
+  }
+ ],
+ "objective": {
+  "sense": "minimize",
+  "expr": "sum(4*r[w] + 6*o[w] + 0.5*inv[w] for w in W)",
+  "label": "Minimize cost"
+ },
+ "views": [],
+ "assumptions": [],
+ "unsupported": []
+}

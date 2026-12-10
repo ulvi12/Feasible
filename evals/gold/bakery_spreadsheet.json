@@ -1,0 +1,226 @@
+{
+ "title": "Daily bakery production",
+ "sets": [
+  {
+   "name": "P",
+   "from_table": {
+    "table": "bakery_products",
+    "column": "product"
+   }
+  }
+ ],
+ "params": [
+  {
+   "name": "price",
+   "index": [
+    "P"
+   ],
+   "from_table": {
+    "table": "bakery_products",
+    "key_columns": [
+     "product"
+    ],
+    "value_column": "price"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "flour",
+   "index": [
+    "P"
+   ],
+   "from_table": {
+    "table": "bakery_products",
+    "key_columns": [
+     "product"
+    ],
+    "value_column": "flour_kg"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "butter",
+   "index": [
+    "P"
+   ],
+   "from_table": {
+    "table": "bakery_products",
+    "key_columns": [
+     "product"
+    ],
+    "value_column": "butter_kg"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "sugar",
+   "index": [
+    "P"
+   ],
+   "from_table": {
+    "table": "bakery_products",
+    "key_columns": [
+     "product"
+    ],
+    "value_column": "sugar_kg"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "eggs",
+   "index": [
+    "P"
+   ],
+   "from_table": {
+    "table": "bakery_products",
+    "key_columns": [
+     "product"
+    ],
+    "value_column": "eggs"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "oven",
+   "index": [
+    "P"
+   ],
+   "from_table": {
+    "table": "bakery_products",
+    "key_columns": [
+     "product"
+    ],
+    "value_column": "oven_min"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "labor",
+   "index": [
+    "P"
+   ],
+   "from_table": {
+    "table": "bakery_products",
+    "key_columns": [
+     "product"
+    ],
+    "value_column": "labor_min"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "cap",
+   "index": [
+    "P"
+   ],
+   "from_table": {
+    "table": "bakery_products",
+    "key_columns": [
+     "product"
+    ],
+    "value_column": "max_daily_sales"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "least",
+   "index": [
+    "P"
+   ],
+   "from_table": {
+    "table": "bakery_products",
+    "key_columns": [
+     "product"
+    ],
+    "value_column": "min_daily"
+   },
+   "entries": [],
+   "default": null
+  }
+ ],
+ "variables": [
+  {
+   "name": "q",
+   "index": [
+    "P"
+   ],
+   "type": "integer",
+   "meaning": "how many of product p to bake"
+  }
+ ],
+ "constraints": [
+  {
+   "label": "Flour: at most 90 kg",
+   "kind": "rule",
+   "source": "90 kg of flour",
+   "expr": "sum(flour[p]*q[p] for p in P) <= 90"
+  },
+  {
+   "label": "Butter: at most 10 kg",
+   "kind": "rule",
+   "source": "10 kg of butter",
+   "expr": "sum(butter[p]*q[p] for p in P) <= 10"
+  },
+  {
+   "label": "Sugar: at most 8 kg",
+   "kind": "rule",
+   "source": "8 kg of sugar",
+   "expr": "sum(sugar[p]*q[p] for p in P) <= 8"
+  },
+  {
+   "label": "Eggs: at most 60",
+   "kind": "rule",
+   "source": "60 eggs",
+   "expr": "sum(eggs[p]*q[p] for p in P) <= 60"
+  },
+  {
+   "label": "Oven time: 3 ovens x 12 hours",
+   "kind": "rule",
+   "source": "three ovens that each run 12 hours",
+   "expr": "sum(oven[p]*q[p] for p in P) <= 2160"
+  },
+  {
+   "label": "Bakers' time: 3 bakers x 6 hours",
+   "kind": "rule",
+   "source": "three bakers working 6 hours each",
+   "expr": "sum(labor[p]*q[p] for p in P) <= 1080"
+  },
+  {
+   "label": "Don't bake more than you can sell",
+   "kind": "rule",
+   "source": "can't sell more than the daily sales limit",
+   "forall": "for p in P",
+   "expr": "q[p] <= cap[p]"
+  },
+  {
+   "label": "Bake at least the daily minimum",
+   "kind": "rule",
+   "source": "bake at least the daily minimum of every product",
+   "forall": "for p in P",
+   "expr": "q[p] >= least[p]"
+  }
+ ],
+ "objective": {
+  "sense": "maximize",
+  "expr": "sum(price[p]*q[p] for p in P)",
+  "label": "Daily revenue ($)"
+ },
+ "views": [
+  {
+   "title": "Bake today",
+   "variable": "q",
+   "rows": "P",
+   "columns": ""
+  }
+ ],
+ "assumptions": [],
+ "unsupported": []
+}

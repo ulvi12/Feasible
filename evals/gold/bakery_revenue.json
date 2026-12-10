@@ -1,0 +1,61 @@
+{
+ "title": "Maximize revenue",
+ "sets": [],
+ "params": [],
+ "variables": [
+  {
+   "name": "c",
+   "index": [],
+   "type": "integer",
+   "lower": 0,
+   "upper": null,
+   "meaning": "croissants"
+  },
+  {
+   "name": "s",
+   "index": [],
+   "type": "integer",
+   "lower": 0,
+   "upper": null,
+   "meaning": "sourdough loaves"
+  }
+ ],
+ "constraints": [
+  {
+   "label": "Flour",
+   "kind": "rule",
+   "source": "",
+   "forall": "",
+   "expr": "0.1*c + 0.5*s <= 40"
+  },
+  {
+   "label": "Butter",
+   "kind": "rule",
+   "source": "",
+   "forall": "",
+   "expr": "0.05*c <= 6"
+  },
+  {
+   "label": "Oven minutes",
+   "kind": "rule",
+   "source": "",
+   "forall": "",
+   "expr": "4*c + 10*s <= 480"
+  },
+  {
+   "label": "Croissant demand",
+   "kind": "rule",
+   "source": "",
+   "forall": "",
+   "expr": "c <= 100"
+  }
+ ],
+ "objective": {
+  "sense": "maximize",
+  "expr": "3.5*c + 7*s",
+  "label": "Maximize revenue"
+ },
+ "views": [],
+ "assumptions": [],
+ "unsupported": []
+}

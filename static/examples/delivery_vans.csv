@@ -1,0 +1,7 @@
+van,capacity_packages,cost_per_package,daily_cost,refrigerated,tall,max_stops
+A,120,$0.95,$40,1,0,8
+B,100,$0.80,$35,0,0,7
+C,90,$0.70,$30,0,1,7
+D,140,$1.10,$45,1,0,9
+E,80,$0.65,$25,0,1,6
+F,110,$0.90,$38,1,1,8

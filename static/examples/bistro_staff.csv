@@ -1,0 +1,13 @@
+name,hourly_wage,min_shifts,max_shifts,keyholder,cook
+Maria,$26,4,5,1,0
+Jon,$24,3,5,1,1
+Sam,$23,3,5,1,0
+Ana,$19,3,5,0,1
+Leo,$16,0,3,0,0
+Priya,$18,3,5,0,0
+Kai,$15,0,2,0,0
+Omar,$21,3,5,0,1
+Lena,$17,2,4,0,0
+Diego,$20,3,5,1,1
+Mei,$18,3,5,0,0
+Tom,$16,2,4,0,1

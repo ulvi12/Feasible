@@ -1,0 +1,26 @@
+[project]
+name = "feasible"
+version = "0.1.0"
+description = "Plain-English planning problems turned into checked optimization models and solved exactly"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "litellm>=1.50",
+  "google-auth>=2.0",
+  "pydantic>=2.10",
+  "pulp==2.9.0",
+  "openai-agents[litellm]>=0.26.2",
+  "openpyxl>=3.1.5",
+  "python-multipart>=0.0.34",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+testpaths = ["tests"]

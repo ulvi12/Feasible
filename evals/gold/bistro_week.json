@@ -1,0 +1,286 @@
+{
+ "title": "Bistro weekly schedule",
+ "sets": [
+  {
+   "name": "E",
+   "from_table": {
+    "table": "bistro_staff",
+    "column": "name"
+   }
+  },
+  {
+   "name": "D",
+   "elements": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ]
+  },
+  {
+   "name": "S",
+   "elements": [
+    "Open",
+    "Close"
+   ]
+  }
+ ],
+ "params": [
+  {
+   "name": "wage",
+   "index": [
+    "E"
+   ],
+   "from_table": {
+    "table": "bistro_staff",
+    "key_columns": [
+     "name"
+    ],
+    "value_column": "hourly_wage"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "lo",
+   "index": [
+    "E"
+   ],
+   "from_table": {
+    "table": "bistro_staff",
+    "key_columns": [
+     "name"
+    ],
+    "value_column": "min_shifts"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "hi",
+   "index": [
+    "E"
+   ],
+   "from_table": {
+    "table": "bistro_staff",
+    "key_columns": [
+     "name"
+    ],
+    "value_column": "max_shifts"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "key",
+   "index": [
+    "E"
+   ],
+   "from_table": {
+    "table": "bistro_staff",
+    "key_columns": [
+     "name"
+    ],
+    "value_column": "keyholder"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "cook",
+   "index": [
+    "E"
+   ],
+   "from_table": {
+    "table": "bistro_staff",
+    "key_columns": [
+     "name"
+    ],
+    "value_column": "cook"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "avail",
+   "index": [
+    "E",
+    "D"
+   ],
+   "from_table": {
+    "table": "bistro_availability",
+    "key_columns": [
+     "name",
+     "day"
+    ],
+    "value_column": "available"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "need",
+   "index": [
+    "D"
+   ],
+   "entries": [
+    {
+     "key": [
+      "Mon"
+     ],
+     "value": 3
+    },
+    {
+     "key": [
+      "Tue"
+     ],
+     "value": 3
+    },
+    {
+     "key": [
+      "Wed"
+     ],
+     "value": 3
+    },
+    {
+     "key": [
+      "Thu"
+     ],
+     "value": 3
+    },
+    {
+     "key": [
+      "Fri"
+     ],
+     "value": 4
+    },
+    {
+     "key": [
+      "Sat"
+     ],
+     "value": 4
+    },
+    {
+     "key": [
+      "Sun"
+     ],
+     "value": 4
+    }
+   ],
+   "default": null
+  },
+  {
+   "name": "hours",
+   "index": [],
+   "entries": [
+    {
+     "key": [],
+     "value": 8
+    }
+   ],
+   "default": null
+  }
+ ],
+ "variables": [
+  {
+   "name": "x",
+   "index": [
+    "E",
+    "D",
+    "S"
+   ],
+   "type": "binary",
+   "meaning": "1 if e works shift s on day d"
+  }
+ ],
+ "constraints": [
+  {
+   "label": "Each shift has the staff it needs",
+   "kind": "rule",
+   "source": "Monday to Thursday each shift needs 3 people; Friday to Sunday each shift needs 4",
+   "forall": "for d in D for s in S",
+   "expr": "sum(x[e,d,s] for e in E) == need[d]"
+  },
+  {
+   "label": "A key-holder on every shift",
+   "kind": "rule",
+   "source": "every shift needs at least one key-holder",
+   "forall": "for d in D for s in S",
+   "expr": "sum(key[e] * x[e,d,s] for e in E) >= 1"
+  },
+  {
+   "label": "A cook on every shift",
+   "kind": "rule",
+   "source": "every shift needs at least one cook",
+   "forall": "for d in D for s in S",
+   "expr": "sum(cook[e] * x[e,d,s] for e in E) >= 1"
+  },
+  {
+   "label": "Only on available days",
+   "kind": "rule",
+   "source": "nobody works a day they're unavailable",
+   "forall": "for e in E for d in D for s in S",
+   "expr": "x[e,d,s] <= avail[e,d]"
+  },
+  {
+   "label": "At most one shift a day",
+   "kind": "rule",
+   "source": "nobody works both shifts on the same day",
+   "forall": "for e in E for d in D",
+   "expr": "x[e,d,'Open'] + x[e,d,'Close'] <= 1"
+  },
+  {
+   "label": "No closing then opening the next morning",
+   "kind": "rule",
+   "source": "nobody closes and then opens the next morning",
+   "forall": "for e in E for i in range(len(D) - 1)",
+   "expr": "x[e,D[i],'Close'] + x[e,D[i+1],'Open'] <= 1"
+  },
+  {
+   "label": "Shifts within each person's contract",
+   "kind": "rule",
+   "source": "everyone works between their minimum and maximum shifts",
+   "forall": "for e in E",
+   "expr": "lo[e] <= sum(x[e,d,s] for d in D for s in S)"
+  },
+  {
+   "label": "No more than the contract maximum",
+   "kind": "rule",
+   "source": "everyone works between their minimum and maximum shifts",
+   "forall": "for e in E",
+   "expr": "sum(x[e,d,s] for d in D for s in S) <= hi[e]"
+  },
+  {
+   "label": "Jon and Ana never on the same shift",
+   "kind": "rule",
+   "source": "Jon and Ana shouldn't work the same shift",
+   "forall": "for d in D for s in S",
+   "expr": "x['Jon',d,s] + x['Ana',d,s] <= 1"
+  },
+  {
+   "label": "Weekend closes need two key-holders",
+   "kind": "rule",
+   "source": "Friday and Saturday closing shifts need two key-holders",
+   "forall": "for d in ['Fri','Sat']",
+   "expr": "sum(key[e] * x[e,d,'Close'] for e in E) >= 2"
+  }
+ ],
+ "objective": {
+  "sense": "minimize",
+  "expr": "sum(hours * wage[e] * x[e,d,s] for e in E for d in D for s in S)",
+  "label": "Weekly wage cost ($)"
+ },
+ "views": [
+  {
+   "title": "Weekly schedule",
+   "variable": "x",
+   "rows": "D",
+   "columns": "S"
+  }
+ ],
+ "assumptions": [],
+ "unsupported": []
+}

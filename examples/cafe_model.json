@@ -1,0 +1,172 @@
+{
+  "title": "Corner Caf\u00e9 weekly schedule",
+  "sets": [
+    {
+      "name": "E",
+      "elements": [
+        "Maria",
+        "Jon",
+        "Ana",
+        "Leo"
+      ]
+    },
+    {
+      "name": "D",
+      "elements": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri"
+      ]
+    },
+    {
+      "name": "S",
+      "elements": [
+        "AM",
+        "PM"
+      ]
+    }
+  ],
+  "params": [
+    {
+      "name": "need",
+      "index": [
+        "S"
+      ],
+      "entries": [
+        {
+          "key": [
+            "AM"
+          ],
+          "value": 2
+        },
+        {
+          "key": [
+            "PM"
+          ],
+          "value": 1
+        }
+      ],
+      "default": null
+    },
+    {
+      "name": "min_off",
+      "index": [],
+      "entries": [
+        {
+          "key": [],
+          "value": 1
+        }
+      ],
+      "default": null
+    }
+  ],
+  "variables": [
+    {
+      "name": "x",
+      "index": [
+        "E",
+        "D",
+        "S"
+      ],
+      "type": "binary",
+      "lower": 0,
+      "upper": null,
+      "meaning": "x[e,d,s] = 1 if e works shift s on day d"
+    },
+    {
+      "name": "w",
+      "index": [
+        "E",
+        "D"
+      ],
+      "type": "binary",
+      "lower": 0,
+      "upper": null,
+      "meaning": "w[e,d] = 1 if e works at all on day d"
+    },
+    {
+      "name": "most",
+      "index": [],
+      "type": "integer",
+      "lower": 0,
+      "upper": null,
+      "meaning": "most shifts given to any one person"
+    },
+    {
+      "name": "least",
+      "index": [],
+      "type": "integer",
+      "lower": 0,
+      "upper": null,
+      "meaning": "fewest shifts given to any one person"
+    }
+  ],
+  "constraints": [
+    {
+      "label": "Each shift has exactly the staff it needs",
+      "kind": "rule",
+      "source": "Mornings need exactly 2 people and afternoons exactly 1",
+      "forall": "for d in D for s in S",
+      "expr": "sum(x[e,d,s] for e in E) == need[s]"
+    },
+    {
+      "label": "Maria can't work Tuesdays",
+      "kind": "rule",
+      "source": "Maria can't work Tuesdays",
+      "forall": "for s in S",
+      "expr": "x['Maria','Tue',s] == 0"
+    },
+    {
+      "label": "Jon and Ana never on the same shift",
+      "kind": "rule",
+      "source": "Jon and Ana shouldn't work the same shift",
+      "forall": "for d in D for s in S",
+      "expr": "x['Jon',d,s] + x['Ana',d,s] <= 1"
+    },
+    {
+      "label": "Everyone gets at least 1 day off",
+      "kind": "rule",
+      "source": "Everyone gets at least 1 day off",
+      "forall": "for e in E",
+      "expr": "sum(w[e,d] for d in D) <= len(D) - min_off"
+    },
+    {
+      "label": "Working a shift means working that day",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E for d in D for s in S",
+      "expr": "x[e,d,s] <= w[e,d]"
+    },
+    {
+      "label": "Track the busiest person",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "sum(x[e,d,s] for d in D for s in S) <= most"
+    },
+    {
+      "label": "Track the least busy person",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "sum(x[e,d,s] for d in D for s in S) >= least"
+    }
+  ],
+  "objective": {
+    "sense": "minimize",
+    "expr": "most - least",
+    "label": "Shift gap between the busiest and least busy person"
+  },
+  "views": [
+    {
+      "title": "Weekly schedule",
+      "variable": "x",
+      "rows": "D",
+      "columns": "S"
+    }
+  ],
+  "assumptions": [],
+  "unsupported": []
+}

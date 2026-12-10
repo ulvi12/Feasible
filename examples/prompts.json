@@ -1,0 +1,25 @@
+[
+ {
+  "title": "Bistro week",
+  "attachments": [
+   "bistro_staff.csv",
+   "bistro_availability.csv"
+  ],
+  "prompt": "Plan next week's rota for my bistro. Staff and availability are attached. We're open every day with an opening shift and a closing shift, 8 hours each. Monday to Thursday each shift needs 3 people; Friday to Sunday each shift needs 4. Every shift needs at least one key-holder and at least one cook. Nobody works a day they're unavailable, nobody works both shifts on the same day, and nobody closes and then opens the next morning. Everyone works between their minimum and maximum shifts. Jon and Ana shouldn't work the same shift. Friday and Saturday closing shifts need two key-holders. Keep the weekly wage bill as low as possible."
+ },
+ {
+  "title": "Bakery production",
+  "attachments": [
+   "bakery_products.csv"
+  ],
+  "prompt": "My product list is attached: 30 products with prices, ingredients, oven time and baker time per item, plus daily sales limits and minimums. Each day I have 90 kg of flour, 10 kg of butter, 8 kg of sugar, 60 eggs, three ovens that each run 12 hours, and three bakers working 6 hours each. I can't sell more than the daily sales limit of any product, and I have to bake at least the daily minimum of every product for my regulars. What should I bake each day to make the most revenue?"
+ },
+ {
+  "title": "Delivery vans",
+  "attachments": [
+   "delivery_stops.xlsx",
+   "delivery_vans.csv"
+  ],
+  "prompt": "Today's 30 delivery stops and my 6 vans are attached. Every stop is served by exactly one van. A van can't carry more than its package capacity, and a driver can do no more than the van's max_stops. Refrigerated stops need a refrigerated van, and tall vans can't go downtown. Each van that goes out costs its daily cost, plus its cost per package for every package it carries. Which van should serve each stop to keep the total cost lowest?"
+ }
+]

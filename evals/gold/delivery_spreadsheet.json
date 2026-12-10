@@ -1,0 +1,227 @@
+{
+ "title": "Delivery van assignment",
+ "sets": [
+  {
+   "name": "T",
+   "from_table": {
+    "table": "delivery_stops",
+    "column": "stop"
+   }
+  },
+  {
+   "name": "V",
+   "from_table": {
+    "table": "delivery_vans",
+    "column": "van"
+   }
+  }
+ ],
+ "params": [
+  {
+   "name": "pk",
+   "index": [
+    "T"
+   ],
+   "from_table": {
+    "table": "delivery_stops",
+    "key_columns": [
+     "stop"
+    ],
+    "value_column": "packages"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "cold",
+   "index": [
+    "T"
+   ],
+   "from_table": {
+    "table": "delivery_stops",
+    "key_columns": [
+     "stop"
+    ],
+    "value_column": "refrigerated"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "dt",
+   "index": [
+    "T"
+   ],
+   "from_table": {
+    "table": "delivery_stops",
+    "key_columns": [
+     "stop"
+    ],
+    "value_column": "downtown"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "cap",
+   "index": [
+    "V"
+   ],
+   "from_table": {
+    "table": "delivery_vans",
+    "key_columns": [
+     "van"
+    ],
+    "value_column": "capacity_packages"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "rate",
+   "index": [
+    "V"
+   ],
+   "from_table": {
+    "table": "delivery_vans",
+    "key_columns": [
+     "van"
+    ],
+    "value_column": "cost_per_package"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "fixed",
+   "index": [
+    "V"
+   ],
+   "from_table": {
+    "table": "delivery_vans",
+    "key_columns": [
+     "van"
+    ],
+    "value_column": "daily_cost"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "fridge",
+   "index": [
+    "V"
+   ],
+   "from_table": {
+    "table": "delivery_vans",
+    "key_columns": [
+     "van"
+    ],
+    "value_column": "refrigerated"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "tall",
+   "index": [
+    "V"
+   ],
+   "from_table": {
+    "table": "delivery_vans",
+    "key_columns": [
+     "van"
+    ],
+    "value_column": "tall"
+   },
+   "entries": [],
+   "default": null
+  },
+  {
+   "name": "maxs",
+   "index": [
+    "V"
+   ],
+   "from_table": {
+    "table": "delivery_vans",
+    "key_columns": [
+     "van"
+    ],
+    "value_column": "max_stops"
+   },
+   "entries": [],
+   "default": null
+  }
+ ],
+ "variables": [
+  {
+   "name": "x",
+   "index": [
+    "T",
+    "V"
+   ],
+   "type": "binary",
+   "meaning": "1 if stop t is served by van v"
+  },
+  {
+   "name": "use",
+   "index": [
+    "V"
+   ],
+   "type": "binary",
+   "meaning": "1 if van v goes out today"
+  }
+ ],
+ "constraints": [
+  {
+   "label": "Every stop gets exactly one van",
+   "kind": "rule",
+   "source": "every stop is served by exactly one van",
+   "forall": "for t in T",
+   "expr": "sum(x[t,v] for v in V) == 1"
+  },
+  {
+   "label": "Van capacity in packages",
+   "kind": "rule",
+   "source": "a van can't carry more than its package capacity",
+   "forall": "for v in V",
+   "expr": "sum(pk[t]*x[t,v] for t in T) <= cap[v]*use[v]"
+  },
+  {
+   "label": "Stops per van within the driver's limit",
+   "kind": "rule",
+   "source": "no more stops than the van's max_stops",
+   "forall": "for v in V",
+   "expr": "sum(x[t,v] for t in T) <= maxs[v]"
+  },
+  {
+   "label": "Refrigerated stops need a refrigerated van",
+   "kind": "rule",
+   "source": "refrigerated stops need a refrigerated van",
+   "forall": "for t in T for v in V",
+   "expr": "cold[t]*x[t,v] <= fridge[v]"
+  },
+  {
+   "label": "Tall vans can't go downtown",
+   "kind": "rule",
+   "source": "tall vans can't go downtown",
+   "forall": "for t in T for v in V",
+   "expr": "dt[t]*tall[v]*x[t,v] == 0"
+  }
+ ],
+ "objective": {
+  "sense": "minimize",
+  "expr": "sum(rate[v]*pk[t]*x[t,v] for t in T for v in V) + sum(fixed[v]*use[v] for v in V)",
+  "label": "Total delivery cost ($)"
+ },
+ "views": [
+  {
+   "title": "Stops on each van",
+   "variable": "x",
+   "rows": "V",
+   "columns": ""
+  }
+ ],
+ "assumptions": [],
+ "unsupported": []
+}

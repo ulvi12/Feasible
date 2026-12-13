@@ -4,4 +4,5 @@ __pycache__/
 .env
 evals/results/*.json
 !evals/results/.gitkeep
+!evals/results/final_*.json
 _to_delete/

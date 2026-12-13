@@ -55,6 +55,12 @@ def data_tables(items: list[TableIn]) -> list[DataTable]:
             for t in items]
 
 
+@app.get("/results")
+async def results():
+    # The evaluation results page (numbers from evals/results/final_*.json).
+    return HTMLResponse((ROOT / "results.html").read_text(encoding="utf-8"), headers={"Cache-Control": "no-store"})
+
+
 @app.get("/")
 async def index():
     # no-store: always serve the current page, never a copy the browser kept from an earlier version

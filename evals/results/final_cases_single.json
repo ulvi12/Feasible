@@ -1,0 +1,8278 @@
+{
+ "summary": {
+  "suite": "cases",
+  "mode": "single-shot",
+  "offset": 0,
+  "cases": 11,
+  "k": 3,
+  "critic": false,
+  "rung": 0,
+  "pass@1": 0.8787878787878788,
+  "pass@3": 0.9090909090909091,
+  "pass^3": 0.8181818181818182,
+  "usd_per_task_mean": 0.005909696969696969,
+  "usd_per_task_p90": 0.009288,
+  "seconds_per_task_mean": 5.59969696969697,
+  "llm_calls_mean": 2.272727272727273,
+  "escalated_rate": 0,
+  "check_failure_rate": 0.09090909090909091
+ },
+ "per_case": [
+  {
+   "id": "cafe_schedule",
+   "correct": 3,
+   "n": 3,
+   "failures": []
+  },
+  {
+   "id": "cafe_impossible_week",
+   "correct": 3,
+   "n": 3,
+   "failures": []
+  },
+  {
+   "id": "cafe_fix_after_conflict",
+   "correct": 2,
+   "n": 3,
+   "failures": [
+    "got infeasible None, want optimal 1"
+   ]
+  },
+  {
+   "id": "bakery_revenue",
+   "correct": 3,
+   "n": 3,
+   "failures": []
+  },
+  {
+   "id": "van_assignment",
+   "correct": 3,
+   "n": 3,
+   "failures": []
+  },
+  {
+   "id": "tutor_slots",
+   "correct": 3,
+   "n": 3,
+   "failures": []
+  },
+  {
+   "id": "daycare_lunch",
+   "correct": 0,
+   "n": 3,
+   "failures": [
+    "formulator returned error: I couldn't build a model that passes my checks. Last problem: These variables count whole things but came out fractional: 'x' (Number of servings of option o in a lunch) is continuous and the preview ",
+    "formulator returned error: I couldn't build a model that passes my checks. Last problem: These variables count whole things but came out fractional: 'x' (Number of servings of food option o in the lunch) is continuous and the p",
+    "formulator returned error: I couldn't build a model that passes my checks. Last problem: These variables count whole things but came out fractional: 'x' (Number of servings of food item f) is continuous and the preview gives x["
+   ]
+  },
+  {
+   "id": "candle_production",
+   "correct": 3,
+   "n": 3,
+   "failures": []
+  },
+  {
+   "id": "bistro_week",
+   "correct": 3,
+   "n": 3,
+   "failures": []
+  },
+  {
+   "id": "bakery_spreadsheet",
+   "correct": 3,
+   "n": 3,
+   "failures": []
+  },
+  {
+   "id": "delivery_spreadsheet",
+   "correct": 3,
+   "n": 3,
+   "failures": []
+  }
+ ],
+ "runs": [
+  {
+   "id": "cafe_schedule",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 1,
+   "final_model": {
+    "title": "Caf\u00e9 Shift Scheduling",
+    "sets": [
+     {
+      "name": "E",
+      "elements": [
+       "Maria",
+       "Jon",
+       "Ana",
+       "Leo"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "D",
+      "elements": [
+       "Mon",
+       "Tue",
+       "Wed",
+       "Thu",
+       "Fri"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "S",
+      "elements": [
+       "Morning",
+       "Afternoon"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "E",
+       "D",
+       "S"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee e works shift s on day d, 0 otherwise"
+     },
+     {
+      "name": "w",
+      "index": [
+       "E",
+       "D"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee e works at least one shift on day d, 0 otherwise"
+     },
+     {
+      "name": "total_shifts",
+      "index": [
+       "E"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Total number of shifts worked by employee e"
+     },
+     {
+      "name": "most",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Maximum shifts worked by any employee"
+     },
+     {
+      "name": "least",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Minimum shifts worked by any employee"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Mornings need exactly 2 people",
+      "kind": "rule",
+      "source": "Mornings need exactly 2 people",
+      "forall": "for d in D",
+      "expr": "sum(x[e,d,'Morning'] for e in E) == 2"
+     },
+     {
+      "label": "Afternoons need exactly 1 person",
+      "kind": "rule",
+      "source": "and afternoons exactly 1",
+      "forall": "for d in D",
+      "expr": "sum(x[e,d,'Afternoon'] for e in E) == 1"
+     },
+     {
+      "label": "Maria can't work Tuesdays",
+      "kind": "rule",
+      "source": "Maria can't work Tuesdays",
+      "forall": "",
+      "expr": "sum(x['Maria','Tue',s] for s in S) == 0"
+     },
+     {
+      "label": "Jon and Ana shouldn't work the same shift",
+      "kind": "rule",
+      "source": "Jon and Ana shouldn't work the same shift",
+      "forall": "for d in D for s in S",
+      "expr": "x['Jon',d,s] + x['Ana',d,s] <= 1"
+     },
+     {
+      "label": "Everyone gets at least 1 day off",
+      "kind": "rule",
+      "source": "Everyone gets at least 1 day off",
+      "forall": "for e in E",
+      "expr": "sum(w[e,d] for d in D) <= len(D) - 1"
+     },
+     {
+      "label": "Work day link rule",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E for d in D for s in S",
+      "expr": "x[e,d,s] <= w[e,d]"
+     },
+     {
+      "label": "Count total shifts per employee",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "total_shifts[e] == sum(x[e,d,s] for d in D for s in S)"
+     },
+     {
+      "label": "Most shifts bound",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "total_shifts[e] <= most"
+     },
+     {
+      "label": "Least shifts bound",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "least <= total_shifts[e]"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "most - least",
+     "label": "Spread between most and least shifts worked"
+    },
+    "views": [
+     {
+      "title": "Weekly Schedule",
+      "variable": "x",
+      "rows": "E",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 6.05,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.72,
+     "tokens_in": 304,
+     "tokens_out": 33,
+     "usd": 0.000174,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 8.86,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 6.53,
+     "tokens_in": 3945,
+     "tokens_out": 1242,
+     "usd": 0.004288,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 8.95,
+     "ok": true,
+     "status": "optimal",
+     "variables": 66,
+     "constraints": 77,
+     "notes": [
+      "view 'Weekly Schedule': axes repaired to rows=D, columns=S"
+     ]
+    }
+   ],
+   "seconds": 9.05,
+   "usd": 0.004462,
+   "tokens": 5524,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "cafe_schedule",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 1,
+   "final_model": {
+    "title": "Cafe Shift Scheduling",
+    "sets": [
+     {
+      "name": "E",
+      "elements": [
+       "Maria",
+       "Jon",
+       "Ana",
+       "Leo"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "D",
+      "elements": [
+       "Mon",
+       "Tue",
+       "Wed",
+       "Thu",
+       "Fri"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "S",
+      "elements": [
+       "Morning",
+       "Afternoon"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "E",
+       "D",
+       "S"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee e works shift s on day d, 0 otherwise"
+     },
+     {
+      "name": "w",
+      "index": [
+       "E",
+       "D"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee e works at least one shift on day d, 0 otherwise"
+     },
+     {
+      "name": "total_shifts",
+      "index": [
+       "E"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": 10.0,
+      "meaning": "Total shifts worked by employee e"
+     },
+     {
+      "name": "most",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": 10.0,
+      "meaning": "Maximum shifts worked by any employee"
+     },
+     {
+      "name": "least",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": 10.0,
+      "meaning": "Minimum shifts worked by any employee"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Mornings need exactly 2 people",
+      "kind": "rule",
+      "source": "Mornings need exactly 2 people",
+      "forall": "for d in D",
+      "expr": "sum(x[e,d,'Morning'] for e in E) == 2"
+     },
+     {
+      "label": "Afternoons need exactly 1 person",
+      "kind": "rule",
+      "source": "and afternoons exactly 1",
+      "forall": "for d in D",
+      "expr": "sum(x[e,d,'Afternoon'] for e in E) == 1"
+     },
+     {
+      "label": "Maria can't work Tuesdays",
+      "kind": "rule",
+      "source": "Maria can't work Tuesdays.",
+      "forall": "",
+      "expr": "sum(x['Maria','Tue',s] for s in S) == 0"
+     },
+     {
+      "label": "Jon and Ana shouldn't work the same shift",
+      "kind": "rule",
+      "source": "Jon and Ana shouldn't work the same shift.",
+      "forall": "for d in D for s in S",
+      "expr": "x['Jon',d,s] + x['Ana',d,s] <= 1"
+     },
+     {
+      "label": "Everyone gets at least 1 day off",
+      "kind": "rule",
+      "source": "Everyone gets at least 1 day off.",
+      "forall": "for e in E",
+      "expr": "sum(w[e,d] for d in D) <= len(D) - 1"
+     },
+     {
+      "label": "Link daily working status",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E for d in D for s in S",
+      "expr": "x[e,d,s] <= w[e,d]"
+     },
+     {
+      "label": "Calculate total shifts per employee",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "total_shifts[e] == sum(x[e,d,s] for d in D for s in S)"
+     },
+     {
+      "label": "Track maximum shifts",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "total_shifts[e] <= most"
+     },
+     {
+      "label": "Track minimum shifts",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "total_shifts[e] >= least"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "most - least",
+     "label": "Shift gap between the busiest and least busy person"
+    },
+    "views": [
+     {
+      "title": "Schedule by Day and Shift",
+      "variable": "x",
+      "rows": "D",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 3.84,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.84,
+     "tokens_in": 304,
+     "tokens_out": 32,
+     "usd": 0.000171,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 6.56,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 6.56,
+     "tokens_in": 3945,
+     "tokens_out": 1240,
+     "usd": 0.004283,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 6.66,
+     "ok": true,
+     "status": "optimal",
+     "variables": 66,
+     "constraints": 77,
+     "notes": []
+    }
+   ],
+   "seconds": 6.74,
+   "usd": 0.004455,
+   "tokens": 5521,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "cafe_schedule",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 1,
+   "final_model": {
+    "title": "Caf\u00e9 Shift Scheduling",
+    "sets": [
+     {
+      "name": "E",
+      "elements": [
+       "Maria",
+       "Jon",
+       "Ana",
+       "Leo"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "D",
+      "elements": [
+       "Mon",
+       "Tue",
+       "Wed",
+       "Thu",
+       "Fri"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "S",
+      "elements": [
+       "Morning",
+       "Afternoon"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "E",
+       "D",
+       "S"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee works the shift, 0 otherwise"
+     },
+     {
+      "name": "w",
+      "index": [
+       "E",
+       "D"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee works at least one shift on day d"
+     },
+     {
+      "name": "most_shifts",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Maximum shifts worked by any employee"
+     },
+     {
+      "name": "least_shifts",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Minimum shifts worked by any employee"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Mornings need exactly 2 people",
+      "kind": "rule",
+      "source": "Mornings need exactly 2 people and afternoons exactly 1.",
+      "forall": "for d in D",
+      "expr": "sum(x[e,d,'Morning'] for e in E) == 2"
+     },
+     {
+      "label": "Afternoons need exactly 1 person",
+      "kind": "rule",
+      "source": "Mornings need exactly 2 people and afternoons exactly 1.",
+      "forall": "for d in D",
+      "expr": "sum(x[e,d,'Afternoon'] for e in E) == 1"
+     },
+     {
+      "label": "Maria can't work Tuesdays",
+      "kind": "rule",
+      "source": "Maria can't work Tuesdays.",
+      "forall": "",
+      "expr": "sum(x['Maria','Tue',s] for s in S) == 0"
+     },
+     {
+      "label": "Jon and Ana shouldn't work the same shift",
+      "kind": "rule",
+      "source": "Jon and Ana shouldn't work the same shift.",
+      "forall": "for d in D for s in S",
+      "expr": "x['Jon',d,s] + x['Ana',d,s] <= 1"
+     },
+     {
+      "label": "Link daily work indicator for days off",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E for d in D for s in S",
+      "expr": "x[e,d,s] <= w[e,d]"
+     },
+     {
+      "label": "Everyone gets at least 1 day off",
+      "kind": "rule",
+      "source": "Everyone gets at least 1 day off.",
+      "forall": "for e in E",
+      "expr": "sum(w[e,d] for d in D) <= len(D) - 1"
+     },
+     {
+      "label": "Track most shifts for fairness",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "sum(x[e,d,s] for d in D for s in S) <= most_shifts"
+     },
+     {
+      "label": "Track least shifts for fairness",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "sum(x[e,d,s] for d in D for s in S) >= least_shifts"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "most_shifts - least_shifts",
+     "label": "Difference between maximum and minimum shifts worked by an employee"
+    },
+    "views": [
+     {
+      "title": "Staff Schedule - Morning",
+      "variable": "x",
+      "rows": "E",
+      "columns": ""
+     },
+     {
+      "title": "Staff Schedule - Afternoon",
+      "variable": "x",
+      "rows": "E",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 3.69,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.69,
+     "tokens_in": 304,
+     "tokens_out": 33,
+     "usd": 0.000174,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 6.39,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 6.39,
+     "tokens_in": 3945,
+     "tokens_out": 1187,
+     "usd": 0.004151,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 6.47,
+     "ok": true,
+     "status": "optimal",
+     "variables": 62,
+     "constraints": 73,
+     "notes": [
+      "dropped 1 duplicate table(s)",
+      "view 'Staff Schedule - Morning': axes repaired to rows=D, columns=S"
+     ]
+    }
+   ],
+   "seconds": 6.55,
+   "usd": 0.004325,
+   "tokens": 5469,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "cafe_impossible_week",
+   "passed": true,
+   "critic": "skipped",
+   "status": "infeasible",
+   "objective": null,
+   "conflict": [
+    "Mornings need exactly 2 people",
+    "Maria can't work Tuesdays",
+    "Jon and Ana shouldn't work the same shift",
+    "Leo is off Monday and Tuesday"
+   ],
+   "relaxation": [
+    {
+     "rule": "Mornings need exactly 2 people",
+     "where": "d=Tuesday",
+     "by": 1,
+     "direction": "short"
+    }
+   ],
+   "final_model": {
+    "title": "Caf\u00e9 Shift Scheduling",
+    "sets": [
+     {
+      "name": "E",
+      "elements": [
+       "Maria",
+       "Jon",
+       "Ana",
+       "Leo"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "D",
+      "elements": [
+       "Monday",
+       "Tuesday",
+       "Wednesday",
+       "Thursday",
+       "Friday"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "S",
+      "elements": [
+       "Morning",
+       "Afternoon"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "E",
+       "D",
+       "S"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee e works shift s on day d"
+     },
+     {
+      "name": "w",
+      "index": [
+       "E",
+       "D"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee e works at least one shift on day d"
+     },
+     {
+      "name": "most_shifts",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Max shifts worked by any employee"
+     },
+     {
+      "name": "least_shifts",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Min shifts worked by any employee"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Mornings need exactly 2 people",
+      "kind": "rule",
+      "source": "Mornings need exactly 2 people",
+      "forall": "for d in D",
+      "expr": "sum(x[e,d,'Morning'] for e in E) == 2"
+     },
+     {
+      "label": "Afternoons need exactly 1 person",
+      "kind": "rule",
+      "source": "afternoons exactly 1",
+      "forall": "for d in D",
+      "expr": "sum(x[e,d,'Afternoon'] for e in E) == 1"
+     },
+     {
+      "label": "Maria can't work Tuesdays",
+      "kind": "rule",
+      "source": "Maria can't work Tuesdays",
+      "forall": "",
+      "expr": "x['Maria','Tuesday','Morning'] + x['Maria','Tuesday','Afternoon'] == 0"
+     },
+     {
+      "label": "Jon and Ana shouldn't work the same shift",
+      "kind": "rule",
+      "source": "Jon and Ana shouldn't work the same shift",
+      "forall": "for d in D for s in S",
+      "expr": "x['Jon',d,s] + x['Ana',d,s] <= 1"
+     },
+     {
+      "label": "Link work indicator w to shifts",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E for d in D for s in S",
+      "expr": "x[e,d,s] <= w[e,d]"
+     },
+     {
+      "label": "Everyone gets at least 1 day off",
+      "kind": "rule",
+      "source": "give everyone at least 2 days off",
+      "forall": "for e in E",
+      "expr": "sum(w[e,d] for d in D) <= len(D) - 2"
+     },
+     {
+      "label": "Leo is off Monday and Tuesday",
+      "kind": "rule",
+      "source": "Leo is taking Monday and Tuesday off this week",
+      "forall": "",
+      "expr": "w['Leo','Monday'] + w['Leo','Tuesday'] == 0"
+     },
+     {
+      "label": "Define most shifts",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "sum(x[e,d,s] for d in D for s in S) <= most_shifts"
+     },
+     {
+      "label": "Define least shifts",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "sum(x[e,d,s] for d in D for s in S) >= least_shifts"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "most_shifts - least_shifts",
+     "label": "Shift gap between the busiest and least busy person"
+    },
+    "views": [
+     {
+      "title": "Morning Schedule",
+      "variable": "x",
+      "rows": "E",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 3.7,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.7,
+     "tokens_in": 304,
+     "tokens_out": 27,
+     "usd": 0.000159,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 6.25,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 6.25,
+     "tokens_in": 3945,
+     "tokens_out": 1119,
+     "usd": 0.003981,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 6.33,
+     "ok": true,
+     "status": "optimal",
+     "variables": 62,
+     "constraints": 73,
+     "notes": [
+      "view 'Morning Schedule': axes repaired to rows=D, columns=S"
+     ]
+    },
+    {
+     "agent": "router",
+     "t": 6.33,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "formulator",
+     "t": 9.81,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.48,
+     "tokens_in": 4693,
+     "tokens_out": 1322,
+     "usd": 0.004713,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 10.5,
+     "ok": true,
+     "status": "infeasible",
+     "variables": 62,
+     "constraints": 74,
+     "notes": [
+      "view 'Morning Schedule': axes repaired to rows=D, columns=S"
+     ]
+    }
+   ],
+   "seconds": 11.16,
+   "usd": 0.008853,
+   "tokens": 11410,
+   "llm_calls": 3,
+   "formulator_attempts": 2,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "cafe_impossible_week",
+   "passed": true,
+   "critic": "skipped",
+   "status": "infeasible",
+   "objective": null,
+   "conflict": [
+    "Mornings need exactly 2 people",
+    "Maria can't work Tuesdays",
+    "Jon and Ana shouldn't work the same shift",
+    "Leo is off Monday and Tuesday"
+   ],
+   "relaxation": [
+    {
+     "rule": "Mornings need exactly 2 people",
+     "where": "d=Tue",
+     "by": 1,
+     "direction": "short"
+    }
+   ],
+   "final_model": {
+    "title": "Caf\u00e9 Shift Scheduling",
+    "sets": [
+     {
+      "name": "E",
+      "elements": [
+       "Maria",
+       "Jon",
+       "Ana",
+       "Leo"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "D",
+      "elements": [
+       "Mon",
+       "Tue",
+       "Wed",
+       "Thu",
+       "Fri"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "S",
+      "elements": [
+       "Morning",
+       "Afternoon"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "E",
+       "D",
+       "S"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee e works shift s on day d, 0 otherwise"
+     },
+     {
+      "name": "w",
+      "index": [
+       "E",
+       "D"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee e works on day d, 0 otherwise"
+     },
+     {
+      "name": "total_shifts",
+      "index": [
+       "E"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Total shifts worked by employee e"
+     },
+     {
+      "name": "max_shifts",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Maximum shifts worked by any employee"
+     },
+     {
+      "name": "min_shifts",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Minimum shifts worked by any employee"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Mornings need exactly 2 people",
+      "kind": "rule",
+      "source": "Mornings need exactly 2 people",
+      "forall": "for d in D",
+      "expr": "sum(x[e,d,'Morning'] for e in E) == 2"
+     },
+     {
+      "label": "Afternoons need exactly 1 person",
+      "kind": "rule",
+      "source": "afternoons exactly 1",
+      "forall": "for d in D",
+      "expr": "sum(x[e,d,'Afternoon'] for e in E) == 1"
+     },
+     {
+      "label": "Maria can't work Tuesdays",
+      "kind": "rule",
+      "source": "Maria can't work Tuesdays.",
+      "forall": "",
+      "expr": "sum(x['Maria','Tue',s] for s in S) == 0"
+     },
+     {
+      "label": "Jon and Ana shouldn't work the same shift",
+      "kind": "rule",
+      "source": "Jon and Ana shouldn't work the same shift.",
+      "forall": "for d in D for s in S",
+      "expr": "x['Jon',d,s] + x['Ana',d,s] <= 1"
+     },
+     {
+      "label": "Everyone gets at least 1 day off",
+      "kind": "rule",
+      "source": "Also give everyone at least 2 days off.",
+      "forall": "for e in E",
+      "expr": "sum(w[e,d] for d in D) <= len(D) - 2"
+     },
+     {
+      "label": "Leo is off Monday and Tuesday",
+      "kind": "rule",
+      "source": "Leo is taking Monday and Tuesday off this week.",
+      "forall": "",
+      "expr": "sum(w['Leo',d] for d in ['Mon','Tue']) == 0"
+     },
+     {
+      "label": "Daily work indicator link",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E for d in D for s in S",
+      "expr": "x[e,d,s] <= w[e,d]"
+     },
+     {
+      "label": "Total shifts definition",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "total_shifts[e] == sum(x[e,d,s] for d in D for s in S)"
+     },
+     {
+      "label": "Max shifts tracking",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "total_shifts[e] <= max_shifts"
+     },
+     {
+      "label": "Min shifts tracking",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "total_shifts[e] >= min_shifts"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "max_shifts - min_shifts",
+     "label": "Shift gap between the busiest and least busy person"
+    },
+    "views": [
+     {
+      "title": "Weekly Schedule (Morning)",
+      "variable": "x",
+      "rows": "E",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.86,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.86,
+     "tokens_in": 304,
+     "tokens_out": 32,
+     "usd": 0.000171,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 3.42,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.42,
+     "tokens_in": 3945,
+     "tokens_out": 1250,
+     "usd": 0.004308,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 3.52,
+     "ok": true,
+     "status": "optimal",
+     "variables": 66,
+     "constraints": 77,
+     "notes": [
+      "view 'Weekly Schedule (Morning)': axes repaired to rows=D, columns=S"
+     ]
+    },
+    {
+     "agent": "router",
+     "t": 3.52,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "formulator",
+     "t": 7.11,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.59,
+     "tokens_in": 4753,
+     "tokens_out": 1353,
+     "usd": 0.004808,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 7.83,
+     "ok": true,
+     "status": "infeasible",
+     "variables": 66,
+     "constraints": 78,
+     "notes": [
+      "view 'Weekly Schedule (Morning)': axes repaired to rows=D, columns=S"
+     ]
+    }
+   ],
+   "seconds": 8.52,
+   "usd": 0.009288,
+   "tokens": 11637,
+   "llm_calls": 3,
+   "formulator_attempts": 2,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "cafe_impossible_week",
+   "passed": true,
+   "critic": "skipped",
+   "status": "infeasible",
+   "objective": null,
+   "conflict": [
+    "Mornings need exactly 2 people Tue",
+    "Maria can't work Tuesdays",
+    "Jon and Ana shouldn't work the same shift",
+    "Leo is off Monday and Tuesday part 2"
+   ],
+   "relaxation": [
+    {
+     "rule": "Mornings need exactly 2 people Tue",
+     "where": "",
+     "by": 1,
+     "direction": "short"
+    }
+   ],
+   "final_model": {
+    "title": "Cafe Shift Scheduling",
+    "sets": [
+     {
+      "name": "E",
+      "elements": [
+       "Maria",
+       "Jon",
+       "Ana",
+       "Leo"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "D",
+      "elements": [
+       "Mon",
+       "Tue",
+       "Wed",
+       "Thu",
+       "Fri"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "S",
+      "elements": [
+       "Morning",
+       "Afternoon"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "E",
+       "D",
+       "S"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee works shift on day"
+     },
+     {
+      "name": "w",
+      "index": [
+       "E",
+       "D"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee works at least one shift on day"
+     },
+     {
+      "name": "total_shifts",
+      "index": [
+       "E"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Total shifts worked by employee"
+     },
+     {
+      "name": "most",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Max shifts worked by any employee"
+     },
+     {
+      "name": "least",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Min shifts worked by any employee"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Mornings need exactly 2 people",
+      "kind": "rule",
+      "source": "Mornings need exactly 2 people",
+      "forall": "",
+      "expr": "sum(x[e,'Mon','Morning'] for e in E) == 2"
+     },
+     {
+      "label": "Mornings need exactly 2 people Tue",
+      "kind": "rule",
+      "source": "Mornings need exactly 2 people",
+      "forall": "",
+      "expr": "sum(x[e,'Tue','Morning'] for e in E) == 2"
+     },
+     {
+      "label": "Mornings need exactly 2 people Wed",
+      "kind": "rule",
+      "source": "Mornings need exactly 2 people",
+      "forall": "",
+      "expr": "sum(x[e,'Wed','Morning'] for e in E) == 2"
+     },
+     {
+      "label": "Mornings need exactly 2 people Thu",
+      "kind": "rule",
+      "source": "Mornings need exactly 2 people",
+      "forall": "",
+      "expr": "sum(x[e,'Thu','Morning'] for e in E) == 2"
+     },
+     {
+      "label": "Mornings need exactly 2 people Fri",
+      "kind": "rule",
+      "source": "Mornings need exactly 2 people",
+      "forall": "",
+      "expr": "sum(x[e,'Fri','Morning'] for e in E) == 2"
+     },
+     {
+      "label": "Afternoons need exactly 1 person",
+      "kind": "rule",
+      "source": "afternoons exactly 1",
+      "forall": "",
+      "expr": "sum(x[e,'Mon','Afternoon'] for e in E) == 1"
+     },
+     {
+      "label": "Afternoons need exactly 1 person Tue",
+      "kind": "rule",
+      "source": "afternoons exactly 1",
+      "forall": "",
+      "expr": "sum(x[e,'Tue','Afternoon'] for e in E) == 1"
+     },
+     {
+      "label": "Afternoons need exactly 1 person Wed",
+      "kind": "rule",
+      "source": "afternoons exactly 1",
+      "forall": "",
+      "expr": "sum(x[e,'Wed','Afternoon'] for e in E) == 1"
+     },
+     {
+      "label": "Afternoons need exactly 1 person Thu",
+      "kind": "rule",
+      "source": "afternoons exactly 1",
+      "forall": "",
+      "expr": "sum(x[e,'Thu','Afternoon'] for e in E) == 1"
+     },
+     {
+      "label": "Afternoons need exactly 1 person Fri",
+      "kind": "rule",
+      "source": "afternoons exactly 1",
+      "forall": "",
+      "expr": "sum(x[e,'Fri','Afternoon'] for e in E) == 1"
+     },
+     {
+      "label": "Maria can't work Tuesdays",
+      "kind": "rule",
+      "source": "Maria can't work Tuesdays.",
+      "forall": "",
+      "expr": "sum(x['Maria','Tue',s] for s in S) == 0"
+     },
+     {
+      "label": "Jon and Ana shouldn't work the same shift",
+      "kind": "rule",
+      "source": "Jon and Ana shouldn't work the same shift.",
+      "forall": "for d in D for s in S",
+      "expr": "x['Jon',d,s] + x['Ana',d,s] <= 1"
+     },
+     {
+      "label": "Leo is off Monday and Tuesday",
+      "kind": "rule",
+      "source": "Leo is taking Monday and Tuesday off this week.",
+      "forall": "",
+      "expr": "sum(x['Leo','Mon',s] for s in S) == 0"
+     },
+     {
+      "label": "Leo is off Monday and Tuesday part 2",
+      "kind": "rule",
+      "source": "Leo is taking Monday and Tuesday off this week.",
+      "forall": "",
+      "expr": "sum(x['Leo','Tue',s] for s in S) == 0"
+     },
+     {
+      "label": "Link shift work to daily work indicator",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E for d in D for s in S",
+      "expr": "x[e,d,s] <= w[e,d]"
+     },
+     {
+      "label": "Everyone gets at least 1 day off",
+      "kind": "rule",
+      "source": "Also give everyone at least 2 days off.",
+      "forall": "for e in E",
+      "expr": "sum(w[e,d] for d in D) <= len(D) - 2"
+     },
+     {
+      "label": "Calculate total shifts per employee",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "total_shifts[e] == sum(x[e,d,s] for d in D for s in S)"
+     },
+     {
+      "label": "Track most shifts",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "total_shifts[e] <= most"
+     },
+     {
+      "label": "Track least shifts",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "least <= total_shifts[e]"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "most - least",
+     "label": "Difference between most and least shifts worked"
+    },
+    "views": [
+     {
+      "title": "Staff Schedule",
+      "variable": "x",
+      "rows": "E",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.72,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.72,
+     "tokens_in": 304,
+     "tokens_out": 28,
+     "usd": 0.000161,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 4.44,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 4.44,
+     "tokens_in": 3945,
+     "tokens_out": 1752,
+     "usd": 0.005563,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 4.52,
+     "ok": true,
+     "status": "optimal",
+     "variables": 66,
+     "constraints": 77,
+     "notes": [
+      "view 'Staff Schedule': axes repaired to rows=D, columns=S"
+     ]
+    },
+    {
+     "agent": "router",
+     "t": 4.53,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "formulator",
+     "t": 9.5,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 4.97,
+     "tokens_in": 5112,
+     "tokens_out": 2064,
+     "usd": 0.006694,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 11.06,
+     "ok": true,
+     "status": "infeasible",
+     "variables": 66,
+     "constraints": 79,
+     "notes": [
+      "view 'Staff Schedule': axes repaired to rows=D, columns=S"
+     ]
+    }
+   ],
+   "seconds": 12.56,
+   "usd": 0.012418,
+   "tokens": 13205,
+   "llm_calls": 3,
+   "formulator_attempts": 2,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "cafe_fix_after_conflict",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 1,
+   "final_model": {
+    "title": "Caf\u00e9 Shift Scheduling",
+    "sets": [
+     {
+      "name": "E",
+      "elements": [
+       "Maria",
+       "Jon",
+       "Ana",
+       "Leo"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "D",
+      "elements": [
+       "Mon",
+       "Tue",
+       "Wed",
+       "Thu",
+       "Fri"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "S",
+      "elements": [
+       "Morning",
+       "Afternoon"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "E",
+       "D",
+       "S"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee e works shift s on day d"
+     },
+     {
+      "name": "w",
+      "index": [
+       "E",
+       "D"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee e works at least one shift on day d"
+     },
+     {
+      "name": "total_shifts",
+      "index": [
+       "E"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Total shifts worked by employee e"
+     },
+     {
+      "name": "most",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Maximum shifts worked by any employee"
+     },
+     {
+      "name": "least",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Minimum shifts worked by any employee"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Mornings need exactly 2 people",
+      "kind": "rule",
+      "source": "Mornings need exactly 2 people",
+      "forall": "for d in D",
+      "expr": "sum(x[e,d,'Morning'] for e in E) == 2"
+     },
+     {
+      "label": "Afternoons need exactly 1 person",
+      "kind": "rule",
+      "source": "and afternoons exactly 1",
+      "forall": "for d in D",
+      "expr": "sum(x[e,d,'Afternoon'] for e in E) == 1"
+     },
+     {
+      "label": "Maria can't work Tuesdays",
+      "kind": "rule",
+      "source": "Maria can't work Tuesdays",
+      "forall": "",
+      "expr": "sum(x['Maria','Tue',s] for s in S) == 0"
+     },
+     {
+      "label": "Jon and Ana shouldn't work the same shift",
+      "kind": "rule",
+      "source": "Jon and Ana shouldn't work the same shift",
+      "forall": "for d in D for s in S if not (d == 'Tue' and s == 'Morning')",
+      "expr": "x['Jon',d,s] + x['Ana',d,s] <= 1"
+     },
+     {
+      "label": "Shift linkage to work day",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E for d in D for s in S",
+      "expr": "x[e,d,s] <= w[e,d]"
+     },
+     {
+      "label": "Everyone gets at least 1 day off",
+      "kind": "rule",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "sum(w[e,d] for d in D) <= len(D) - 1"
+     },
+     {
+      "label": "Leo is taking Monday and Tuesday off",
+      "kind": "rule",
+      "source": "Leo is taking Monday and Tuesday off this week",
+      "forall": "",
+      "expr": "sum(x['Leo','Mon',s] for s in S) + sum(x['Leo','Tue',s] for s in S) == 0"
+     },
+     {
+      "label": "Give everyone at least 2 days off",
+      "kind": "rule",
+      "source": "Also give everyone at least 2 days off.",
+      "forall": "for e in E",
+      "expr": "sum(w[e,d] for d in D) <= len(D) - 2"
+     },
+     {
+      "label": "Jon and Ana work together on Tuesday morning only",
+      "kind": "rule",
+      "source": "Let Jon and Ana work together on Tuesday morning only.",
+      "forall": "",
+      "expr": "x['Jon','Tue','Morning'] + x['Ana','Tue','Morning'] == 2"
+     },
+     {
+      "label": "Calculate total shifts per employee",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "total_shifts[e] == sum(x[e,d,s] for d in D for s in S)"
+     },
+     {
+      "label": "Define most shifts",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "total_shifts[e] <= most"
+     },
+     {
+      "label": "Define least shifts",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "total_shifts[e] >= least"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "most - least",
+     "label": "Difference between maximum and minimum shifts worked by staff"
+    },
+    "views": [
+     {
+      "title": "Staff Schedule",
+      "variable": "x",
+      "rows": "E",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.84,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.83,
+     "tokens_in": 304,
+     "tokens_out": 33,
+     "usd": 0.000174,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 3.42,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.41,
+     "tokens_in": 3945,
+     "tokens_out": 1232,
+     "usd": 0.004263,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 3.51,
+     "ok": true,
+     "status": "optimal",
+     "variables": 66,
+     "constraints": 77,
+     "notes": [
+      "view 'Staff Schedule': axes repaired to rows=D, columns=S"
+     ]
+    },
+    {
+     "agent": "router",
+     "t": 3.51,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "formulator",
+     "t": 7.25,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.74,
+     "tokens_in": 4737,
+     "tokens_out": 1514,
+     "usd": 0.005206,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 8.14,
+     "ok": true,
+     "status": "infeasible",
+     "variables": 66,
+     "constraints": 82,
+     "notes": [
+      "view 'Staff Schedule': axes repaired to rows=D, columns=S"
+     ]
+    },
+    {
+     "agent": "router",
+     "t": 8.14,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "formulator",
+     "t": 14.61,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 6.45,
+     "tokens_in": 4900,
+     "tokens_out": 1602,
+     "usd": 0.005475,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 14.67,
+     "ok": true,
+     "status": "optimal",
+     "variables": 66,
+     "constraints": 82,
+     "notes": [
+      "view 'Staff Schedule': axes repaired to rows=D, columns=S"
+     ]
+    }
+   ],
+   "seconds": 14.75,
+   "usd": 0.015118,
+   "tokens": 18267,
+   "llm_calls": 4,
+   "formulator_attempts": 3,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "cafe_fix_after_conflict",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 1,
+   "final_model": {
+    "title": "Caf\u00e9 Shift Scheduling",
+    "sets": [
+     {
+      "name": "E",
+      "elements": [
+       "Maria",
+       "Jon",
+       "Ana",
+       "Leo"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "D",
+      "elements": [
+       "Mon",
+       "Tue",
+       "Wed",
+       "Thu",
+       "Fri"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "S",
+      "elements": [
+       "Morning",
+       "Afternoon"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "E",
+       "D",
+       "S"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee e works shift s on day d"
+     },
+     {
+      "name": "w",
+      "index": [
+       "E",
+       "D"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee e works at least one shift on day d"
+     },
+     {
+      "name": "total_shifts",
+      "index": [
+       "E"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Total shifts worked by employee e"
+     },
+     {
+      "name": "most",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Maximum shifts worked by any employee"
+     },
+     {
+      "name": "least",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Minimum shifts worked by any employee"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Mornings need exactly 2 people",
+      "kind": "rule",
+      "source": "Mornings need exactly 2 people",
+      "forall": "for d in D",
+      "expr": "sum(x[e,d,'Morning'] for e in E) == 2"
+     },
+     {
+      "label": "Afternoons need exactly 1 person",
+      "kind": "rule",
+      "source": "afternoons exactly 1",
+      "forall": "for d in D",
+      "expr": "sum(x[e,d,'Afternoon'] for e in E) == 1"
+     },
+     {
+      "label": "Maria can't work Tuesdays",
+      "kind": "rule",
+      "source": "Maria can't work Tuesdays.",
+      "forall": "",
+      "expr": "sum(x['Maria','Tue',s] for s in S) == 0"
+     },
+     {
+      "label": "Jon and Ana shouldn't work the same shift",
+      "kind": "rule",
+      "source": "Jon and Ana shouldn't work the same shift.",
+      "forall": "for d in D for s in S if not (d == 'Tue' and s == 'Morning')",
+      "expr": "x['Jon',d,s] + x['Ana',d,s] <= 1"
+     },
+     {
+      "label": "Jon and Ana work together on Tuesday morning",
+      "kind": "rule",
+      "source": "Let Jon and Ana work together on Tuesday morning only.",
+      "forall": "",
+      "expr": "x['Jon','Tue','Morning'] + x['Ana','Tue','Morning'] == 2"
+     },
+     {
+      "label": "Leo is taking Monday and Tuesday off",
+      "kind": "rule",
+      "source": "Leo is taking Monday and Tuesday off this week.",
+      "forall": "",
+      "expr": "sum(x['Leo','Mon',s] for s in S) == 0"
+     },
+     {
+      "label": "Leo is taking Tuesday off",
+      "kind": "rule",
+      "source": "Leo is taking Monday and Tuesday off this week.",
+      "forall": "",
+      "expr": "sum(x['Leo','Tue',s] for s in S) == 0"
+     },
+     {
+      "label": "Link shift presence to daily work flag",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E for d in D for s in S",
+      "expr": "x[e,d,s] <= w[e,d]"
+     },
+     {
+      "label": "Everyone gets at least 2 days off",
+      "kind": "rule",
+      "source": "Also give everyone at least 2 days off.",
+      "forall": "for e in E",
+      "expr": "sum(w[e,d] for d in D) <= len(D) - 2"
+     },
+     {
+      "label": "Calculate total shifts per employee",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "total_shifts[e] == sum(x[e,d,s] for d in D for s in S)"
+     },
+     {
+      "label": "Track most shifts",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "total_shifts[e] <= most"
+     },
+     {
+      "label": "Track least shifts",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "least <= total_shifts[e]"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "most - least",
+     "label": "Difference between the maximum and minimum shifts assigned to an employee"
+    },
+    "views": [
+     {
+      "title": "Morning Schedule",
+      "variable": "x",
+      "rows": "E",
+      "columns": "D"
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.67,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.67,
+     "tokens_in": 304,
+     "tokens_out": 33,
+     "usd": 0.000174,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 3.33,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.33,
+     "tokens_in": 3945,
+     "tokens_out": 1249,
+     "usd": 0.004306,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 3.42,
+     "ok": true,
+     "status": "optimal",
+     "variables": 66,
+     "constraints": 77,
+     "notes": [
+      "view 'Morning Schedule': axes repaired to rows=D, columns=S"
+     ]
+    },
+    {
+     "agent": "router",
+     "t": 3.42,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "formulator",
+     "t": 8.52,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 5.09,
+     "tokens_in": 4744,
+     "tokens_out": 1508,
+     "usd": 0.005193,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 9.33,
+     "ok": true,
+     "status": "infeasible",
+     "variables": 66,
+     "constraints": 79,
+     "notes": [
+      "view 'Morning Schedule': axes repaired to rows=D, columns=S"
+     ]
+    },
+    {
+     "agent": "router",
+     "t": 9.34,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "formulator",
+     "t": 13.48,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 4.14,
+     "tokens_in": 4893,
+     "tokens_out": 1598,
+     "usd": 0.005463,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 13.56,
+     "ok": true,
+     "status": "optimal",
+     "variables": 66,
+     "constraints": 79,
+     "notes": [
+      "view 'Morning Schedule': axes repaired to rows=D, columns=S"
+     ]
+    }
+   ],
+   "seconds": 13.64,
+   "usd": 0.015136,
+   "tokens": 18274,
+   "llm_calls": 4,
+   "formulator_attempts": 3,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "cafe_fix_after_conflict",
+   "passed": false,
+   "critic": "skipped",
+   "status": "infeasible",
+   "objective": null,
+   "failure": "got infeasible None, want optimal 1",
+   "final_model": {
+    "title": "Caf\u00e9 Shift Scheduling",
+    "sets": [
+     {
+      "name": "E",
+      "elements": [
+       "Maria",
+       "Jon",
+       "Ana",
+       "Leo"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "D",
+      "elements": [
+       "Mon",
+       "Tue",
+       "Wed",
+       "Thu",
+       "Fri"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "S",
+      "elements": [
+       "Morning",
+       "Afternoon"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "E",
+       "D",
+       "S"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee e works shift s on day d, 0 otherwise"
+     },
+     {
+      "name": "w",
+      "index": [
+       "E",
+       "D"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee e works on day d, 0 otherwise"
+     },
+     {
+      "name": "most_shifts",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Maximum shifts worked by any employee"
+     },
+     {
+      "name": "least_shifts",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Minimum shifts worked by any employee"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Mornings need exactly 2 people",
+      "kind": "rule",
+      "source": "Mornings need exactly 2 people",
+      "forall": "for d in D",
+      "expr": "sum(x[e,d,'Morning'] for e in E) == 2"
+     },
+     {
+      "label": "Afternoons need exactly 1 person",
+      "kind": "rule",
+      "source": "afternoons exactly 1",
+      "forall": "for d in D",
+      "expr": "sum(x[e,d,'Afternoon'] for e in E) == 1"
+     },
+     {
+      "label": "Maria can't work Tuesdays",
+      "kind": "rule",
+      "source": "Maria can't work Tuesdays",
+      "forall": "",
+      "expr": "x['Maria','Tue','Morning'] + x['Maria','Tue','Afternoon'] == 0"
+     },
+     {
+      "label": "Jon and Ana shouldn't work the same shift",
+      "kind": "rule",
+      "source": "Jon and Ana shouldn't work the same shift",
+      "forall": "for d in D for s in S",
+      "expr": "x['Jon',d,s] + x['Ana',d,s] <= 1"
+     },
+     {
+      "label": "Everyone gets at least 1 day off",
+      "kind": "rule",
+      "source": "Also give everyone at least 2 days off",
+      "forall": "for e in E",
+      "expr": "sum(w[e,d] for d in D) <= len(D) - 2"
+     },
+     {
+      "label": "Leo is off Monday and Tuesday",
+      "kind": "rule",
+      "source": "Leo is taking Monday and Tuesday off this week.",
+      "forall": "for d in ['Mon', 'Tue'] for s in S",
+      "expr": "x['Leo',d,s] == 0"
+     },
+     {
+      "label": "Jon and Ana work together on Tuesday morning only",
+      "kind": "rule",
+      "source": "Let Jon and Ana work together on Tuesday morning only.",
+      "forall": "",
+      "expr": "x['Jon','Tue','Morning'] == x['Ana','Tue','Morning']"
+     },
+     {
+      "label": "Working status links to shifts",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E for d in D for s in S",
+      "expr": "x[e,d,s] <= w[e,d]"
+     },
+     {
+      "label": "Track maximum shifts",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "sum(x[e,d,s] for d in D for s in S) <= most_shifts"
+     },
+     {
+      "label": "Track minimum shifts",
+      "kind": "structure",
+      "source": "",
+      "forall": "for e in E",
+      "expr": "sum(x[e,d,s] for d in D for s in S) >= least_shifts"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "most_shifts - least_shifts",
+     "label": "Shift gap between the busiest and least busy person"
+    },
+    "views": [
+     {
+      "title": "Weekly Schedule - Morning",
+      "variable": "x",
+      "rows": "E",
+      "columns": ""
+     },
+     {
+      "title": "Weekly Schedule - Afternoon",
+      "variable": "x",
+      "rows": "E",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.69,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.69,
+     "tokens_in": 304,
+     "tokens_out": 30,
+     "usd": 0.000166,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 3.25,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.25,
+     "tokens_in": 3945,
+     "tokens_out": 1179,
+     "usd": 0.004131,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 3.34,
+     "ok": true,
+     "status": "optimal",
+     "variables": 62,
+     "constraints": 73,
+     "notes": [
+      "dropped 1 duplicate table(s)",
+      "view 'Weekly Schedule - Morning': axes repaired to rows=D, columns=S"
+     ]
+    },
+    {
+     "agent": "router",
+     "t": 3.34,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "formulator",
+     "t": 6.84,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.5,
+     "tokens_in": 4721,
+     "tokens_out": 1363,
+     "usd": 0.004824,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 7.55,
+     "ok": true,
+     "status": "infeasible",
+     "variables": 62,
+     "constraints": 77,
+     "notes": [
+      "dropped 1 duplicate table(s)",
+      "view 'Weekly Schedule - Morning': axes repaired to rows=D, columns=S"
+     ]
+    },
+    {
+     "agent": "router",
+     "t": 7.56,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "formulator",
+     "t": 11.16,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.59,
+     "tokens_in": 4823,
+     "tokens_out": 1381,
+     "usd": 0.004899,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 11.95,
+     "ok": true,
+     "status": "infeasible",
+     "variables": 62,
+     "constraints": 78,
+     "notes": [
+      "dropped 1 duplicate table(s)",
+      "view 'Weekly Schedule - Morning': axes repaired to rows=D, columns=S"
+     ]
+    }
+   ],
+   "seconds": 12.02,
+   "usd": 0.01402,
+   "tokens": 17746,
+   "llm_calls": 4,
+   "formulator_attempts": 3,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "bakery_revenue",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 406,
+   "final_model": {
+    "title": "Bakery Production Planning",
+    "sets": [
+     {
+      "name": "P",
+      "elements": [
+       "Croissant",
+       "Sourdough"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "price",
+      "index": [
+       "P"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Croissant"
+        ],
+        "value": 3.5
+       },
+       {
+        "key": [
+         "Sourdough"
+        ],
+        "value": 7.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "flour",
+      "index": [
+       "P"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Croissant"
+        ],
+        "value": 0.1
+       },
+       {
+        "key": [
+         "Sourdough"
+        ],
+        "value": 0.5
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "butter",
+      "index": [
+       "P"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Croissant"
+        ],
+        "value": 0.05
+       },
+       {
+        "key": [
+         "Sourdough"
+        ],
+        "value": 0.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "oven_time",
+      "index": [
+       "P"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Croissant"
+        ],
+        "value": 4.0
+       },
+       {
+        "key": [
+         "Sourdough"
+        ],
+        "value": 10.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "P"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Number of units baked of product p"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Daily flour limit",
+      "kind": "rule",
+      "source": "Each day I have 40 kg of flour",
+      "forall": "",
+      "expr": "sum(flour[p] * x[p] for p in P) <= 40"
+     },
+     {
+      "label": "Daily butter limit",
+      "kind": "rule",
+      "source": "6 kg of butter",
+      "forall": "",
+      "expr": "sum(butter[p] * x[p] for p in P) <= 6"
+     },
+     {
+      "label": "Daily oven time limit",
+      "kind": "rule",
+      "source": "8 hours of oven time",
+      "forall": "",
+      "expr": "sum(oven_time[p] * x[p] for p in P) <= 480"
+     },
+     {
+      "label": "Croissant demand limit",
+      "kind": "rule",
+      "source": "I can sell at most 100 croissants",
+      "forall": "",
+      "expr": "x['Croissant'] <= 100"
+     }
+    ],
+    "objective": {
+     "sense": "maximize",
+     "expr": "sum(price[p] * x[p] for p in P)",
+     "label": "Daily revenue ($)"
+    },
+    "views": [
+     {
+      "title": "Daily Production Schedule",
+      "variable": "x",
+      "rows": "P",
+      "columns": ""
+     }
+    ],
+    "assumptions": [
+     "8 hours of oven time is converted to 480 minutes."
+    ],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.72,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.72,
+     "tokens_in": 339,
+     "tokens_out": 25,
+     "usd": 0.000164,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.42,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.42,
+     "tokens_in": 3980,
+     "tokens_out": 860,
+     "usd": 0.003344,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.45,
+     "ok": true,
+     "status": "optimal",
+     "variables": 2,
+     "constraints": 4,
+     "notes": []
+    }
+   ],
+   "seconds": 2.47,
+   "usd": 0.003508,
+   "tokens": 5204,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "bakery_revenue",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 406,
+   "final_model": {
+    "title": "Bakery Daily Production Maximization",
+    "sets": [
+     {
+      "name": "Products",
+      "elements": [
+       "Croissant",
+       "Sourdough"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "price",
+      "index": [
+       "Products"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Croissant"
+        ],
+        "value": 3.5
+       },
+       {
+        "key": [
+         "Sourdough"
+        ],
+        "value": 7.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "flour",
+      "index": [
+       "Products"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Croissant"
+        ],
+        "value": 0.1
+       },
+       {
+        "key": [
+         "Sourdough"
+        ],
+        "value": 0.5
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "butter",
+      "index": [
+       "Products"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Croissant"
+        ],
+        "value": 0.05
+       },
+       {
+        "key": [
+         "Sourdough"
+        ],
+        "value": 0.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "oven_time",
+      "index": [
+       "Products"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Croissant"
+        ],
+        "value": 4.0
+       },
+       {
+        "key": [
+         "Sourdough"
+        ],
+        "value": 10.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "bake",
+      "index": [
+       "Products"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Number of units baked per day"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Flour limit",
+      "kind": "rule",
+      "source": "Each day I have 40 kg of flour",
+      "forall": "",
+      "expr": "sum(flour[p] * bake[p] for p in Products) <= 40"
+     },
+     {
+      "label": "Butter limit",
+      "kind": "rule",
+      "source": "6 kg of butter",
+      "forall": "",
+      "expr": "sum(butter[p] * bake[p] for p in Products) <= 6"
+     },
+     {
+      "label": "Oven time limit",
+      "kind": "rule",
+      "source": "8 hours of oven time",
+      "forall": "",
+      "expr": "sum(oven_time[p] * bake[p] for p in Products) <= 480"
+     },
+     {
+      "label": "Max croissant sales",
+      "kind": "rule",
+      "source": "I can sell at most 100 croissants",
+      "forall": "",
+      "expr": "bake['Croissant'] <= 100"
+     }
+    ],
+    "objective": {
+     "sense": "maximize",
+     "expr": "sum(price[p] * bake[p] for p in Products)",
+     "label": "Daily revenue ($)"
+    },
+    "views": [
+     {
+      "title": "Daily Production Schedule",
+      "variable": "bake",
+      "rows": "Products",
+      "columns": ""
+     }
+    ],
+    "assumptions": [
+     "8 hours of oven time is converted to 480 minutes to match the per-unit oven time in minutes."
+    ],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.74,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.74,
+     "tokens_in": 339,
+     "tokens_out": 25,
+     "usd": 0.000164,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.66,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.66,
+     "tokens_in": 3980,
+     "tokens_out": 865,
+     "usd": 0.003357,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.69,
+     "ok": true,
+     "status": "optimal",
+     "variables": 2,
+     "constraints": 4,
+     "notes": []
+    }
+   ],
+   "seconds": 2.72,
+   "usd": 0.003521,
+   "tokens": 5209,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "bakery_revenue",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 406,
+   "final_model": {
+    "title": "Bakery Daily Production Optimization",
+    "sets": [
+     {
+      "name": "Products",
+      "elements": [
+       "Croissant",
+       "Sourdough"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "price",
+      "index": [
+       "Products"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Croissant"
+        ],
+        "value": 3.5
+       },
+       {
+        "key": [
+         "Sourdough"
+        ],
+        "value": 7.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "flour_usage",
+      "index": [
+       "Products"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Croissant"
+        ],
+        "value": 0.1
+       },
+       {
+        "key": [
+         "Sourdough"
+        ],
+        "value": 0.5
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "butter_usage",
+      "index": [
+       "Products"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Croissant"
+        ],
+        "value": 0.05
+       },
+       {
+        "key": [
+         "Sourdough"
+        ],
+        "value": 0.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "oven_usage",
+      "index": [
+       "Products"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Croissant"
+        ],
+        "value": 4.0
+       },
+       {
+        "key": [
+         "Sourdough"
+        ],
+        "value": 10.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "bake",
+      "index": [
+       "Products"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Number of units to bake of each product"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Flour limit",
+      "kind": "rule",
+      "source": "Each day I have 40 kg of flour",
+      "forall": "",
+      "expr": "sum(flour_usage[p] * bake[p] for p in Products) <= 40"
+     },
+     {
+      "label": "Butter limit",
+      "kind": "rule",
+      "source": "6 kg of butter",
+      "forall": "",
+      "expr": "sum(butter_usage[p] * bake[p] for p in Products) <= 6"
+     },
+     {
+      "label": "Oven time limit",
+      "kind": "rule",
+      "source": "8 hours of oven time",
+      "forall": "",
+      "expr": "sum(oven_usage[p] * bake[p] for p in Products) <= 480"
+     },
+     {
+      "label": "Croissant sales limit",
+      "kind": "rule",
+      "source": "I can sell at most 100 croissants",
+      "forall": "",
+      "expr": "bake['Croissant'] <= 100"
+     }
+    ],
+    "objective": {
+     "sense": "maximize",
+     "expr": "sum(price[p] * bake[p] for p in Products)",
+     "label": "Daily revenue ($)"
+    },
+    "views": [
+     {
+      "title": "Daily Production Plan",
+      "variable": "bake",
+      "rows": "Products",
+      "columns": ""
+     }
+    ],
+    "assumptions": [
+     "8 hours of oven time is converted to 480 minutes."
+    ],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.78,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.77,
+     "tokens_in": 339,
+     "tokens_out": 30,
+     "usd": 0.000177,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.56,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.55,
+     "tokens_in": 3980,
+     "tokens_out": 914,
+     "usd": 0.003479,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.59,
+     "ok": true,
+     "status": "optimal",
+     "variables": 2,
+     "constraints": 4,
+     "notes": []
+    }
+   ],
+   "seconds": 2.62,
+   "usd": 0.003656,
+   "tokens": 5263,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "van_assignment",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 292.5,
+   "final_model": {
+    "title": "Delivery Van Neighborhood Assignment",
+    "sets": [
+     {
+      "name": "V",
+      "elements": [
+       "A",
+       "B",
+       "C"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "N",
+      "elements": [
+       "North",
+       "South",
+       "East",
+       "West",
+       "Downtown"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "capacity",
+      "index": [
+       "V"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 45.0
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 40.0
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 35.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "stops",
+      "index": [
+       "N"
+      ],
+      "entries": [
+       {
+        "key": [
+         "North"
+        ],
+        "value": 18.0
+       },
+       {
+        "key": [
+         "South"
+        ],
+        "value": 22.0
+       },
+       {
+        "key": [
+         "East"
+        ],
+        "value": 15.0
+       },
+       {
+        "key": [
+         "West"
+        ],
+        "value": 20.0
+       },
+       {
+        "key": [
+         "Downtown"
+        ],
+        "value": 25.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "cost_per_stop",
+      "index": [
+       "V"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 2.1
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 1.8
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 2.4
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "fixed_cost",
+      "index": [
+       "V"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 30.0
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 30.0
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 30.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "V",
+       "N"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if van v covers neighborhood n"
+     },
+     {
+      "name": "y",
+      "index": [
+       "V"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if van v is used"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Each neighborhood is covered by exactly one van",
+      "kind": "rule",
+      "source": "Each neighborhood is covered by exactly one van.",
+      "forall": "for n in N",
+      "expr": "sum(x[v,n] for v in V) == 1"
+     },
+     {
+      "label": "Van capacity limits",
+      "kind": "rule",
+      "source": "Van capacity in stops: A 45, B 40, C 35.",
+      "forall": "for v in V",
+      "expr": "sum(stops[n] * x[v,n] for n in N) <= capacity[v]"
+     },
+     {
+      "label": "Van usage activation",
+      "kind": "structure",
+      "source": "",
+      "forall": "for v in V",
+      "expr": "sum(x[v,n] for n in N) <= len(N) * y[v]"
+     },
+     {
+      "label": "Van C cannot serve Downtown",
+      "kind": "rule",
+      "source": "Downtown can't be served by van C because it's too tall for the parking garage.",
+      "forall": "",
+      "expr": "x['C','Downtown'] == 0"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(cost_per_stop[v] * stops[n] * x[v,n] for v in V for n in N) + sum(fixed_cost[v] * y[v] for v in V)",
+     "label": "Total driving and fixed cost ($)"
+    },
+    "views": [
+     {
+      "title": "Neighborhood Assignments",
+      "variable": "x",
+      "rows": "N",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.64,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.64,
+     "tokens_in": 365,
+     "tokens_out": 26,
+     "usd": 0.000175,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 3.17,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.17,
+     "tokens_in": 4006,
+     "tokens_out": 1105,
+     "usd": 0.003964,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 3.23,
+     "ok": true,
+     "status": "optimal",
+     "variables": 18,
+     "constraints": 12,
+     "notes": []
+    }
+   ],
+   "seconds": 3.28,
+   "usd": 0.004139,
+   "tokens": 5502,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "van_assignment",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 292.5,
+   "final_model": {
+    "title": "Delivery Van Allocation",
+    "sets": [
+     {
+      "name": "V",
+      "elements": [
+       "A",
+       "B",
+       "C"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "N",
+      "elements": [
+       "North",
+       "South",
+       "East",
+       "West",
+       "Downtown"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "capacity",
+      "index": [
+       "V"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 45.0
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 40.0
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 35.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "stops",
+      "index": [
+       "N"
+      ],
+      "entries": [
+       {
+        "key": [
+         "North"
+        ],
+        "value": 18.0
+       },
+       {
+        "key": [
+         "South"
+        ],
+        "value": 22.0
+       },
+       {
+        "key": [
+         "East"
+        ],
+        "value": 15.0
+       },
+       {
+        "key": [
+         "West"
+        ],
+        "value": 20.0
+       },
+       {
+        "key": [
+         "Downtown"
+        ],
+        "value": 25.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "var_cost",
+      "index": [
+       "V"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 2.1
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 1.8
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 2.4
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "fixed_cost",
+      "index": [
+       "V"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 30.0
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 30.0
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 30.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "V",
+       "N"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if van v covers neighborhood n"
+     },
+     {
+      "name": "y",
+      "index": [
+       "V"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if van v is used"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Each neighborhood is covered by exactly one van",
+      "kind": "rule",
+      "source": "Each neighborhood is covered by exactly one van.",
+      "forall": "for n in N",
+      "expr": "sum(x[v,n] for v in V) == 1"
+     },
+     {
+      "label": "Van capacity limits",
+      "kind": "rule",
+      "source": "Van capacity in stops: A 45, B 40, C 35.",
+      "forall": "for v in V",
+      "expr": "sum(stops[n] * x[v,n] for n in N) <= capacity[v]"
+     },
+     {
+      "label": "Downtown cannot be served by van C",
+      "kind": "rule",
+      "source": "Downtown can't be served by van C because it's too tall for the parking garage.",
+      "forall": "",
+      "expr": "x['C','Downtown'] == 0"
+     },
+     {
+      "label": "Van usage linking",
+      "kind": "structure",
+      "source": "",
+      "forall": "for v in V",
+      "expr": "sum(x[v,n] for n in N) <= len(N) * y[v]"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(fixed_cost[v] * y[v] for v in V) + sum(var_cost[v] * stops[n] * x[v,n] for v in V for n in N)",
+     "label": "Total delivery cost ($)"
+    },
+    "views": [
+     {
+      "title": "Van Neighborhood Assignments",
+      "variable": "x",
+      "rows": "V",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.86,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.86,
+     "tokens_in": 365,
+     "tokens_out": 28,
+     "usd": 0.000179,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 3.2,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.2,
+     "tokens_in": 4006,
+     "tokens_out": 1100,
+     "usd": 0.003952,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 3.49,
+     "ok": true,
+     "status": "optimal",
+     "variables": 18,
+     "constraints": 12,
+     "notes": []
+    }
+   ],
+   "seconds": 3.53,
+   "usd": 0.004131,
+   "tokens": 5499,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "van_assignment",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 292.5,
+   "final_model": {
+    "title": "Delivery Van Neighborhood Allocation",
+    "sets": [
+     {
+      "name": "V",
+      "elements": [
+       "A",
+       "B",
+       "C"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "N",
+      "elements": [
+       "North",
+       "South",
+       "East",
+       "West",
+       "Downtown"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "capacity",
+      "index": [
+       "V"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 45.0
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 40.0
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 35.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "stops",
+      "index": [
+       "N"
+      ],
+      "entries": [
+       {
+        "key": [
+         "North"
+        ],
+        "value": 18.0
+       },
+       {
+        "key": [
+         "South"
+        ],
+        "value": 22.0
+       },
+       {
+        "key": [
+         "East"
+        ],
+        "value": 15.0
+       },
+       {
+        "key": [
+         "West"
+        ],
+        "value": 20.0
+       },
+       {
+        "key": [
+         "Downtown"
+        ],
+        "value": 25.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "cost_per_stop",
+      "index": [
+       "V"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 2.1
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 1.8
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 2.4
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "fixed_cost",
+      "index": [
+       "V"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 30.0
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 30.0
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 30.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "V",
+       "N"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "1 if van v covers neighborhood n"
+     },
+     {
+      "name": "y",
+      "index": [
+       "V"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "1 if van v is used"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Each neighborhood is covered by exactly one van",
+      "kind": "rule",
+      "source": "Each neighborhood is covered by exactly one van.",
+      "forall": "for n in N",
+      "expr": "sum(x[v,n] for v in V) == 1"
+     },
+     {
+      "label": "Van capacity limits",
+      "kind": "rule",
+      "source": "Van capacity in stops: A 45, B 40, C 35.",
+      "forall": "for v in V",
+      "expr": "sum(stops[n] * x[v,n] for n in N) <= capacity[v]"
+     },
+     {
+      "label": "Downtown can't be served by van C",
+      "kind": "rule",
+      "source": "Downtown can't be served by van C because it's too tall for the parking garage.",
+      "forall": "",
+      "expr": "x['C','Downtown'] == 0"
+     },
+     {
+      "label": "Link neighborhood assignment to van usage",
+      "kind": "structure",
+      "source": "",
+      "forall": "for v in V for n in N",
+      "expr": "x[v,n] <= y[v]"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(fixed_cost[v] * y[v] for v in V) + sum(cost_per_stop[v] * stops[n] * x[v,n] for v in V for n in N)",
+     "label": "Total cost ($)"
+    },
+    "views": [
+     {
+      "title": "Neighborhood Assignments",
+      "variable": "x",
+      "rows": "N",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.77,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.77,
+     "tokens_in": 365,
+     "tokens_out": 32,
+     "usd": 0.000189,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 3.16,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.16,
+     "tokens_in": 4006,
+     "tokens_out": 1077,
+     "usd": 0.003894,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 3.2,
+     "ok": true,
+     "status": "optimal",
+     "variables": 18,
+     "constraints": 24,
+     "notes": []
+    }
+   ],
+   "seconds": 3.23,
+   "usd": 0.004084,
+   "tokens": 5480,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "tutor_slots",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 1,
+   "final_model": {
+    "title": "Tutoring Center Schedule",
+    "sets": [
+     {
+      "name": "Tutors",
+      "elements": [
+       "Priya",
+       "Sam",
+       "Lena"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "Slots",
+      "elements": [
+       "Mon2pm",
+       "Tue2pm",
+       "Wed2pm",
+       "Thu2pm"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "dislike",
+      "index": [
+       "Tutors",
+       "Slots"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Priya",
+         "Mon2pm"
+        ],
+        "value": 0.0
+       },
+       {
+        "key": [
+         "Priya",
+         "Tue2pm"
+        ],
+        "value": 2.0
+       },
+       {
+        "key": [
+         "Priya",
+         "Wed2pm"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "Priya",
+         "Thu2pm"
+        ],
+        "value": 3.0
+       },
+       {
+        "key": [
+         "Sam",
+         "Mon2pm"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "Sam",
+         "Tue2pm"
+        ],
+        "value": 0.0
+       },
+       {
+        "key": [
+         "Sam",
+         "Wed2pm"
+        ],
+        "value": 3.0
+       },
+       {
+        "key": [
+         "Sam",
+         "Thu2pm"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "Lena",
+         "Mon2pm"
+        ],
+        "value": 2.0
+       },
+       {
+        "key": [
+         "Lena",
+         "Tue2pm"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "Lena",
+         "Wed2pm"
+        ],
+        "value": 0.0
+       },
+       {
+        "key": [
+         "Lena",
+         "Thu2pm"
+        ],
+        "value": 2.0
+       }
+      ],
+      "default": 0.0,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "Tutors",
+       "Slots"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if tutor is assigned to slot, 0 otherwise"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Each slot needs exactly one tutor",
+      "kind": "rule",
+      "source": "Each slot needs exactly one tutor.",
+      "forall": "for s in Slots",
+      "expr": "sum(x[t,s] for t in Tutors) == 1"
+     },
+     {
+      "label": "Nobody does more than 2 slots",
+      "kind": "rule",
+      "source": "Nobody does more than 2 slots.",
+      "forall": "for t in Tutors",
+      "expr": "sum(x[t,s] for s in Slots) <= 2"
+     },
+     {
+      "label": "Sam can't do Wednesday",
+      "kind": "rule",
+      "source": "Sam can't do Wednesday.",
+      "forall": "",
+      "expr": "x['Sam','Wed2pm'] == 0"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(dislike[t,s] * x[t,s] for t in Tutors for s in Slots)",
+     "label": "Total tutor dislike score"
+    },
+    "views": [
+     {
+      "title": "Tutoring Assignments",
+      "variable": "x",
+      "rows": "Tutors",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.94,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.94,
+     "tokens_in": 368,
+     "tokens_out": 30,
+     "usd": 0.000185,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.48,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.48,
+     "tokens_in": 4009,
+     "tokens_out": 836,
+     "usd": 0.003293,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.52,
+     "ok": true,
+     "status": "optimal",
+     "variables": 12,
+     "constraints": 8,
+     "notes": []
+    }
+   ],
+   "seconds": 2.55,
+   "usd": 0.003478,
+   "tokens": 5243,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "tutor_slots",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 1,
+   "final_model": {
+    "title": "Tutoring Center Schedule",
+    "sets": [
+     {
+      "name": "T",
+      "elements": [
+       "Priya",
+       "Sam",
+       "Lena"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "S",
+      "elements": [
+       "Mon 2pm",
+       "Tue 2pm",
+       "Wed 2pm",
+       "Thu 2pm"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "dislike",
+      "index": [
+       "T",
+       "S"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Priya",
+         "Mon 2pm"
+        ],
+        "value": 0.0
+       },
+       {
+        "key": [
+         "Priya",
+         "Tue 2pm"
+        ],
+        "value": 2.0
+       },
+       {
+        "key": [
+         "Priya",
+         "Wed 2pm"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "Priya",
+         "Thu 2pm"
+        ],
+        "value": 3.0
+       },
+       {
+        "key": [
+         "Sam",
+         "Mon 2pm"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "Sam",
+         "Tue 2pm"
+        ],
+        "value": 0.0
+       },
+       {
+        "key": [
+         "Sam",
+         "Wed 2pm"
+        ],
+        "value": 3.0
+       },
+       {
+        "key": [
+         "Sam",
+         "Thu 2pm"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "Lena",
+         "Mon 2pm"
+        ],
+        "value": 2.0
+       },
+       {
+        "key": [
+         "Lena",
+         "Tue 2pm"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "Lena",
+         "Wed 2pm"
+        ],
+        "value": 0.0
+       },
+       {
+        "key": [
+         "Lena",
+         "Thu 2pm"
+        ],
+        "value": 2.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "T",
+       "S"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if tutor t is assigned to slot s, 0 otherwise"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Each slot needs exactly one tutor",
+      "kind": "rule",
+      "source": "Each slot needs exactly one tutor.",
+      "forall": "for s in S",
+      "expr": "sum(x[t,s] for t in T) == 1"
+     },
+     {
+      "label": "Nobody does more than 2 slots",
+      "kind": "rule",
+      "source": "Nobody does more than 2 slots.",
+      "forall": "for t in T",
+      "expr": "sum(x[t,s] for s in S) <= 2"
+     },
+     {
+      "label": "Sam can't do Wednesday",
+      "kind": "rule",
+      "source": "Sam can't do Wednesday.",
+      "forall": "",
+      "expr": "x['Sam','Wed 2pm'] == 0"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(dislike[t,s] * x[t,s] for t in T for s in S)",
+     "label": "Total dislike score"
+    },
+    "views": [
+     {
+      "title": "Tutor Schedule",
+      "variable": "x",
+      "rows": "T",
+      "columns": "S"
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.86,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.86,
+     "tokens_in": 368,
+     "tokens_out": 31,
+     "usd": 0.000188,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 1.83,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 1.83,
+     "tokens_in": 4009,
+     "tokens_out": 520,
+     "usd": 0.002503,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 1.86,
+     "ok": true,
+     "status": "optimal",
+     "variables": 12,
+     "constraints": 8,
+     "notes": []
+    }
+   ],
+   "seconds": 1.89,
+   "usd": 0.002691,
+   "tokens": 4928,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "tutor_slots",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 1,
+   "final_model": {
+    "title": "Tutoring Center Schedule",
+    "sets": [
+     {
+      "name": "T",
+      "elements": [
+       "Priya",
+       "Sam",
+       "Lena"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "S",
+      "elements": [
+       "Mon",
+       "Tue",
+       "Wed",
+       "Thu"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "dislike",
+      "index": [
+       "T",
+       "S"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Priya",
+         "Mon"
+        ],
+        "value": 0.0
+       },
+       {
+        "key": [
+         "Priya",
+         "Tue"
+        ],
+        "value": 2.0
+       },
+       {
+        "key": [
+         "Priya",
+         "Wed"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "Priya",
+         "Thu"
+        ],
+        "value": 3.0
+       },
+       {
+        "key": [
+         "Sam",
+         "Mon"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "Sam",
+         "Tue"
+        ],
+        "value": 0.0
+       },
+       {
+        "key": [
+         "Sam",
+         "Wed"
+        ],
+        "value": 3.0
+       },
+       {
+        "key": [
+         "Sam",
+         "Thu"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "Lena",
+         "Mon"
+        ],
+        "value": 2.0
+       },
+       {
+        "key": [
+         "Lena",
+         "Tue"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "Lena",
+         "Wed"
+        ],
+        "value": 0.0
+       },
+       {
+        "key": [
+         "Lena",
+         "Thu"
+        ],
+        "value": 2.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "T",
+       "S"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if tutor t is assigned to slot s"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Each slot needs exactly one tutor",
+      "kind": "rule",
+      "source": "Each slot needs exactly one tutor.",
+      "forall": "for s in S",
+      "expr": "sum(x[t,s] for t in T) == 1"
+     },
+     {
+      "label": "Nobody does more than 2 slots",
+      "kind": "rule",
+      "source": "Nobody does more than 2 slots.",
+      "forall": "for t in T",
+      "expr": "sum(x[t,s] for s in S) <= 2"
+     },
+     {
+      "label": "Sam can't do Wednesday",
+      "kind": "rule",
+      "source": "Sam can't do Wednesday.",
+      "forall": "",
+      "expr": "x['Sam','Wed'] == 0"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(dislike[t,s] * x[t,s] for t in T for s in S)",
+     "label": "Total dislike score"
+    },
+    "views": [
+     {
+      "title": "Tutor Assignments",
+      "variable": "x",
+      "rows": "T",
+      "columns": "S"
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.88,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.86,
+     "tokens_in": 368,
+     "tokens_out": 26,
+     "usd": 0.000175,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 1.91,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 1.89,
+     "tokens_in": 4009,
+     "tokens_out": 601,
+     "usd": 0.002705,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 1.95,
+     "ok": true,
+     "status": "optimal",
+     "variables": 12,
+     "constraints": 8,
+     "notes": []
+    }
+   ],
+   "seconds": 1.97,
+   "usd": 0.002881,
+   "tokens": 5004,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "daycare_lunch",
+   "passed": false,
+   "failure": "formulator returned error: I couldn't build a model that passes my checks. Last problem: These variables count whole things but came out fractional: 'x' (Number of servings of option o in a lunch) is continuous and the preview ",
+   "final_model": null,
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.77,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.75,
+     "tokens_in": 357,
+     "tokens_out": 31,
+     "usd": 0.000185,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.56,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.55,
+     "tokens_in": 3998,
+     "tokens_out": 859,
+     "usd": 0.003347,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.59,
+     "ok": false,
+     "problem": "fractional",
+     "detail": "These variables count whole things but came out fractional: 'x' (Number of servings of option o in a lunch) is continuous and the preview gives x['rice'] = 1.28738. Make them integer (or binary). Keep a variable continuous only if fractions truly make sense, and then say so in its meaning."
+    },
+    {
+     "agent": "formulator",
+     "t": 2.59,
+     "gave_up": true,
+     "last_problem": "These variables count whole things but came out fractional: 'x' (Number of servings of option o in a lunch) is continuous and the preview gives x['rice'] = 1.28738. Make them integer (or binary). Keep a variable continuous only if fractions truly make sense, and then say so in its meaning."
+    }
+   ],
+   "seconds": 2.59,
+   "usd": 0.003531,
+   "tokens": 5245,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 1
+  },
+  {
+   "id": "daycare_lunch",
+   "passed": false,
+   "failure": "formulator returned error: I couldn't build a model that passes my checks. Last problem: These variables count whole things but came out fractional: 'x' (Number of servings of food option o in the lunch) is continuous and the p",
+   "final_model": null,
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.86,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.86,
+     "tokens_in": 357,
+     "tokens_out": 23,
+     "usd": 0.000165,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.61,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.61,
+     "tokens_in": 3998,
+     "tokens_out": 876,
+     "usd": 0.003389,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.62,
+     "ok": false,
+     "problem": "fractional",
+     "detail": "These variables count whole things but came out fractional: 'x' (Number of servings of food option o in the lunch) is continuous and the preview gives x['rice'] = 1.28738. Make them integer (or binary). Keep a variable continuous only if fractions truly make sense, and then say so in its meaning."
+    },
+    {
+     "agent": "formulator",
+     "t": 2.62,
+     "gave_up": true,
+     "last_problem": "These variables count whole things but came out fractional: 'x' (Number of servings of food option o in the lunch) is continuous and the preview gives x['rice'] = 1.28738. Make them integer (or binary). Keep a variable continuous only if fractions truly make sense, and then say so in its meaning."
+    }
+   ],
+   "seconds": 2.62,
+   "usd": 0.003554,
+   "tokens": 5254,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 1
+  },
+  {
+   "id": "daycare_lunch",
+   "passed": false,
+   "failure": "formulator returned error: I couldn't build a model that passes my checks. Last problem: These variables count whole things but came out fractional: 'x' (Number of servings of food item f) is continuous and the preview gives x[",
+   "final_model": null,
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.67,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.67,
+     "tokens_in": 357,
+     "tokens_out": 35,
+     "usd": 0.000195,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 3.12,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.12,
+     "tokens_in": 3998,
+     "tokens_out": 844,
+     "usd": 0.003309,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 3.16,
+     "ok": false,
+     "problem": "fractional",
+     "detail": "These variables count whole things but came out fractional: 'x' (Number of servings of food item f) is continuous and the preview gives x['rice'] = 1.28738. Make them integer (or binary). Keep a variable continuous only if fractions truly make sense, and then say so in its meaning."
+    },
+    {
+     "agent": "formulator",
+     "t": 3.16,
+     "gave_up": true,
+     "last_problem": "These variables count whole things but came out fractional: 'x' (Number of servings of food item f) is continuous and the preview gives x['rice'] = 1.28738. Make them integer (or binary). Keep a variable continuous only if fractions truly make sense, and then say so in its meaning."
+    }
+   ],
+   "seconds": 3.16,
+   "usd": 0.003504,
+   "tokens": 5234,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 1
+  },
+  {
+   "id": "candle_production",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 1690,
+   "final_model": {
+    "title": "Candle Production and Inventory Scheduling",
+    "sets": [
+     {
+      "name": "T",
+      "elements": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "demand",
+      "index": [
+       "T"
+      ],
+      "entries": [
+       {
+        "key": [
+         "1"
+        ],
+        "value": 80.0
+       },
+       {
+        "key": [
+         "2"
+        ],
+        "value": 120.0
+       },
+       {
+        "key": [
+         "3"
+        ],
+        "value": 60.0
+       },
+       {
+        "key": [
+         "4"
+        ],
+        "value": 150.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "regular",
+      "index": [
+       "T"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": 100.0,
+      "meaning": "Candles produced using regular time in week t"
+     },
+     {
+      "name": "overtime",
+      "index": [
+       "T"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": 30.0,
+      "meaning": "Candles produced using overtime in week t"
+     },
+     {
+      "name": "stock",
+      "index": [
+       "T"
+      ],
+      "type": "continuous",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Candles kept in stock at the end of week t"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Regular production capacity limit",
+      "kind": "rule",
+      "source": "I can make at most 100 candles a week at $4 each",
+      "forall": "for t in T",
+      "expr": "regular[t] <= 100"
+     },
+     {
+      "label": "Overtime production capacity limit",
+      "kind": "rule",
+      "source": "up to 30 more per week on overtime at $6 each",
+      "forall": "for t in T",
+      "expr": "overtime[t] <= 30"
+     },
+     {
+      "label": "Inventory balance for first week",
+      "kind": "structure",
+      "source": "I start with no stock and want none left after week 4",
+      "forall": "",
+      "expr": "stock['1'] == regular['1'] + overtime['1'] - demand['1']"
+     },
+     {
+      "label": "Inventory balance for subsequent weeks",
+      "kind": "structure",
+      "source": "Keeping a candle in stock from one week to the next costs $0.50",
+      "forall": "for t in T if int(t) > 1",
+      "expr": "stock[t] == stock[int(t)-1] + regular[t] + overtime[t] - demand[t]"
+     },
+     {
+      "label": "Zero stock after week 4",
+      "kind": "rule",
+      "source": "want none left after week 4",
+      "forall": "",
+      "expr": "stock['4'] == 0"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(4 * regular[t] + 6 * overtime[t] + 0.5 * stock[t] for t in T)",
+     "label": "Total production and inventory cost ($)"
+    },
+    "views": [
+     {
+      "title": "Weekly Production and Inventory Plan",
+      "variable": "regular",
+      "rows": "T",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.74,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.74,
+     "tokens_in": 326,
+     "tokens_out": 28,
+     "usd": 0.000168,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.74,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.74,
+     "tokens_in": 3967,
+     "tokens_out": 952,
+     "usd": 0.00357,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.78,
+     "ok": true,
+     "status": "optimal",
+     "variables": 12,
+     "constraints": 13,
+     "notes": []
+    }
+   ],
+   "seconds": 2.81,
+   "usd": 0.003738,
+   "tokens": 5273,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "candle_production",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 1690,
+   "final_model": {
+    "title": "Candle Production and Inventory Scheduling",
+    "sets": [
+     {
+      "name": "T",
+      "elements": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "demand",
+      "index": [
+       "T"
+      ],
+      "entries": [
+       {
+        "key": [
+         "1"
+        ],
+        "value": 80.0
+       },
+       {
+        "key": [
+         "2"
+        ],
+        "value": 120.0
+       },
+       {
+        "key": [
+         "3"
+        ],
+        "value": 60.0
+       },
+       {
+        "key": [
+         "4"
+        ],
+        "value": 150.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "regular_cost",
+      "index": [],
+      "entries": [],
+      "default": 4.0,
+      "from_table": null
+     },
+     {
+      "name": "overtime_cost",
+      "index": [],
+      "entries": [],
+      "default": 6.0,
+      "from_table": null
+     },
+     {
+      "name": "holding_cost",
+      "index": [],
+      "entries": [],
+      "default": 0.5,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "reg_make",
+      "index": [
+       "T"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": 100.0,
+      "meaning": "Regular production in week t"
+     },
+     {
+      "name": "ot_make",
+      "index": [
+       "T"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": 30.0,
+      "meaning": "Overtime production in week t"
+     },
+     {
+      "name": "stock",
+      "index": [
+       "T"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Inventory at the end of week t"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Inventory balance for first week",
+      "kind": "structure",
+      "source": "I start with no stock and want none left after week 4. Meet demand every week",
+      "forall": "",
+      "expr": "stock['1'] == reg_make['1'] + ot_make['1'] - demand['1']"
+     },
+     {
+      "label": "Inventory balance for subsequent weeks",
+      "kind": "structure",
+      "source": "Keeping a candle in stock from one week to the next costs $0.50. Meet demand every week",
+      "forall": "for t in T if t != '1'",
+      "expr": "stock[t] == stock[int(t)-1] + reg_make[t] + ot_make[t] - demand[t]"
+     },
+     {
+      "label": "Zero stock after week 4",
+      "kind": "rule",
+      "source": "want none left after week 4",
+      "forall": "",
+      "expr": "stock['4'] == 0"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(regular_cost * reg_make[t] + overtime_cost * ot_make[t] + holding_cost * stock[t] for t in T)",
+     "label": "Total cost ($)"
+    },
+    "views": [
+     {
+      "title": "Weekly Production and Inventory Plan",
+      "variable": "reg_make",
+      "rows": "T",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.53,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.53,
+     "tokens_in": 326,
+     "tokens_out": 31,
+     "usd": 0.000175,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.78,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.78,
+     "tokens_in": 3967,
+     "tokens_out": 913,
+     "usd": 0.003473,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.81,
+     "ok": true,
+     "status": "optimal",
+     "variables": 12,
+     "constraints": 5,
+     "notes": []
+    }
+   ],
+   "seconds": 2.84,
+   "usd": 0.003648,
+   "tokens": 5237,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "candle_production",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 1690,
+   "final_model": {
+    "title": "Candle Production and Inventory Planning",
+    "sets": [
+     {
+      "name": "T",
+      "elements": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "demand",
+      "index": [
+       "T"
+      ],
+      "entries": [
+       {
+        "key": [
+         "1"
+        ],
+        "value": 80.0
+       },
+       {
+        "key": [
+         "2"
+        ],
+        "value": 120.0
+       },
+       {
+        "key": [
+         "3"
+        ],
+        "value": 60.0
+       },
+       {
+        "key": [
+         "4"
+        ],
+        "value": 150.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "reg_cost",
+      "index": [],
+      "entries": [],
+      "default": 4.0,
+      "from_table": null
+     },
+     {
+      "name": "ot_cost",
+      "index": [],
+      "entries": [],
+      "default": 6.0,
+      "from_table": null
+     },
+     {
+      "name": "holding_cost",
+      "index": [],
+      "entries": [],
+      "default": 0.5,
+      "from_table": null
+     },
+     {
+      "name": "reg_limit",
+      "index": [],
+      "entries": [],
+      "default": 100.0,
+      "from_table": null
+     },
+     {
+      "name": "ot_limit",
+      "index": [],
+      "entries": [],
+      "default": 30.0,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "reg",
+      "index": [
+       "T"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Candles made on regular time in week t"
+     },
+     {
+      "name": "ot",
+      "index": [
+       "T"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Candles made on overtime in week t"
+     },
+     {
+      "name": "inv",
+      "index": [
+       "T"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Candles kept in stock at the end of week t"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Regular production limit",
+      "kind": "rule",
+      "source": "I can make at most 100 candles a week",
+      "forall": "for t in T",
+      "expr": "reg[t] <= reg_limit"
+     },
+     {
+      "label": "Overtime production limit",
+      "kind": "rule",
+      "source": "up to 30 more per week on overtime",
+      "forall": "for t in T",
+      "expr": "ot[t] <= ot_limit"
+     },
+     {
+      "label": "First week inventory balance",
+      "kind": "rule",
+      "source": "Demand for the next 4 weeks is 80, 120, 60 and 150 candles. I start with no stock and want none left after week 4. Meet demand every week",
+      "forall": "",
+      "expr": "inv['1'] == reg['1'] + ot['1'] - demand['1']"
+     },
+     {
+      "label": "Inventory balance",
+      "kind": "rule",
+      "source": "Keeping a candle in stock from one week to the next costs $0.50. I start with no stock and want none left after week 4. Meet demand every week",
+      "forall": "for t in T if int(t) > 1",
+      "expr": "inv[t] == inv[T[int(t)-2]] + reg[t] + ot[t] - demand[t]"
+     },
+     {
+      "label": "End of period 4 stock is zero",
+      "kind": "rule",
+      "source": "want none left after week 4",
+      "forall": "",
+      "expr": "inv['4'] == 0"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(reg_cost * reg[t] + ot_cost * ot[t] + holding_cost * inv[t] for t in T)",
+     "label": "Total production and holding cost ($)"
+    },
+    "views": [
+     {
+      "title": "Production and Inventory Schedule",
+      "variable": "reg",
+      "rows": "T",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.69,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.69,
+     "tokens_in": 326,
+     "tokens_out": 24,
+     "usd": 0.000158,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 3.22,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.22,
+     "tokens_in": 3967,
+     "tokens_out": 1150,
+     "usd": 0.004065,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 3.27,
+     "ok": true,
+     "status": "optimal",
+     "variables": 12,
+     "constraints": 13,
+     "notes": []
+    }
+   ],
+   "seconds": 3.3,
+   "usd": 0.004223,
+   "tokens": 5467,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "bistro_week",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 7496,
+   "final_model": {
+    "title": "Bistro Weekly Rota",
+    "sets": [
+     {
+      "name": "E",
+      "elements": [],
+      "from_table": {
+       "table": "bistro_staff",
+       "column": "name"
+      }
+     },
+     {
+      "name": "D",
+      "elements": [
+       "Mon",
+       "Tue",
+       "Wed",
+       "Thu",
+       "Fri",
+       "Sat",
+       "Sun"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "S",
+      "elements": [
+       "Opening",
+       "Closing"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "hourly_wage",
+      "index": [
+       "E"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bistro_staff",
+       "key_columns": [
+        "name"
+       ],
+       "value_column": "hourly_wage"
+      }
+     },
+     {
+      "name": "min_shifts",
+      "index": [
+       "E"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bistro_staff",
+       "key_columns": [
+        "name"
+       ],
+       "value_column": "min_shifts"
+      }
+     },
+     {
+      "name": "max_shifts",
+      "index": [
+       "E"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bistro_staff",
+       "key_columns": [
+        "name"
+       ],
+       "value_column": "max_shifts"
+      }
+     },
+     {
+      "name": "keyholder",
+      "index": [
+       "E"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bistro_staff",
+       "key_columns": [
+        "name"
+       ],
+       "value_column": "keyholder"
+      }
+     },
+     {
+      "name": "cook",
+      "index": [
+       "E"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bistro_staff",
+       "key_columns": [
+        "name"
+       ],
+       "value_column": "cook"
+      }
+     },
+     {
+      "name": "available",
+      "index": [
+       "E",
+       "D"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bistro_availability",
+       "key_columns": [
+        "name",
+        "day"
+       ],
+       "value_column": "available"
+      }
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "E",
+       "D",
+       "S"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee e works shift s on day d"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Availability constraint",
+      "kind": "rule",
+      "source": "Nobody works a day they're unavailable",
+      "forall": "for e in E for d in D for s in S",
+      "expr": "x[e,d,s] <= available[e,d]"
+     },
+     {
+      "label": "Single shift per day",
+      "kind": "rule",
+      "source": "nobody works both shifts on the same day",
+      "forall": "for e in E for d in D",
+      "expr": "sum(x[e,d,s] for s in S) <= 1"
+     },
+     {
+      "label": "No closing then opening next morning",
+      "kind": "rule",
+      "source": "nobody closes and then opens the next morning",
+      "forall": "for e in E for i in range(len(D) - 1)",
+      "expr": "x[e,D[i],'Closing'] + x[e,D[i+1],'Opening'] <= 1"
+     },
+     {
+      "label": "Minimum shifts limit",
+      "kind": "rule",
+      "source": "Everyone works between their minimum and maximum shifts",
+      "forall": "for e in E",
+      "expr": "sum(x[e,d,s] for d in D for s in S) >= min_shifts[e]"
+     },
+     {
+      "label": "Maximum shifts limit",
+      "kind": "rule",
+      "source": "Everyone works between their minimum and maximum shifts",
+      "forall": "for e in E",
+      "expr": "sum(x[e,d,s] for d in D for s in S) <= max_shifts[e]"
+     },
+     {
+      "label": "Staffing requirement Mon-Thu Opening",
+      "kind": "rule",
+      "source": "Monday to Thursday each shift needs 3 people",
+      "forall": "for d in D if d in ['Mon', 'Tue', 'Wed', 'Thu']",
+      "expr": "sum(x[e,d,'Opening'] for e in E) == 3"
+     },
+     {
+      "label": "Staffing requirement Mon-Thu Closing",
+      "kind": "rule",
+      "source": "Monday to Thursday each shift needs 3 people",
+      "forall": "for d in D if d in ['Mon', 'Tue', 'Wed', 'Thu']",
+      "expr": "sum(x[e,d,'Closing'] for e in E) == 3"
+     },
+     {
+      "label": "Staffing requirement Fri-Sun Opening",
+      "kind": "rule",
+      "source": "Friday to Sunday each shift needs 4",
+      "forall": "for d in D if d in ['Fri', 'Sat', 'Sun']",
+      "expr": "sum(x[e,d,'Opening'] for e in E) == 4"
+     },
+     {
+      "label": "Staffing requirement Fri-Sun Closing",
+      "kind": "rule",
+      "source": "Friday to Sunday each shift needs 4",
+      "forall": "for d in D if d in ['Fri', 'Sat', 'Sun']",
+      "expr": "sum(x[e,d,'Closing'] for e in E) == 4"
+     },
+     {
+      "label": "At least one key-holder per shift",
+      "kind": "rule",
+      "source": "Every shift needs at least one key-holder",
+      "forall": "for d in D for s in S",
+      "expr": "sum(keyholder[e] * x[e,d,s] for e in E) >= 1"
+     },
+     {
+      "label": "At least one cook per shift",
+      "kind": "rule",
+      "source": "at least one cook",
+      "forall": "for d in D for s in S",
+      "expr": "sum(cook[e] * x[e,d,s] for e in E) >= 1"
+     },
+     {
+      "label": "Jon and Ana cannot work the same shift",
+      "kind": "rule",
+      "source": "Jon and Ana shouldn't work the same shift",
+      "forall": "for d in D for s in S",
+      "expr": "x['Jon',d,s] + x['Ana',d,s] <= 1"
+     },
+     {
+      "label": "Fri-Sat closing needs two key-holders",
+      "kind": "rule",
+      "source": "Friday and Saturday closing shifts need two key-holders",
+      "forall": "for d in D if d in ['Fri', 'Sat']",
+      "expr": "sum(keyholder[e] * x[e,d,'Closing'] for e in E) >= 2"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(8 * hourly_wage[e] * x[e,d,s] for e in E for d in D for s in S)",
+     "label": "Weekly wage bill ($)"
+    },
+    "views": [
+     {
+      "title": "Weekly Rota",
+      "variable": "x",
+      "rows": "E",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.7,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.7,
+     "tokens_in": 360,
+     "tokens_out": 33,
+     "usd": 0.00019,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 5.86,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 5.86,
+     "tokens_in": 4238,
+     "tokens_out": 1996,
+     "usd": 0.006261,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 5.97,
+     "ok": true,
+     "status": "optimal",
+     "variables": 168,
+     "constraints": 406,
+     "notes": [
+      "view 'Weekly Rota': axes repaired to rows=D, columns=S"
+     ]
+    }
+   ],
+   "seconds": 6.08,
+   "usd": 0.006452,
+   "tokens": 6627,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "bistro_week",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 7496,
+   "final_model": {
+    "title": "Bistro Staff Scheduling",
+    "sets": [
+     {
+      "name": "E",
+      "elements": [],
+      "from_table": {
+       "table": "bistro_staff",
+       "column": "name"
+      }
+     },
+     {
+      "name": "D",
+      "elements": [
+       "Mon",
+       "Tue",
+       "Wed",
+       "Thu",
+       "Fri",
+       "Sat",
+       "Sun"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "S",
+      "elements": [
+       "Opening",
+       "Closing"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "wage",
+      "index": [
+       "E"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bistro_staff",
+       "key_columns": [
+        "name"
+       ],
+       "value_column": "hourly_wage"
+      }
+     },
+     {
+      "name": "min_shifts",
+      "index": [
+       "E"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bistro_staff",
+       "key_columns": [
+        "name"
+       ],
+       "value_column": "min_shifts"
+      }
+     },
+     {
+      "name": "max_shifts",
+      "index": [
+       "E"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bistro_staff",
+       "key_columns": [
+        "name"
+       ],
+       "value_column": "max_shifts"
+      }
+     },
+     {
+      "name": "keyholder",
+      "index": [
+       "E"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bistro_staff",
+       "key_columns": [
+        "name"
+       ],
+       "value_column": "keyholder"
+      }
+     },
+     {
+      "name": "cook",
+      "index": [
+       "E"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bistro_staff",
+       "key_columns": [
+        "name"
+       ],
+       "value_column": "cook"
+      }
+     },
+     {
+      "name": "available",
+      "index": [
+       "E",
+       "D"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bistro_availability",
+       "key_columns": [
+        "name",
+        "day"
+       ],
+       "value_column": "available"
+      }
+     },
+     {
+      "name": "shift_need",
+      "index": [
+       "D",
+       "S"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Fri",
+         "Opening"
+        ],
+        "value": 4.0
+       },
+       {
+        "key": [
+         "Fri",
+         "Closing"
+        ],
+        "value": 4.0
+       },
+       {
+        "key": [
+         "Sat",
+         "Opening"
+        ],
+        "value": 4.0
+       },
+       {
+        "key": [
+         "Sat",
+         "Closing"
+        ],
+        "value": 4.0
+       },
+       {
+        "key": [
+         "Sun",
+         "Opening"
+        ],
+        "value": 4.0
+       },
+       {
+        "key": [
+         "Sun",
+         "Closing"
+        ],
+        "value": 4.0
+       }
+      ],
+      "default": 3.0,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "E",
+       "D",
+       "S"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee e works shift s on day d"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Shift staffing requirement",
+      "kind": "rule",
+      "source": "Monday to Thursday each shift needs 3 people; Friday to Sunday each shift needs 4",
+      "forall": "for d in D for s in S",
+      "expr": "sum(x[e,d,s] for e in E) == shift_need[d,s]"
+     },
+     {
+      "label": "At least one key-holder per shift",
+      "kind": "rule",
+      "source": "Every shift needs at least one key-holder",
+      "forall": "for d in D for s in S",
+      "expr": "sum(keyholder[e] * x[e,d,s] for e in E) >= 1"
+     },
+     {
+      "label": "At least one cook per shift",
+      "kind": "rule",
+      "source": "Every shift needs at least one cook",
+      "forall": "for d in D for s in S",
+      "expr": "sum(cook[e] * x[e,d,s] for e in E) >= 1"
+     },
+     {
+      "label": "Availability constraint",
+      "kind": "rule",
+      "source": "Nobody works a day they're unavailable",
+      "forall": "for e in E for d in D for s in S",
+      "expr": "x[e,d,s] <= available[e,d]"
+     },
+     {
+      "label": "At most one shift per day",
+      "kind": "rule",
+      "source": "nobody works both shifts on the same day",
+      "forall": "for e in E for d in D",
+      "expr": "sum(x[e,d,s] for s in S) <= 1"
+     },
+     {
+      "label": "No closing then opening next morning",
+      "kind": "rule",
+      "source": "nobody closes and then opens the next morning",
+      "forall": "for e in E for i in range(len(D) - 1)",
+      "expr": "x[e,D[i],'Closing'] + x[e,D[i+1],'Opening'] <= 1"
+     },
+     {
+      "label": "Minimum shifts per employee",
+      "kind": "rule",
+      "source": "Everyone works between their minimum and maximum shifts",
+      "forall": "for e in E",
+      "expr": "sum(x[e,d,s] for d in D for s in S) >= min_shifts[e]"
+     },
+     {
+      "label": "Maximum shifts per employee",
+      "kind": "rule",
+      "source": "Everyone works between their minimum and maximum shifts",
+      "forall": "for e in E",
+      "expr": "sum(x[e,d,s] for d in D for s in S) <= max_shifts[e]"
+     },
+     {
+      "label": "Jon and Ana cannot work the same shift",
+      "kind": "rule",
+      "source": "Jon and Ana shouldn't work the same shift",
+      "forall": "for d in D for s in S",
+      "expr": "x['Jon',d,s] + x['Ana',d,s] <= 1"
+     },
+     {
+      "label": "Friday and Saturday closing key-holders",
+      "kind": "rule",
+      "source": "Friday and Saturday closing shifts need two key-holders",
+      "forall": "for d in ['Fri', 'Sat']",
+      "expr": "sum(keyholder[e] * x[e,d,'Closing'] for e in E) >= 2"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(8 * wage[e] * x[e,d,s] for e in E for d in D for s in S)",
+     "label": "Weekly wage cost ($)"
+    },
+    "views": [
+     {
+      "title": "Weekly Bistro Rota",
+      "variable": "x",
+      "rows": "E",
+      "columns": ""
+     }
+    ],
+    "assumptions": [
+     "Each shift is 8 hours long."
+    ],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.8,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.8,
+     "tokens_in": 360,
+     "tokens_out": 27,
+     "usd": 0.000176,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 4.66,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 4.66,
+     "tokens_in": 4238,
+     "tokens_out": 1870,
+     "usd": 0.005946,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 4.77,
+     "ok": true,
+     "status": "optimal",
+     "variables": 168,
+     "constraints": 406,
+     "notes": [
+      "view 'Weekly Bistro Rota': axes repaired to rows=D, columns=S"
+     ]
+    }
+   ],
+   "seconds": 4.86,
+   "usd": 0.006122,
+   "tokens": 6495,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "bistro_week",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 7496,
+   "final_model": {
+    "title": "Bistro Weekly Rota",
+    "sets": [
+     {
+      "name": "E",
+      "elements": [],
+      "from_table": {
+       "table": "bistro_staff",
+       "column": "name"
+      }
+     },
+     {
+      "name": "D",
+      "elements": [
+       "Mon",
+       "Tue",
+       "Wed",
+       "Thu",
+       "Fri",
+       "Sat",
+       "Sun"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "S",
+      "elements": [
+       "Open",
+       "Close"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "wage",
+      "index": [
+       "E"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bistro_staff",
+       "key_columns": [
+        "name"
+       ],
+       "value_column": "hourly_wage"
+      }
+     },
+     {
+      "name": "min_shifts",
+      "index": [
+       "E"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bistro_staff",
+       "key_columns": [
+        "name"
+       ],
+       "value_column": "min_shifts"
+      }
+     },
+     {
+      "name": "max_shifts",
+      "index": [
+       "E"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bistro_staff",
+       "key_columns": [
+        "name"
+       ],
+       "value_column": "max_shifts"
+      }
+     },
+     {
+      "name": "keyholder",
+      "index": [
+       "E"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bistro_staff",
+       "key_columns": [
+        "name"
+       ],
+       "value_column": "keyholder"
+      }
+     },
+     {
+      "name": "cook",
+      "index": [
+       "E"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bistro_staff",
+       "key_columns": [
+        "name"
+       ],
+       "value_column": "cook"
+      }
+     },
+     {
+      "name": "avail",
+      "index": [
+       "E",
+       "D"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bistro_availability",
+       "key_columns": [
+        "name",
+        "day"
+       ],
+       "value_column": "available"
+      }
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "E",
+       "D",
+       "S"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if employee e works shift s on day d"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Staff availability",
+      "kind": "rule",
+      "source": "Nobody works a day they're unavailable",
+      "forall": "for e in E for d in D for s in S",
+      "expr": "x[e,d,s] <= avail[e,d]"
+     },
+     {
+      "label": "At most one shift per day",
+      "kind": "rule",
+      "source": "nobody works both shifts on the same day",
+      "forall": "for e in E for d in D",
+      "expr": "sum(x[e,d,s] for s in S) <= 1"
+     },
+     {
+      "label": "No closing then opening next morning",
+      "kind": "rule",
+      "source": "nobody closes and then opens the next morning",
+      "forall": "for e in E for i in range(len(D) - 1)",
+      "expr": "x[e,D[i],'Close'] + x[e,D[i+1],'Open'] <= 1"
+     },
+     {
+      "label": "Minimum shifts per employee",
+      "kind": "rule",
+      "source": "Everyone works between their minimum and maximum shifts",
+      "forall": "for e in E",
+      "expr": "sum(x[e,d,s] for d in D for s in S) >= min_shifts[e]"
+     },
+     {
+      "label": "Maximum shifts per employee",
+      "kind": "rule",
+      "source": "Everyone works between their minimum and maximum shifts",
+      "forall": "for e in E",
+      "expr": "sum(x[e,d,s] for d in D for s in S) <= max_shifts[e]"
+     },
+     {
+      "label": "Monday to Thursday opening shift staffing",
+      "kind": "rule",
+      "source": "Monday to Thursday each shift needs 3 people",
+      "forall": "for d in D if d in ['Mon', 'Tue', 'Wed', 'Thu']",
+      "expr": "sum(x[e,d,'Open'] for e in E) == 3"
+     },
+     {
+      "label": "Monday to Thursday closing shift staffing",
+      "kind": "rule",
+      "source": "Monday to Thursday each shift needs 3 people",
+      "forall": "for d in D if d in ['Mon', 'Tue', 'Wed', 'Thu']",
+      "expr": "sum(x[e,d,'Close'] for e in E) == 3"
+     },
+     {
+      "label": "Friday to Sunday opening shift staffing",
+      "kind": "rule",
+      "source": "Friday to Sunday each shift needs 4",
+      "forall": "for d in D if d in ['Fri', 'Sat', 'Sun']",
+      "expr": "sum(x[e,d,'Open'] for e in E) == 4"
+     },
+     {
+      "label": "Friday to Sunday closing shift staffing",
+      "kind": "rule",
+      "source": "Friday to Sunday each shift needs 4",
+      "forall": "for d in D if d in ['Fri', 'Sat', 'Sun']",
+      "expr": "sum(x[e,d,'Close'] for e in E) == 4"
+     },
+     {
+      "label": "At least one key-holder per shift",
+      "kind": "rule",
+      "source": "Every shift needs at least one key-holder",
+      "forall": "for d in D for s in S",
+      "expr": "sum(keyholder[e] * x[e,d,s] for e in E) >= 1"
+     },
+     {
+      "label": "At least one cook per shift",
+      "kind": "rule",
+      "source": "at least one cook",
+      "forall": "for d in D for s in S",
+      "expr": "sum(cook[e] * x[e,d,s] for e in E) >= 1"
+     },
+     {
+      "label": "Jon and Ana cannot work the same shift",
+      "kind": "rule",
+      "source": "Jon and Ana shouldn't work the same shift",
+      "forall": "for d in D for s in S",
+      "expr": "x['Jon',d,s] + x['Ana',d,s] <= 1"
+     },
+     {
+      "label": "Friday and Saturday closing key-holders",
+      "kind": "rule",
+      "source": "Friday and Saturday closing shifts need two key-holders",
+      "forall": "for d in D if d in ['Fri', 'Sat']",
+      "expr": "sum(keyholder[e] * x[e,d,'Close'] for e in E) >= 2"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(wage[e] * 8 * x[e,d,s] for e in E for d in D for s in S)",
+     "label": "Weekly wage cost ($)"
+    },
+    "views": [
+     {
+      "title": "Weekly Rota",
+      "variable": "x",
+      "rows": "E",
+      "columns": ""
+     }
+    ],
+    "assumptions": [
+     "Each shift is 8 hours long for wage calculations."
+    ],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.53,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.53,
+     "tokens_in": 360,
+     "tokens_out": 27,
+     "usd": 0.000176,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 5.25,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 5.25,
+     "tokens_in": 4238,
+     "tokens_out": 2003,
+     "usd": 0.006279,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 5.36,
+     "ok": true,
+     "status": "optimal",
+     "variables": 168,
+     "constraints": 406,
+     "notes": [
+      "view 'Weekly Rota': axes repaired to rows=D, columns=S"
+     ]
+    }
+   ],
+   "seconds": 5.47,
+   "usd": 0.006454,
+   "tokens": 6628,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "bakery_spreadsheet",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 2150.49,
+   "final_model": {
+    "title": "Daily Bakery Production Optimization",
+    "sets": [
+     {
+      "name": "P",
+      "elements": [],
+      "from_table": {
+       "table": "bakery_products",
+       "column": "product"
+      }
+     }
+    ],
+    "params": [
+     {
+      "name": "price",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "price"
+      }
+     },
+     {
+      "name": "flour",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "flour_kg"
+      }
+     },
+     {
+      "name": "butter",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "butter_kg"
+      }
+     },
+     {
+      "name": "sugar",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "sugar_kg"
+      }
+     },
+     {
+      "name": "eggs",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "eggs"
+      }
+     },
+     {
+      "name": "oven_min",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "oven_min"
+      }
+     },
+     {
+      "name": "labor_min",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "labor_min"
+      }
+     },
+     {
+      "name": "max_sales",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "max_daily_sales"
+      }
+     },
+     {
+      "name": "min_sales",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "min_daily"
+      }
+     },
+     {
+      "name": "flour_avail",
+      "index": [],
+      "entries": [],
+      "default": 90.0,
+      "from_table": null
+     },
+     {
+      "name": "butter_avail",
+      "index": [],
+      "entries": [],
+      "default": 10.0,
+      "from_table": null
+     },
+     {
+      "name": "sugar_avail",
+      "index": [],
+      "entries": [],
+      "default": 8.0,
+      "from_table": null
+     },
+     {
+      "name": "eggs_avail",
+      "index": [],
+      "entries": [],
+      "default": 60.0,
+      "from_table": null
+     },
+     {
+      "name": "oven_min_avail",
+      "index": [],
+      "entries": [],
+      "default": 2160.0,
+      "from_table": null
+     },
+     {
+      "name": "labor_min_avail",
+      "index": [],
+      "entries": [],
+      "default": 1080.0,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "bakes",
+      "index": [
+       "P"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Number of units of product p baked each day"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Flour limit",
+      "kind": "rule",
+      "source": "Each day I have 90 kg of flour",
+      "forall": "",
+      "expr": "sum(flour[p] * bakes[p] for p in P) <= flour_avail"
+     },
+     {
+      "label": "Butter limit",
+      "kind": "rule",
+      "source": "10 kg of butter",
+      "forall": "",
+      "expr": "sum(butter[p] * bakes[p] for p in P) <= butter_avail"
+     },
+     {
+      "label": "Sugar limit",
+      "kind": "rule",
+      "source": "8 kg of sugar",
+      "forall": "",
+      "expr": "sum(sugar[p] * bakes[p] for p in P) <= sugar_avail"
+     },
+     {
+      "label": "Egg limit",
+      "kind": "rule",
+      "source": "60 eggs",
+      "forall": "",
+      "expr": "sum(eggs[p] * bakes[p] for p in P) <= eggs_avail"
+     },
+     {
+      "label": "Oven time limit",
+      "kind": "rule",
+      "source": "three ovens that each run 12 hours",
+      "forall": "",
+      "expr": "sum(oven_min[p] * bakes[p] for p in P) <= oven_min_avail"
+     },
+     {
+      "label": "Labor time limit",
+      "kind": "rule",
+      "source": "three bakers working 6 hours each",
+      "forall": "",
+      "expr": "sum(labor_min[p] * bakes[p] for p in P) <= labor_min_avail"
+     },
+     {
+      "label": "Maximum daily sales limit",
+      "kind": "rule",
+      "source": "I can't sell more than the daily sales limit of any product",
+      "forall": "for p in P",
+      "expr": "bakes[p] <= max_sales[p]"
+     },
+     {
+      "label": "Minimum daily production requirement",
+      "kind": "rule",
+      "source": "I have to bake at least the daily minimum of every product for my regulars",
+      "forall": "for p in P",
+      "expr": "bakes[p] >= min_sales[p]"
+     }
+    ],
+    "objective": {
+     "sense": "maximize",
+     "expr": "sum(price[p] * bakes[p] for p in P)",
+     "label": "Daily revenue ($)"
+    },
+    "views": [
+     {
+      "title": "Daily Production Schedule",
+      "variable": "bakes",
+      "rows": "P",
+      "columns": ""
+     }
+    ],
+    "assumptions": [
+     "Oven capacity is 3 ovens * 12 hours * 60 minutes = 2160 total minutes.",
+     "Labor capacity is 3 bakers * 6 hours * 60 minutes = 1080 total minutes."
+    ],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.86,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.84,
+     "tokens_in": 344,
+     "tokens_out": 30,
+     "usd": 0.000178,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 4.77,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 4.75,
+     "tokens_in": 4333,
+     "tokens_out": 1913,
+     "usd": 0.006082,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 4.94,
+     "ok": true,
+     "status": "optimal",
+     "variables": 30,
+     "constraints": 66,
+     "notes": []
+    }
+   ],
+   "seconds": 5.08,
+   "usd": 0.006261,
+   "tokens": 6620,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "bakery_spreadsheet",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 2150.49,
+   "final_model": {
+    "title": "Daily Bakery Production Optimization",
+    "sets": [
+     {
+      "name": "P",
+      "elements": [],
+      "from_table": {
+       "table": "bakery_products",
+       "column": "product"
+      }
+     }
+    ],
+    "params": [
+     {
+      "name": "price",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "price"
+      }
+     },
+     {
+      "name": "flour",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "flour_kg"
+      }
+     },
+     {
+      "name": "butter",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "butter_kg"
+      }
+     },
+     {
+      "name": "sugar",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "sugar_kg"
+      }
+     },
+     {
+      "name": "eggs",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "eggs"
+      }
+     },
+     {
+      "name": "oven_time",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "oven_min"
+      }
+     },
+     {
+      "name": "labor_time",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "labor_min"
+      }
+     },
+     {
+      "name": "max_sales",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "max_daily_sales"
+      }
+     },
+     {
+      "name": "min_sales",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "min_daily"
+      }
+     }
+    ],
+    "variables": [
+     {
+      "name": "b",
+      "index": [
+       "P"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Number of units of product p to bake daily"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Flour limit",
+      "kind": "rule",
+      "source": "Each day I have 90 kg of flour",
+      "forall": "",
+      "expr": "sum(flour[p] * b[p] for p in P) <= 90"
+     },
+     {
+      "label": "Butter limit",
+      "kind": "rule",
+      "source": "10 kg of butter",
+      "forall": "",
+      "expr": "sum(butter[p] * b[p] for p in P) <= 10"
+     },
+     {
+      "label": "Sugar limit",
+      "kind": "rule",
+      "source": "8 kg of sugar",
+      "forall": "",
+      "expr": "sum(sugar[p] * b[p] for p in P) <= 8"
+     },
+     {
+      "label": "Egg limit",
+      "kind": "rule",
+      "source": "60 eggs",
+      "forall": "",
+      "expr": "sum(eggs[p] * b[p] for p in P) <= 60"
+     },
+     {
+      "label": "Oven time limit",
+      "kind": "rule",
+      "source": "three ovens that each run 12 hours",
+      "forall": "",
+      "expr": "sum(oven_time[p] * b[p] for p in P) <= 2160"
+     },
+     {
+      "label": "Labor time limit",
+      "kind": "rule",
+      "source": "three bakers working 6 hours each",
+      "forall": "",
+      "expr": "sum(labor_time[p] * b[p] for p in P) <= 1080"
+     },
+     {
+      "label": "Maximum daily sales limit",
+      "kind": "rule",
+      "source": "I can't sell more than the daily sales limit of any product",
+      "forall": "for p in P",
+      "expr": "b[p] <= max_sales[p]"
+     },
+     {
+      "label": "Minimum daily baking requirement",
+      "kind": "rule",
+      "source": "I have to bake at least the daily minimum of every product for my regulars",
+      "forall": "for p in P",
+      "expr": "b[p] >= min_sales[p]"
+     }
+    ],
+    "objective": {
+     "sense": "maximize",
+     "expr": "sum(price[p] * b[p] for p in P)",
+     "label": "Daily revenue ($)"
+    },
+    "views": [
+     {
+      "title": "Daily Baking Plan",
+      "variable": "b",
+      "rows": "P",
+      "columns": ""
+     }
+    ],
+    "assumptions": [
+     "Oven capacity is 3 ovens * 12 hours * 60 minutes = 2160 minutes total.",
+     "Labor capacity is 3 bakers * 6 hours * 60 minutes = 1080 minutes total."
+    ],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.69,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.69,
+     "tokens_in": 344,
+     "tokens_out": 29,
+     "usd": 0.000176,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 4.11,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 4.11,
+     "tokens_in": 4333,
+     "tokens_out": 1624,
+     "usd": 0.00536,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 4.25,
+     "ok": true,
+     "status": "optimal",
+     "variables": 30,
+     "constraints": 66,
+     "notes": []
+    }
+   ],
+   "seconds": 4.39,
+   "usd": 0.005536,
+   "tokens": 6330,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "bakery_spreadsheet",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 2150.49,
+   "final_model": {
+    "title": "Daily Bakery Production Optimization",
+    "sets": [
+     {
+      "name": "P",
+      "elements": [],
+      "from_table": {
+       "table": "bakery_products",
+       "column": "product"
+      }
+     }
+    ],
+    "params": [
+     {
+      "name": "price",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "price"
+      }
+     },
+     {
+      "name": "flour_kg",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "flour_kg"
+      }
+     },
+     {
+      "name": "butter_kg",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "butter_kg"
+      }
+     },
+     {
+      "name": "sugar_kg",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "sugar_kg"
+      }
+     },
+     {
+      "name": "eggs",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "eggs"
+      }
+     },
+     {
+      "name": "oven_min",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "oven_min"
+      }
+     },
+     {
+      "name": "labor_min",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "labor_min"
+      }
+     },
+     {
+      "name": "max_daily_sales",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "max_daily_sales"
+      }
+     },
+     {
+      "name": "min_daily",
+      "index": [
+       "P"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "bakery_products",
+       "key_columns": [
+        "product"
+       ],
+       "value_column": "min_daily"
+      }
+     }
+    ],
+    "variables": [
+     {
+      "name": "bake",
+      "index": [
+       "P"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Number of units of product p to bake daily"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Flour capacity limit",
+      "kind": "rule",
+      "source": "Each day I have 90 kg of flour",
+      "forall": "",
+      "expr": "sum(flour_kg[p] * bake[p] for p in P) <= 90"
+     },
+     {
+      "label": "Butter capacity limit",
+      "kind": "rule",
+      "source": "10 kg of butter",
+      "forall": "",
+      "expr": "sum(butter_kg[p] * bake[p] for p in P) <= 10"
+     },
+     {
+      "label": "Sugar capacity limit",
+      "kind": "rule",
+      "source": "8 kg of sugar",
+      "forall": "",
+      "expr": "sum(sugar_kg[p] * bake[p] for p in P) <= 8"
+     },
+     {
+      "label": "Egg capacity limit",
+      "kind": "rule",
+      "source": "60 eggs",
+      "forall": "",
+      "expr": "sum(eggs[p] * bake[p] for p in P) <= 60"
+     },
+     {
+      "label": "Oven time capacity limit",
+      "kind": "rule",
+      "source": "three ovens that each run 12 hours",
+      "forall": "",
+      "expr": "sum(oven_min[p] * bake[p] for p in P) <= 3 * 12 * 60"
+     },
+     {
+      "label": "Labor time capacity limit",
+      "kind": "rule",
+      "source": "three bakers working 6 hours each",
+      "forall": "",
+      "expr": "sum(labor_min[p] * bake[p] for p in P) <= 3 * 6 * 60"
+     },
+     {
+      "label": "Maximum daily sales limit",
+      "kind": "rule",
+      "source": "I can't sell more than the daily sales limit of any product",
+      "forall": "for p in P",
+      "expr": "bake[p] <= max_daily_sales[p]"
+     },
+     {
+      "label": "Minimum daily production for regulars",
+      "kind": "rule",
+      "source": "I have to bake at least the daily minimum of every product for my regulars",
+      "forall": "for p in P",
+      "expr": "bake[p] >= min_daily[p]"
+     }
+    ],
+    "objective": {
+     "sense": "maximize",
+     "expr": "sum(price[p] * bake[p] for p in P)",
+     "label": "Daily revenue ($)"
+    },
+    "views": [
+     {
+      "title": "Daily Production Plan",
+      "variable": "bake",
+      "rows": "P",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.83,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.83,
+     "tokens_in": 344,
+     "tokens_out": 34,
+     "usd": 0.000188,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 4.66,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 4.66,
+     "tokens_in": 4333,
+     "tokens_out": 1594,
+     "usd": 0.005285,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 4.81,
+     "ok": true,
+     "status": "optimal",
+     "variables": 30,
+     "constraints": 66,
+     "notes": []
+    }
+   ],
+   "seconds": 5.02,
+   "usd": 0.005473,
+   "tokens": 6305,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "delivery_spreadsheet",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 486.65,
+   "final_model": {
+    "title": "Delivery Van Stop Assignment",
+    "sets": [
+     {
+      "name": "Stops",
+      "elements": [],
+      "from_table": {
+       "table": "delivery_stops",
+       "column": "stop"
+      }
+     },
+     {
+      "name": "Vans",
+      "elements": [],
+      "from_table": {
+       "table": "delivery_vans",
+       "column": "van"
+      }
+     }
+    ],
+    "params": [
+     {
+      "name": "packages",
+      "index": [
+       "Stops"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_stops",
+       "key_columns": [
+        "stop"
+       ],
+       "value_column": "packages"
+      }
+     },
+     {
+      "name": "refrigerated_stop",
+      "index": [
+       "Stops"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_stops",
+       "key_columns": [
+        "stop"
+       ],
+       "value_column": "refrigerated"
+      }
+     },
+     {
+      "name": "downtown_stop",
+      "index": [
+       "Stops"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_stops",
+       "key_columns": [
+        "stop"
+       ],
+       "value_column": "downtown"
+      }
+     },
+     {
+      "name": "capacity_packages",
+      "index": [
+       "Vans"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_vans",
+       "key_columns": [
+        "van"
+       ],
+       "value_column": "capacity_packages"
+      }
+     },
+     {
+      "name": "cost_per_package",
+      "index": [
+       "Vans"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_vans",
+       "key_columns": [
+        "van"
+       ],
+       "value_column": "cost_per_package"
+      }
+     },
+     {
+      "name": "daily_cost",
+      "index": [
+       "Vans"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_vans",
+       "key_columns": [
+        "van"
+       ],
+       "value_column": "daily_cost"
+      }
+     },
+     {
+      "name": "refrigerated_van",
+      "index": [
+       "Vans"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_vans",
+       "key_columns": [
+        "van"
+       ],
+       "value_column": "refrigerated"
+      }
+     },
+     {
+      "name": "tall_van",
+      "index": [
+       "Vans"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_vans",
+       "key_columns": [
+        "van"
+       ],
+       "value_column": "tall"
+      }
+     },
+     {
+      "name": "max_stops",
+      "index": [
+       "Vans"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_vans",
+       "key_columns": [
+        "van"
+       ],
+       "value_column": "max_stops"
+      }
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "Stops",
+       "Vans"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if stop i is served by van v, 0 otherwise"
+     },
+     {
+      "name": "y",
+      "index": [
+       "Vans"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if van v is used, 0 otherwise"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Every stop is served by exactly one van",
+      "kind": "rule",
+      "source": "Every stop is served by exactly one van.",
+      "forall": "for i in Stops",
+      "expr": "sum(x[i,v] for v in Vans) == 1"
+     },
+     {
+      "label": "Van capacity limits",
+      "kind": "rule",
+      "source": "A van can't carry more than its package capacity",
+      "forall": "for v in Vans",
+      "expr": "sum(packages[i] * x[i,v] for i in Stops) <= capacity_packages[v] * y[v]"
+     },
+     {
+      "label": "Van max stops limits",
+      "kind": "rule",
+      "source": "a driver can do no more than the van's max_stops",
+      "forall": "for v in Vans",
+      "expr": "sum(x[i,v] for i in Stops) <= max_stops[v] * y[v]"
+     },
+     {
+      "label": "Refrigerated stops need a refrigerated van",
+      "kind": "rule",
+      "source": "Refrigerated stops need a refrigerated van",
+      "forall": "for i in Stops for v in Vans if refrigerated_stop[i] == 1",
+      "expr": "x[i,v] <= refrigerated_van[v]"
+     },
+     {
+      "label": "Tall vans can't go downtown",
+      "kind": "rule",
+      "source": "tall vans can't go downtown",
+      "forall": "for i in Stops for v in Vans if downtown_stop[i] == 1",
+      "expr": "x[i,v] <= 1 - tall_van[v]"
+     },
+     {
+      "label": "Link x to y usage",
+      "kind": "structure",
+      "source": "",
+      "forall": "for i in Stops for v in Vans",
+      "expr": "x[i,v] <= y[v]"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(daily_cost[v] * y[v] for v in Vans) + sum(cost_per_package[v] * packages[i] * x[i,v] for i in Stops for v in Vans)",
+     "label": "Total delivery cost ($)"
+    },
+    "views": [
+     {
+      "title": "Stop Assignments",
+      "variable": "x",
+      "rows": "Stops",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.91,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.91,
+     "tokens_in": 325,
+     "tokens_out": 36,
+     "usd": 0.000188,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 4.11,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 4.11,
+     "tokens_in": 4300,
+     "tokens_out": 1618,
+     "usd": 0.005335,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 5.27,
+     "ok": true,
+     "status": "optimal",
+     "variables": 186,
+     "constraints": 312,
+     "notes": []
+    }
+   ],
+   "seconds": 6.55,
+   "usd": 0.005523,
+   "tokens": 6279,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "delivery_spreadsheet",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 486.65,
+   "final_model": {
+    "title": "Delivery Stop Allocation",
+    "sets": [
+     {
+      "name": "Stops",
+      "elements": [],
+      "from_table": {
+       "table": "delivery_stops",
+       "column": "stop"
+      }
+     },
+     {
+      "name": "Vans",
+      "elements": [],
+      "from_table": {
+       "table": "delivery_vans",
+       "column": "van"
+      }
+     }
+    ],
+    "params": [
+     {
+      "name": "packages",
+      "index": [
+       "Stops"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_stops",
+       "key_columns": [
+        "stop"
+       ],
+       "value_column": "packages"
+      }
+     },
+     {
+      "name": "refrigerated_stop",
+      "index": [
+       "Stops"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_stops",
+       "key_columns": [
+        "stop"
+       ],
+       "value_column": "refrigerated"
+      }
+     },
+     {
+      "name": "downtown_stop",
+      "index": [
+       "Stops"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_stops",
+       "key_columns": [
+        "stop"
+       ],
+       "value_column": "downtown"
+      }
+     },
+     {
+      "name": "capacity_packages",
+      "index": [
+       "Vans"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_vans",
+       "key_columns": [
+        "van"
+       ],
+       "value_column": "capacity_packages"
+      }
+     },
+     {
+      "name": "cost_per_package",
+      "index": [
+       "Vans"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_vans",
+       "key_columns": [
+        "van"
+       ],
+       "value_column": "cost_per_package"
+      }
+     },
+     {
+      "name": "daily_cost",
+      "index": [
+       "Vans"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_vans",
+       "key_columns": [
+        "van"
+       ],
+       "value_column": "daily_cost"
+      }
+     },
+     {
+      "name": "refrigerated_van",
+      "index": [
+       "Vans"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_vans",
+       "key_columns": [
+        "van"
+       ],
+       "value_column": "refrigerated"
+      }
+     },
+     {
+      "name": "tall_van",
+      "index": [
+       "Vans"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_vans",
+       "key_columns": [
+        "van"
+       ],
+       "value_column": "tall"
+      }
+     },
+     {
+      "name": "max_stops",
+      "index": [
+       "Vans"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_vans",
+       "key_columns": [
+        "van"
+       ],
+       "value_column": "max_stops"
+      }
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "Stops",
+       "Vans"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "1 if stop s is served by van v, 0 otherwise"
+     },
+     {
+      "name": "y",
+      "index": [
+       "Vans"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "1 if van v is used, 0 otherwise"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Every stop is served by exactly one van",
+      "kind": "rule",
+      "source": "Every stop is served by exactly one van.",
+      "forall": "for s in Stops",
+      "expr": "sum(x[s,v] for v in Vans) == 1"
+     },
+     {
+      "label": "Van capacity limits",
+      "kind": "rule",
+      "source": "A van can't carry more than its package capacity",
+      "forall": "for v in Vans",
+      "expr": "sum(packages[s] * x[s,v] for s in Stops) <= capacity_packages[v]"
+     },
+     {
+      "label": "Van max stops limits",
+      "kind": "rule",
+      "source": "a driver can do no more than the van's max_stops.",
+      "forall": "for v in Vans",
+      "expr": "sum(x[s,v] for s in Stops) <= max_stops[v]"
+     },
+     {
+      "label": "Refrigerated stops need refrigerated van",
+      "kind": "rule",
+      "source": "Refrigerated stops need a refrigerated van",
+      "forall": "for s in Stops for v in Vans if refrigerated_stop[s] == 1",
+      "expr": "x[s,v] <= refrigerated_van[v]"
+     },
+     {
+      "label": "Tall vans can't go downtown",
+      "kind": "rule",
+      "source": "tall vans can't go downtown.",
+      "forall": "for s in Stops for v in Vans if downtown_stop[s] == 1",
+      "expr": "x[s,v] <= 1 - tall_van[v]"
+     },
+     {
+      "label": "Van usage linking",
+      "kind": "structure",
+      "source": "",
+      "forall": "for v in Vans",
+      "expr": "sum(x[s,v] for s in Stops) <= len(Stops) * y[v]"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(daily_cost[v] * y[v] for v in Vans) + sum(cost_per_package[v] * packages[s] * x[s,v] for s in Stops for v in Vans)",
+     "label": "Total delivery cost ($)"
+    },
+    "views": [
+     {
+      "title": "Stop Allocations",
+      "variable": "x",
+      "rows": "Stops",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 1.33,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 1.31,
+     "tokens_in": 325,
+     "tokens_out": 35,
+     "usd": 0.000185,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 4.0,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.98,
+     "tokens_in": 4300,
+     "tokens_out": 1582,
+     "usd": 0.005245,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 4.98,
+     "ok": true,
+     "status": "optimal",
+     "variables": 186,
+     "constraints": 138,
+     "notes": []
+    }
+   ],
+   "seconds": 6.0,
+   "usd": 0.00543,
+   "tokens": 6242,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "delivery_spreadsheet",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 486.65,
+   "final_model": {
+    "title": "Delivery Van Stop Assignment",
+    "sets": [
+     {
+      "name": "Stops",
+      "elements": [],
+      "from_table": {
+       "table": "delivery_stops",
+       "column": "stop"
+      }
+     },
+     {
+      "name": "Vans",
+      "elements": [],
+      "from_table": {
+       "table": "delivery_vans",
+       "column": "van"
+      }
+     }
+    ],
+    "params": [
+     {
+      "name": "packages",
+      "index": [
+       "Stops"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_stops",
+       "key_columns": [
+        "stop"
+       ],
+       "value_column": "packages"
+      }
+     },
+     {
+      "name": "refrigerated_stop",
+      "index": [
+       "Stops"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_stops",
+       "key_columns": [
+        "stop"
+       ],
+       "value_column": "refrigerated"
+      }
+     },
+     {
+      "name": "downtown_stop",
+      "index": [
+       "Stops"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_stops",
+       "key_columns": [
+        "stop"
+       ],
+       "value_column": "downtown"
+      }
+     },
+     {
+      "name": "capacity_packages",
+      "index": [
+       "Vans"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_vans",
+       "key_columns": [
+        "van"
+       ],
+       "value_column": "capacity_packages"
+      }
+     },
+     {
+      "name": "cost_per_package",
+      "index": [
+       "Vans"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_vans",
+       "key_columns": [
+        "van"
+       ],
+       "value_column": "cost_per_package"
+      }
+     },
+     {
+      "name": "daily_cost",
+      "index": [
+       "Vans"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_vans",
+       "key_columns": [
+        "van"
+       ],
+       "value_column": "daily_cost"
+      }
+     },
+     {
+      "name": "refrigerated_van",
+      "index": [
+       "Vans"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_vans",
+       "key_columns": [
+        "van"
+       ],
+       "value_column": "refrigerated"
+      }
+     },
+     {
+      "name": "tall_van",
+      "index": [
+       "Vans"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_vans",
+       "key_columns": [
+        "van"
+       ],
+       "value_column": "tall"
+      }
+     },
+     {
+      "name": "max_stops",
+      "index": [
+       "Vans"
+      ],
+      "entries": [],
+      "default": null,
+      "from_table": {
+       "table": "delivery_vans",
+       "key_columns": [
+        "van"
+       ],
+       "value_column": "max_stops"
+      }
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "Stops",
+       "Vans"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if stop is served by van, 0 otherwise"
+     },
+     {
+      "name": "y",
+      "index": [
+       "Vans"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if van is used, 0 otherwise"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Every stop is served by exactly one van",
+      "kind": "rule",
+      "source": "Every stop is served by exactly one van.",
+      "forall": "for s in Stops",
+      "expr": "sum(x[s,v] for v in Vans) == 1"
+     },
+     {
+      "label": "A van can't carry more than its package capacity",
+      "kind": "rule",
+      "source": "A van can't carry more than its package capacity",
+      "forall": "for v in Vans",
+      "expr": "sum(packages[s] * x[s,v] for s in Stops) <= capacity_packages[v] * y[v]"
+     },
+     {
+      "label": "A driver can do no more than the van's max_stops",
+      "kind": "rule",
+      "source": "a driver can do no more than the van's max_stops",
+      "forall": "for v in Vans",
+      "expr": "sum(x[s,v] for s in Stops) <= max_stops[v] * y[v]"
+     },
+     {
+      "label": "Refrigerated stops need a refrigerated van",
+      "kind": "rule",
+      "source": "Refrigerated stops need a refrigerated van",
+      "forall": "for s in Stops for v in Vans if refrigerated_stop[s] == 1",
+      "expr": "x[s,v] <= refrigerated_van[v]"
+     },
+     {
+      "label": "Tall vans can't go downtown",
+      "kind": "rule",
+      "source": "tall vans can't go downtown",
+      "forall": "for s in Stops for v in Vans if downtown_stop[s] == 1",
+      "expr": "x[s,v] <= 1 - tall_van[v]"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(daily_cost[v] * y[v] for v in Vans) + sum(cost_per_package[v] * packages[s] * x[s,v] for s in Stops for v in Vans)",
+     "label": "Total daily cost ($)"
+    },
+    "views": [
+     {
+      "title": "Stop Assignment",
+      "variable": "x",
+      "rows": "Stops",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.56,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.56,
+     "tokens_in": 325,
+     "tokens_out": 37,
+     "usd": 0.00019,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 3.89,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.89,
+     "tokens_in": 4300,
+     "tokens_out": 1571,
+     "usd": 0.005217,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 4.36,
+     "ok": true,
+     "status": "optimal",
+     "variables": 186,
+     "constraints": 132,
+     "notes": []
+    }
+   ],
+   "seconds": 4.77,
+   "usd": 0.005407,
+   "tokens": 6233,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  }
+ ]
+}

@@ -73,7 +73,7 @@ class ModelNotConfigured(RuntimeError):
 # longest single call and no retry: a retry would double an already long wait.
 # A stalled request is far more common than a slow answer, so most calls get a short limit and one fresh retry
 # instead of one long wait. (Flash-Lite answers these in a few seconds.)
-TIMEOUTS = {"Formulator": (75, 1), "Critic": (25, 1), "Explainer": (25, 1), "Topic guard": (10, 1), "Direct LLM": (120, 0)}
+TIMEOUTS = {"Formulator": (75, 1), "Critic": (25, 1), "Explainer": (25, 1), "Topic guard": (10, 1), "Direct LLM": (int(os.getenv("DIRECT_TIMEOUT", "120")), 0)}  # evals can give the baseline more time
 
 
 def _transient_errors() -> tuple:

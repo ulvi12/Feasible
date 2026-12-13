@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feasible: eval results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #ffffff; --side: #f2f4f7; --ink: #1c2230; --soft: #5a6375; --line: #dde1e8; --grid: #eceff3;
+    --blue: #2448c8;
+    --sans: "Source Sans 3", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 400 16px/1.5 var(--sans); }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  header { height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid var(--line); }
+  .wordmark { font-weight: 700; font-size: 19px; letter-spacing: -0.2px; color: var(--ink); text-decoration: none; }
+  .back { color: var(--soft); text-decoration: none; padding: 6px 8px; border-radius: 6px; }
+  .back:hover { color: var(--ink); background: var(--side); }
+  main { max-width: 1120px; margin: 0 auto; padding: 20px 32px 16px; }
+  h1 { font-size: 30px; line-height: 1.15; letter-spacing: -0.5px; margin: 0 0 6px; }
+  .lead { font-size: 19px; margin: 0; }
+  .lead b { font-weight: 700; }
+
+  .setups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 14px 0 0; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .setups b { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+  .setups span { color: var(--soft); font-size: 15px; line-height: 1.4; display: block; margin-top: 2px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; display: inline-block; }
+
+  .body { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; margin-top: 16px; align-items: start; }
+  h2 { font-size: 17px; margin: 0 0 4px; }
+  .cap { color: var(--soft); font-size: 14px; margin: 0 0 10px; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart text { font-family: var(--sans); }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 14px; line-height: 1.4; padding: 7px 10px; border-radius: 6px; white-space: nowrap; opacity: 0; transform: translate(-50%, calc(-100% - 10px)); z-index: 2; }
+  .tip.on { opacity: 1; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 4px 10px 4px 0; border-bottom: 1px solid var(--line); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-weight: 600; border-bottom: 2px solid var(--ink); font-size: 14px; }
+  td .sw { margin-right: 7px; vertical-align: -1px; }
+  .take { margin: 8px 0 0; font-size: 15px; }
+  .foot { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--soft); font-size: 13.5px; line-height: 1.5; }
+  .foot b { color: var(--ink); font-weight: 600; }
+  code { font-size: .92em; }
+  @media (max-width: 860px) {
+    main { padding: 22px 18px; } .setups, .body { grid-template-columns: 1fr; gap: 14px; } .body { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="/">Feasible</a>
+  <a class="back" href="/">Back to the planner</a>
+</header>
+<main>
+  <h1>Eval results</h1>
+
+  <div class="setups">
+    <div><b><i class="sw" style="background:#2448c8"></i>Full system</b><span>Feasible as in the app.</span></div>
+    <div><b><i class="sw" style="background:#00a383"></i>Single-shot</b><span>One draft of the model, then the solver, no reviewer or retries. Shows what the agent loop adds.</span></div>
+    <div><b><i class="sw" style="background:#f47230"></i>Gemini alone</b><span>Gemini 3.5 Flash at its highest thinking setting answers directly without using a solver.</span></div>
+  </div>
+
+  <div class="body">
+    <div>
+      <h2>Share of problems solved correctly (pass@1)</h2>
+      <div class="chart" id="acc"></div>
+      <h2 style="margin-top:12px">Why our cases show the gap more clearly</h2>
+      <p class="cap" style="margin:0 0 6px">Decisions per problem</p>
+      <div class="chart" id="size"></div>
+      <p class="take">Our cases have far more decisions than textbook problems. That is where reasoning without a solver breaks down.</p>
+    </div>
+    <div>
+      <h2>Cost and time per problem</h2>
+      <div class="chart" id="cost"></div>
+      <h2 style="margin-top:14px">Consistency on small-business cases</h2>
+      <table id="passk" aria-label="pass@1, pass@3 and pass^3 on small-business cases"></table>
+    </div>
+  </div>
+
+  <p class="foot"><b>Flawed answer keys removed:</b> NL4Opt #89 and #99 (key 0 breaks "larger than"), NL4Opt #6 (key ignores a stated preference), IndustryOR #25 (key skips a stated storage fee). <b>Correct</b> means the right status and an objective within 0.5%. December 12, 2026; raw runs in <code>evals/results/final_*.json</code>.</p>
+</main>
+
+<script>
+const SYS = [
+  { id: "full", name: "Full system", hex: "#2448c8" },
+  { id: "single", name: "Single-shot", hex: "#00a383" },
+  { id: "direct", name: "Gemini alone", hex: "#f47230" },
+];
+// Accuracy: small business = pass@1 over 33 runs; benchmarks = flawed answer keys removed.
+const ACC = [
+  { name: "Small-business cases", note: "11 we wrote and verified, each run 3 times", v: { full: [33, 33], single: [29, 33], direct: [24, 33] } },
+  { name: "NL4Opt", note: "public benchmark, 37 textbook word problems", v: { full: [37, 37], single: [36, 37], direct: [34, 37] } },
+  { name: "IndustryOR", note: "public benchmark, 29 industry problems", v: { full: [26, 29], single: [22, 29], direct: [28, 29] } },
+];
+// Cost (USD) and time (s) per problem.
+const COST = [
+  { name: "Small business", v: { full: [0.0193, 21], single: [0.0059, 6], direct: [0.1378, 50] } },
+  { name: "NL4Opt", v: { full: [0.0068, 9], single: [0.0032, 3], direct: [0.0423, 20] } },
+  { name: "IndustryOR", v: { full: [0.0269, 24], single: [0.0040, 3], direct: [0.0765, 37] } },
+];
+const PASS = { full: [100, 100, 100], single: [87.9, 90.9, 81.8], direct: [72.7, 81.8, 63.6] };
+const pct = (c, n) => { const p = 100 * c / n; return `${Number.isInteger(p) ? p : p.toFixed(1)}%`; };
+
+// Three groups of three bars, one per setup; the same drawing for accuracy and cost.
+function bars(id, groups, opts) {
+  const W = opts.W || 680, r = opts.right, barH = 15, gap = 4, groupGap = 14, head = 22;
+  const H = groups.length * (head + 3 * (barH + gap) + groupGap) - groupGap + 4;
+  const xs = (v) => v / opts.max * (W - r);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.label}">`, y = 0;
+  for (const g of groups) {
+    s += `<text x="0" y="${y + 15}" font-size="15" font-weight="600" fill="#1c2230">${g.name}${g.note ? `<tspan font-weight="400" fill="#5a6375">  ${g.note}</tspan>` : ""}</text>`;
+    y += head;
+    for (const sy of SYS) {
+      const val = opts.value(g.v[sy.id]);
+      s += `<g><title>${sy.name}, ${g.name}: ${opts.tip(g.v[sy.id], g)}</title>
+        ${opts.track ? `<rect x="0" y="${y}" width="${xs(opts.max)}" height="${barH}" fill="#eceff3" rx="3"/>` : ""}
+        <rect x="0" y="${y}" width="${Math.max(3, xs(val))}" height="${barH}" fill="${sy.hex}" rx="3"/></g>
+        <text x="${(opts.labelAt ? opts.labelAt(xs(val)) : xs(opts.max)) + 10}" y="${y + 13}" font-size="15" fill="#1c2230">${opts.text(g.v[sy.id], g, sy)}</text>`;
+      y += barH + gap;
+    }
+    y += groupGap;
+  }
+  document.getElementById(id).innerHTML = s + "</svg>";
+}
+
+bars("acc", ACC, {
+  label: "Accuracy by setup on each problem set", max: 100, right: 96, track: true,
+  value: ([c, n]) => 100 * c / n,
+  tip: ([c, n]) => `${c} of ${n} correct`,
+  text: ([c, n], g) => { const top = Math.max(...SYS.map((x) => g.v[x.id][0] / g.v[x.id][1]));
+    return c / n === top ? `<tspan font-weight="700">${pct(c, n)}</tspan>` : pct(c, n); },
+});
+
+bars("cost", COST, {
+  label: "Cost per problem by setup on each problem set", W: 430, max: 0.1378, right: 190, track: false,
+  labelAt: (x) => x,
+  value: ([u]) => u,
+  tip: ([u, sec]) => `$${u.toFixed(4)} and ${sec} s per problem`,
+  text: ([u, sec], g, sy) => {
+    return `$${u.toFixed(3)}<tspan fill="#5a6375">, ${sec} s</tspan>`;
+  },
+});
+
+// Decisions per problem: median (solid) and largest (light).
+(function () {
+  const S = [["NL4Opt", 2, 5], ["IndustryOR", 6, 36], ["Our cases", 30, 186]];
+  const W = 680, l = 96, r = 170, row = 24, H = S.length * row + 2;
+  const xs = (v) => l + v / 186 * (W - l - r);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Median and largest number of decisions per problem">`;
+  S.forEach(([name, med, max], i) => {
+    const y = i * row;
+    s += `<text x="0" y="${y + 13}" font-size="15" fill="#1c2230">${name}</text>
+      <g><title>${name}: median ${med} decisions, largest ${max}</title>
+      <rect x="${l}" y="${y + 1}" width="${xs(max) - l}" height="15" rx="3" fill="#2448c8" fill-opacity=".15"/>
+      <rect x="${l}" y="${y + 1}" width="${Math.max(3, xs(med) - l)}" height="15" rx="3" fill="#2448c8"/></g>
+      <text x="${xs(max) + 10}" y="${y + 13}" font-size="15" fill="#1c2230"><tspan font-weight="700">${med}</tspan><tspan fill="#5a6375"> median, ${max} largest</tspan></text>`;
+  });
+  document.getElementById("size").innerHTML = s + "</svg>";
+})();
+
+(function () {
+  let k = `<thead><tr><th></th>${SYS.map((sy) => `<th><i class="sw" style="background:${sy.hex};margin-right:6px;vertical-align:-1px"></i>${sy.name}</th>`).join("")}</tr></thead><tbody>`;
+  ["pass@1", "pass@3", "pass^3"].forEach((m, j) => {
+    const top = Math.max(...SYS.map((sy) => PASS[sy.id][j]));
+    k += `<tr><td>${m}</td>${SYS.map((sy) => `<td${PASS[sy.id][j] === top ? ' style="font-weight:700"' : ""}>${PASS[sy.id][j]}%</td>`).join("")}</tr>`;
+  });
+  document.getElementById("passk").innerHTML = k + "</tbody>";
+})();
+</script>
+</body>
+</html>

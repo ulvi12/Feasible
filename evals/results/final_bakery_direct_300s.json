@@ -1,0 +1,119 @@
+{
+ "summary": {
+  "suite": "cases",
+  "mode": "direct",
+  "offset": 9,
+  "cases": 1,
+  "k": 3,
+  "critic": true,
+  "rung": null,
+  "pass@1": 0.33333333333333337,
+  "pass@3": 1.0,
+  "pass^3": 0.0,
+  "usd_per_task_mean": 0.4215433333333333,
+  "usd_per_task_p90": 0.421339,
+  "seconds_per_task_mean": 125.81666666666666,
+  "llm_calls_mean": 1,
+  "escalated_rate": 0,
+  "check_failure_rate": 0
+ },
+ "per_case": [
+  {
+   "id": "bakery_spreadsheet",
+   "correct": 1,
+   "n": 3,
+   "failures": [
+    "got optimal 1234.56, want optimal 2150.49",
+    "got optimal 2093.53, want optimal 2150.49"
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": "bakery_spreadsheet",
+   "passed": true,
+   "status": "optimal",
+   "objective": 2140.16,
+   "seconds": 126.17,
+   "usd": 0.424652,
+   "tokens": 48621,
+   "llm_calls": 1,
+   "formulator_attempts": 0,
+   "escalated": false,
+   "check_failures": 0,
+   "trace": [
+    {
+     "agent": "direct_llm",
+     "t": 126.16,
+     "model": "gemini-3.5-flash",
+     "effort": "high",
+     "seconds": 121.52,
+     "tokens_in": 1725,
+     "tokens_out": 46896,
+     "usd": 0.424652,
+     "note": "direct baseline",
+     "reasoning_tokens": 46082,
+     "thoughts": ""
+    }
+   ]
+  },
+  {
+   "id": "bakery_spreadsheet",
+   "passed": false,
+   "status": "optimal",
+   "objective": 1234.56,
+   "failure": "got optimal 1234.56, want optimal 2150.49",
+   "seconds": 122.55,
+   "usd": 0.418639,
+   "tokens": 47953,
+   "llm_calls": 1,
+   "formulator_attempts": 0,
+   "escalated": false,
+   "check_failures": 0,
+   "trace": [
+    {
+     "agent": "direct_llm",
+     "t": 122.53,
+     "model": "gemini-3.5-flash",
+     "effort": "high",
+     "seconds": 122.53,
+     "tokens_in": 1725,
+     "tokens_out": 46228,
+     "usd": 0.418639,
+     "note": "direct baseline",
+     "reasoning_tokens": 46083,
+     "thoughts": ""
+    }
+   ]
+  },
+  {
+   "id": "bakery_spreadsheet",
+   "passed": false,
+   "status": "optimal",
+   "objective": 2093.53,
+   "failure": "got optimal 2093.53, want optimal 2150.49",
+   "seconds": 128.73,
+   "usd": 0.421339,
+   "tokens": 48253,
+   "llm_calls": 1,
+   "formulator_attempts": 0,
+   "escalated": false,
+   "check_failures": 0,
+   "trace": [
+    {
+     "agent": "direct_llm",
+     "t": 128.73,
+     "model": "gemini-3.5-flash",
+     "effort": "high",
+     "seconds": 128.73,
+     "tokens_in": 1725,
+     "tokens_out": 46528,
+     "usd": 0.421339,
+     "note": "direct baseline",
+     "reasoning_tokens": 46083,
+     "thoughts": ""
+    }
+   ]
+  }
+ ]
+}

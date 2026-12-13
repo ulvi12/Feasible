@@ -489,3 +489,9 @@ def _fast_wait(real):
     async def wait(aws, timeout=None, return_when=asyncio.ALL_COMPLETED):
         return await real(aws, timeout=0.05 if timeout else None, return_when=return_when)
     return wait
+
+
+def test_results_page_is_served(client):
+    r = client.get("/results")
+    assert r.status_code == 200 and "Eval results" in r.text
+    assert 'href="/results"' in client.get("/").text

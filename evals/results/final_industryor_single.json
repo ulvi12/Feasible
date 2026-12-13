@@ -1,0 +1,7118 @@
+{
+ "summary": {
+  "suite": "industryor",
+  "mode": "single-shot",
+  "offset": 0,
+  "cases": 30,
+  "k": 1,
+  "critic": false,
+  "rung": 0,
+  "pass@1": 0.7333333333333333,
+  "pass^1": 0.7333333333333333,
+  "usd_per_task_mean": 0.0040134,
+  "usd_per_task_p90": 0.004694,
+  "seconds_per_task_mean": 3.3913333333333333,
+  "llm_calls_mean": 2,
+  "escalated_rate": 0,
+  "check_failure_rate": 0.1
+ },
+ "per_case": [
+  {
+   "id": "industryor_0",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_1",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_2",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_3",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_4",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_5",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_6",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_7",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_8",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_9",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_10",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_12",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_13",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_14",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_17",
+   "correct": 0,
+   "n": 1,
+   "failures": [
+    "formulator returned error: I couldn't build a model that passes my checks. Last problem: Compile error in parameter 'demand': index set 'Materials' is not defined Try rephrasing or splitting the request."
+   ]
+  },
+  {
+   "id": "industryor_18",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_19",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_20",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_22",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_23",
+   "correct": 0,
+   "n": 1,
+   "failures": [
+    "got optimal None, want optimal 1000.0"
+   ]
+  },
+  {
+   "id": "industryor_25",
+   "correct": 0,
+   "n": 1,
+   "failures": [
+    "got optimal 10755, want optimal 8505.0"
+   ]
+  },
+  {
+   "id": "industryor_26",
+   "correct": 0,
+   "n": 1,
+   "failures": [
+    "got optimal 0.032436, want optimal 32.436"
+   ]
+  },
+  {
+   "id": "industryor_28",
+   "correct": 0,
+   "n": 1,
+   "failures": [
+    "formulator returned error: I couldn't build a model that passes my checks. Last problem: These variables count whole things but came out fractional: 'prod' (Total units produced of component c) is continuous and the preview giv"
+   ]
+  },
+  {
+   "id": "industryor_33",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_34",
+   "correct": 0,
+   "n": 1,
+   "failures": [
+    "got optimal 940, want optimal 15000.0"
+   ]
+  },
+  {
+   "id": "industryor_35",
+   "correct": 0,
+   "n": 1,
+   "failures": [
+    "got optimal 479830000, want optimal 435431000.0"
+   ]
+  },
+  {
+   "id": "industryor_37",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_38",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_39",
+   "correct": 1,
+   "n": 1,
+   "failures": []
+  },
+  {
+   "id": "industryor_40",
+   "correct": 0,
+   "n": 1,
+   "failures": [
+    "formulator returned error: I couldn't build a model that passes my checks. Last problem: These variables count whole things but came out fractional: 'x' (Units of product p produced) is continuous and the preview gives x['I'] ="
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": "industryor_0",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 3050,
+   "final_model": {
+    "title": "Zhang Family Trip Selection",
+    "sets": [
+     {
+      "name": "C",
+      "elements": [
+       "Harry",
+       "Hermione",
+       "Ron",
+       "Fred",
+       "George",
+       "Ginny"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "cost",
+      "index": [
+       "C"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Harry"
+        ],
+        "value": 1200.0
+       },
+       {
+        "key": [
+         "Hermione"
+        ],
+        "value": 1650.0
+       },
+       {
+        "key": [
+         "Ron"
+        ],
+        "value": 750.0
+       },
+       {
+        "key": [
+         "Fred"
+        ],
+        "value": 800.0
+       },
+       {
+        "key": [
+         "George"
+        ],
+        "value": 800.0
+       },
+       {
+        "key": [
+         "Ginny"
+        ],
+        "value": 1500.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "take",
+      "index": [
+       "C"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if child c is taken on the trip, 0 otherwise"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Maximum of 4 children",
+      "kind": "rule",
+      "source": "They can take a maximum of 4 children on the upcoming trip.",
+      "forall": "",
+      "expr": "sum(take[c] for c in C) <= 4"
+     },
+     {
+      "label": "Ginny must be taken",
+      "kind": "rule",
+      "source": "Ginny is the youngest, so the Zhang family will definitely take her.",
+      "forall": "",
+      "expr": "take['Ginny'] == 1"
+     },
+     {
+      "label": "Harry and Fred cannot both be taken",
+      "kind": "rule",
+      "source": "If the couple takes Harry, they will not take Fred because Harry doesn't get along with him.",
+      "forall": "",
+      "expr": "take['Harry'] + take['Fred'] <= 1"
+     },
+     {
+      "label": "Harry and George cannot both be taken",
+      "kind": "rule",
+      "source": "If the couple takes Harry, they will not take George because Harry doesn't get along with him.",
+      "forall": "",
+      "expr": "take['Harry'] + take['George'] <= 1"
+     },
+     {
+      "label": "If George is taken, Fred must be taken",
+      "kind": "rule",
+      "source": "If they take George, they must also take Fred.",
+      "forall": "",
+      "expr": "take['George'] <= take['Fred']"
+     },
+     {
+      "label": "If George is taken, Hermione must be taken",
+      "kind": "rule",
+      "source": "If they take George, they must also take Hermione.",
+      "forall": "",
+      "expr": "take['George'] <= take['Hermione']"
+     },
+     {
+      "label": "At least three children must be taken",
+      "kind": "rule",
+      "source": "the Zhang family has decided to take at least three children.",
+      "forall": "",
+      "expr": "sum(take[c] for c in C) >= 3"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(cost[c] * take[c] for c in C)",
+     "label": "Total cost of taking the children ($)"
+    },
+    "views": [
+     {
+      "title": "Selected Children",
+      "variable": "take",
+      "rows": "C",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 4.75,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.19,
+     "tokens_in": 310,
+     "tokens_out": 25,
+     "usd": 0.000156,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 6.94,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 5.38,
+     "tokens_in": 4073,
+     "tokens_out": 1012,
+     "usd": 0.003752,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 6.97,
+     "ok": true,
+     "status": "optimal",
+     "variables": 6,
+     "constraints": 7,
+     "notes": []
+    }
+   ],
+   "seconds": 7.0,
+   "usd": 0.003907,
+   "tokens": 5420,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_1",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 135000,
+   "final_model": {
+    "title": "Commercial Real Estate Investment Optimization",
+    "sets": [
+     {
+      "name": "P",
+      "elements": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "income",
+      "index": [
+       "P"
+      ],
+      "entries": [
+       {
+        "key": [
+         "1"
+        ],
+        "value": 12500.0
+       },
+       {
+        "key": [
+         "2"
+        ],
+        "value": 35000.0
+       },
+       {
+        "key": [
+         "3"
+        ],
+        "value": 23000.0
+       },
+       {
+        "key": [
+         "4"
+        ],
+        "value": 100000.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "cost",
+      "index": [
+       "P"
+      ],
+      "entries": [
+       {
+        "key": [
+         "1"
+        ],
+        "value": 1500000.0
+       },
+       {
+        "key": [
+         "2"
+        ],
+        "value": 2100000.0
+       },
+       {
+        "key": [
+         "3"
+        ],
+        "value": 2300000.0
+       },
+       {
+        "key": [
+         "4"
+        ],
+        "value": 4200000.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "budget",
+      "index": [],
+      "entries": [],
+      "default": 7000000.0,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "buy",
+      "index": [
+       "P"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if property p is purchased, 0 otherwise"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Budget limit",
+      "kind": "rule",
+      "source": "The Li family's budget is $7 million.",
+      "forall": "",
+      "expr": "sum(cost[p] * buy[p] for p in P) <= budget[]"
+     },
+     {
+      "label": "Property 4 and Property 3 mutual exclusion",
+      "kind": "rule",
+      "source": "If they purchase Property 4, then they cannot purchase Property 3.",
+      "forall": "",
+      "expr": "buy['4'] + buy['3'] <= 1"
+     }
+    ],
+    "objective": {
+     "sense": "maximize",
+     "expr": "sum(income[p] * buy[p] for p in P)",
+     "label": "Total annual income ($)"
+    },
+    "views": [
+     {
+      "title": "Property Purchase Decisions",
+      "variable": "buy",
+      "rows": "P",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 3.28,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.28,
+     "tokens_in": 395,
+     "tokens_out": 30,
+     "usd": 0.000193,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 4.83,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 4.83,
+     "tokens_in": 4052,
+     "tokens_out": 712,
+     "usd": 0.002996,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 4.88,
+     "ok": true,
+     "status": "optimal",
+     "variables": 4,
+     "constraints": 2,
+     "notes": []
+    }
+   ],
+   "seconds": 4.91,
+   "usd": 0.003189,
+   "tokens": 5189,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_2",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 30400,
+   "final_model": {
+    "title": "Farm Animal Profit Maximization",
+    "sets": [
+     {
+      "name": "Animals",
+      "elements": [
+       "Cows",
+       "Sheep",
+       "Chickens"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "SellingPrice",
+      "index": [
+       "Animals"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Cows"
+        ],
+        "value": 500.0
+       },
+       {
+        "key": [
+         "Sheep"
+        ],
+        "value": 200.0
+       },
+       {
+        "key": [
+         "Chickens"
+        ],
+        "value": 8.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "FeedCost",
+      "index": [
+       "Animals"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Cows"
+        ],
+        "value": 100.0
+       },
+       {
+        "key": [
+         "Sheep"
+        ],
+        "value": 80.0
+       },
+       {
+        "key": [
+         "Chickens"
+        ],
+        "value": 5.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "ManureProduction",
+      "index": [
+       "Animals"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Cows"
+        ],
+        "value": 10.0
+       },
+       {
+        "key": [
+         "Sheep"
+        ],
+        "value": 5.0
+       },
+       {
+        "key": [
+         "Chickens"
+        ],
+        "value": 3.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "Animals"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Number of animals to raise"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Manure cleaning limit",
+      "kind": "rule",
+      "source": "Due to limited time for farm employees to clean the farm, they can clean a maximum of 800 units of manure per day.",
+      "forall": "",
+      "expr": "sum(ManureProduction[a] * x[a] for a in Animals) <= 800"
+     },
+     {
+      "label": "Maximum chickens limit",
+      "kind": "rule",
+      "source": "due to the limited size of the farm, the farmer can raise a maximum of 50 chickens.",
+      "forall": "",
+      "expr": "x['Chickens'] <= 50"
+     },
+     {
+      "label": "Minimum cows demand",
+      "kind": "rule",
+      "source": "the farmer must have at least 10 cows to meet customer demand.",
+      "forall": "",
+      "expr": "x['Cows'] >= 10"
+     },
+     {
+      "label": "Minimum sheep limit",
+      "kind": "rule",
+      "source": "The farmer must also have at least 20 sheep.",
+      "forall": "",
+      "expr": "x['Sheep'] >= 20"
+     },
+     {
+      "label": "Total animal limit",
+      "kind": "rule",
+      "source": "the total number of animals cannot exceed 100.",
+      "forall": "",
+      "expr": "sum(x[a] for a in Animals) <= 100"
+     }
+    ],
+    "objective": {
+     "sense": "maximize",
+     "expr": "sum((SellingPrice[a] - FeedCost[a]) * x[a] for a in Animals)",
+     "label": "Total profit ($)"
+    },
+    "views": [
+     {
+      "title": "Animal counts",
+      "variable": "x",
+      "rows": "Animals",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 3.33,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.33,
+     "tokens_in": 425,
+     "tokens_out": 36,
+     "usd": 0.000218,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 4.97,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 4.97,
+     "tokens_in": 4066,
+     "tokens_out": 877,
+     "usd": 0.003412,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 5.0,
+     "ok": true,
+     "status": "optimal",
+     "variables": 3,
+     "constraints": 5,
+     "notes": []
+    }
+   ],
+   "seconds": 5.02,
+   "usd": 0.00363,
+   "tokens": 5404,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_3",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 23000,
+   "final_model": {
+    "title": "Hiring Optimization Model",
+    "sets": [
+     {
+      "name": "C",
+      "elements": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "salary",
+      "index": [
+       "C"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 8100.0
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 20000.0
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 21000.0
+       },
+       {
+        "key": [
+         "D"
+        ],
+        "value": 3000.0
+       },
+       {
+        "key": [
+         "E"
+        ],
+        "value": 8000.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "experience",
+      "index": [
+       "C"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 3.0
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 10.0
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 4.0
+       },
+       {
+        "key": [
+         "D"
+        ],
+        "value": 3.0
+       },
+       {
+        "key": [
+         "E"
+        ],
+        "value": 7.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "master_or_phd",
+      "index": [
+       "C"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 0.0
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "D"
+        ],
+        "value": 0.0
+       },
+       {
+        "key": [
+         "E"
+        ],
+        "value": 0.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "h",
+      "index": [
+       "C"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if candidate c is hired, 0 otherwise"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Maximum 3 new employees",
+      "kind": "rule",
+      "source": "They want to hire a maximum of 3 new employees.",
+      "forall": "",
+      "expr": "sum(h[c] for c in C) <= 3"
+     },
+     {
+      "label": "Budget limit",
+      "kind": "rule",
+      "source": "The team has a limited budget of $35,000. They need to ensure that the total payment to the selected candidates does not exceed the budget.",
+      "forall": "",
+      "expr": "sum(salary[c] * h[c] for c in C) <= 35000"
+     },
+     {
+      "label": "At least one candidate with a master's or PhD degree",
+      "kind": "rule",
+      "source": "They will select at least one candidate with a master's or PhD degree.",
+      "forall": "",
+      "expr": "sum(master_or_phd[c] * h[c] for c in C) >= 1"
+     },
+     {
+      "label": "Minimum total work experience",
+      "kind": "rule",
+      "source": "They want the total work experience of the selected candidates to be at least 12 years.",
+      "forall": "",
+      "expr": "sum(experience[c] * h[c] for c in C) >= 12"
+     },
+     {
+      "label": "At most one of candidates A and E",
+      "kind": "rule",
+      "source": "Due to the similar professional skills of candidates A and E, the company will choose at most one of them.",
+      "forall": "",
+      "expr": "h['A'] + h['E'] <= 1"
+     },
+     {
+      "label": "At least 2 new employees",
+      "kind": "rule",
+      "source": "They will hire at least 2 new employees.",
+      "forall": "",
+      "expr": "sum(h[c] for c in C) >= 2"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(salary[c] * h[c] for c in C)",
+     "label": "Total payment to the candidates ($)"
+    },
+    "views": [
+     {
+      "title": "Hiring Decisions",
+      "variable": "h",
+      "rows": "C",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 3.19,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.19,
+     "tokens_in": 305,
+     "tokens_out": 26,
+     "usd": 0.000157,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 5.77,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 5.77,
+     "tokens_in": 4182,
+     "tokens_out": 1116,
+     "usd": 0.004045,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 5.8,
+     "ok": true,
+     "status": "optimal",
+     "variables": 5,
+     "constraints": 6,
+     "notes": []
+    }
+   ],
+   "seconds": 5.83,
+   "usd": 0.004201,
+   "tokens": 5629,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_4",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 180000,
+   "final_model": {
+    "title": "Farm Crop Allocation",
+    "sets": [
+     {
+      "name": "Crops",
+      "elements": [
+       "Corn",
+       "Wheat",
+       "Soybeans",
+       "Sorghum"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "profit",
+      "index": [
+       "Crops"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Corn"
+        ],
+        "value": 1500.0
+       },
+       {
+        "key": [
+         "Wheat"
+        ],
+        "value": 1200.0
+       },
+       {
+        "key": [
+         "Soybeans"
+        ],
+        "value": 1800.0
+       },
+       {
+        "key": [
+         "Sorghum"
+        ],
+        "value": 1600.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "total_area",
+      "index": [],
+      "entries": [],
+      "default": 100.0,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "acres",
+      "index": [
+       "Crops"
+      ],
+      "type": "continuous",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Acres of land planted with crop c"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Total farm area limit",
+      "kind": "rule",
+      "source": "The total area of Tom and Jerry's farm is 100 acres.",
+      "forall": "",
+      "expr": "sum(acres[c] for c in Crops) <= total_area[]"
+     },
+     {
+      "label": "Corn at least twice wheat",
+      "kind": "rule",
+      "source": "The area of land used for planting corn should be at least twice the area of land used for planting wheat.",
+      "forall": "",
+      "expr": "acres['Corn'] >= 2 * acres['Wheat']"
+     },
+     {
+      "label": "Soybeans at least half sorghum",
+      "kind": "rule",
+      "source": "The area of land used for planting soybeans should be at least half the area of land used for planting sorghum.",
+      "forall": "",
+      "expr": "acres['Soybeans'] >= 0.5 * acres['Sorghum']"
+     },
+     {
+      "label": "Wheat must be three times sorghum",
+      "kind": "rule",
+      "source": "The area of land used for planting wheat must be three times the area of land used for planting sorghum.",
+      "forall": "",
+      "expr": "acres['Wheat'] == 3 * acres['Sorghum']"
+     }
+    ],
+    "objective": {
+     "sense": "maximize",
+     "expr": "sum(profit[c] * acres[c] for c in Crops)",
+     "label": "Total profit ($)"
+    },
+    "views": [
+     {
+      "title": "Crop Allocation",
+      "variable": "acres",
+      "rows": "Crops",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.84,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.84,
+     "tokens_in": 316,
+     "tokens_out": 25,
+     "usd": 0.000157,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.84,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.84,
+     "tokens_in": 4043,
+     "tokens_out": 742,
+     "usd": 0.003068,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.86,
+     "ok": true,
+     "status": "optimal",
+     "variables": 4,
+     "constraints": 4,
+     "notes": []
+    }
+   ],
+   "seconds": 2.89,
+   "usd": 0.003225,
+   "tokens": 5126,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_5",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 1600,
+   "final_model": {
+    "title": "Lee Family Trip Selection",
+    "sets": [
+     {
+      "name": "C",
+      "elements": [
+       "Alice",
+       "Bob",
+       "Charlie",
+       "Diana",
+       "Ella"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "cost",
+      "index": [
+       "C"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Alice"
+        ],
+        "value": 1000.0
+       },
+       {
+        "key": [
+         "Bob"
+        ],
+        "value": 900.0
+       },
+       {
+        "key": [
+         "Charlie"
+        ],
+        "value": 600.0
+       },
+       {
+        "key": [
+         "Diana"
+        ],
+        "value": 500.0
+       },
+       {
+        "key": [
+         "Ella"
+        ],
+        "value": 700.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "take",
+      "index": [
+       "C"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if child c is taken on the trip, 0 otherwise"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Maximum of 3 children",
+      "kind": "rule",
+      "source": "They can take a maximum of 3 children together on the upcoming trip.",
+      "forall": "",
+      "expr": "sum(take[c] for c in C) <= 3"
+     },
+     {
+      "label": "Must take Bob",
+      "kind": "rule",
+      "source": "Bob is the youngest, so the Lee family will definitely take him.",
+      "forall": "",
+      "expr": "take['Bob'] == 1"
+     },
+     {
+      "label": "Alice and Diana cannot both go",
+      "kind": "rule",
+      "source": "If the couple takes Alice, they will not take Diana because Alice and Diana do not get along.",
+      "forall": "",
+      "expr": "take['Alice'] + take['Diana'] <= 1"
+     },
+     {
+      "label": "Bob and Charlie cannot both go",
+      "kind": "rule",
+      "source": "If the couple takes Bob, they will not take Charlie because Bob and Charlie do not get along.",
+      "forall": "",
+      "expr": "take['Bob'] + take['Charlie'] <= 1"
+     },
+     {
+      "label": "Charlie implies Diana",
+      "kind": "rule",
+      "source": "If they take Charlie, they must also take Diana.",
+      "forall": "",
+      "expr": "take['Charlie'] <= take['Diana']"
+     },
+     {
+      "label": "Diana implies Ella",
+      "kind": "rule",
+      "source": "If they take Diana, they must also take Ella.",
+      "forall": "",
+      "expr": "take['Diana'] <= take['Ella']"
+     },
+     {
+      "label": "At least two children",
+      "kind": "rule",
+      "source": "the Lee family has decided to take at least two children.",
+      "forall": "",
+      "expr": "sum(take[c] for c in C) >= 2"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(cost[c] * take[c] for c in C)",
+     "label": "Total cost of taking the children ($)"
+    },
+    "views": [
+     {
+      "title": "Selected Children",
+      "variable": "take",
+      "rows": "C",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.84,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.84,
+     "tokens_in": 313,
+     "tokens_out": 28,
+     "usd": 0.000164,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.56,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.56,
+     "tokens_in": 4058,
+     "tokens_out": 873,
+     "usd": 0.0034,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.59,
+     "ok": true,
+     "status": "optimal",
+     "variables": 5,
+     "constraints": 7,
+     "notes": []
+    }
+   ],
+   "seconds": 2.62,
+   "usd": 0.003564,
+   "tokens": 5272,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_6",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 90000,
+   "final_model": {
+    "title": "Restaurant Investment Optimization",
+    "sets": [
+     {
+      "name": "R",
+      "elements": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "income",
+      "index": [
+       "R"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 15000.0
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 40000.0
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 30000.0
+       },
+       {
+        "key": [
+         "D"
+        ],
+        "value": 50000.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "cost",
+      "index": [
+       "R"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 1.6
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 2.5
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 1.8
+       },
+       {
+        "key": [
+         "D"
+        ],
+        "value": 3.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "budget",
+      "index": [],
+      "entries": [],
+      "default": 6.0,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "R"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if restaurant r is purchased, 0 otherwise"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Investment budget limit",
+      "kind": "rule",
+      "source": "The Zhang family's investment budget is $6 million.",
+      "forall": "",
+      "expr": "sum(cost[r] * x[r] for r in R) <= budget[]"
+     },
+     {
+      "label": "If Restaurant D is purchased, Restaurant A cannot be purchased",
+      "kind": "rule",
+      "source": "If they purchase Restaurant D, they cannot purchase Restaurant A.",
+      "forall": "",
+      "expr": "x['D'] + x['A'] <= 1"
+     }
+    ],
+    "objective": {
+     "sense": "maximize",
+     "expr": "sum(income[r] * x[r] for r in R)",
+     "label": "Total annual income ($)"
+    },
+    "views": [
+     {
+      "title": "Restaurant Purchases",
+      "variable": "x",
+      "rows": "R",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.8,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.8,
+     "tokens_in": 386,
+     "tokens_out": 29,
+     "usd": 0.000188,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.17,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.17,
+     "tokens_in": 4040,
+     "tokens_out": 687,
+     "usd": 0.002929,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.23,
+     "ok": true,
+     "status": "optimal",
+     "variables": 4,
+     "constraints": 2,
+     "notes": []
+    }
+   ],
+   "seconds": 2.25,
+   "usd": 0.003118,
+   "tokens": 5142,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_7",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 600,
+   "final_model": {
+    "title": "Environmentally Friendly Transportation Planning",
+    "sets": [
+     {
+      "name": "M",
+      "elements": [
+       "motorcycles",
+       "small_trucks",
+       "large_trucks"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "pollution",
+      "index": [
+       "M"
+      ],
+      "entries": [
+       {
+        "key": [
+         "motorcycles"
+        ],
+        "value": 40.0
+       },
+       {
+        "key": [
+         "small_trucks"
+        ],
+        "value": 70.0
+       },
+       {
+        "key": [
+         "large_trucks"
+        ],
+        "value": 100.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "capacity",
+      "index": [
+       "M"
+      ],
+      "entries": [
+       {
+        "key": [
+         "motorcycles"
+        ],
+        "value": 10.0
+       },
+       {
+        "key": [
+         "small_trucks"
+        ],
+        "value": 20.0
+       },
+       {
+        "key": [
+         "large_trucks"
+        ],
+        "value": 50.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "trips",
+      "index": [
+       "M"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Number of trips made using mode m"
+     },
+     {
+      "name": "use_mode",
+      "index": [
+       "M"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if mode m is chosen, 0 otherwise"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Motorcycle trips limit",
+      "kind": "rule",
+      "source": "the number of motorcycle trips cannot exceed 8.",
+      "forall": "",
+      "expr": "trips['motorcycles'] <= 8"
+     },
+     {
+      "label": "Minimum product transport requirement",
+      "kind": "rule",
+      "source": "The company needs to transport at least 300 units of products.",
+      "forall": "",
+      "expr": "sum(capacity[m] * trips[m] for m in M) >= 300"
+     },
+     {
+      "label": "Total trips limit",
+      "kind": "rule",
+      "source": "The total number of trips must be less than or equal to 20.",
+      "forall": "",
+      "expr": "sum(trips[m] for m in M) <= 20"
+     },
+     {
+      "label": "Choose exactly two modes",
+      "kind": "rule",
+      "source": "The company can only choose two modes of transportation from these three options.",
+      "forall": "",
+      "expr": "sum(use_mode[m] for m in M) == 2"
+     },
+     {
+      "label": "Link trips to mode selection for motorcycles",
+      "kind": "structure",
+      "source": "The company can only choose two modes of transportation from these three options.",
+      "forall": "",
+      "expr": "trips['motorcycles'] <= 20 * use_mode['motorcycles']"
+     },
+     {
+      "label": "Link trips to mode selection for small trucks",
+      "kind": "structure",
+      "source": "The company can only choose two modes of transportation from these three options.",
+      "forall": "",
+      "expr": "trips['small_trucks'] <= 20 * use_mode['small_trucks']"
+     },
+     {
+      "label": "Link trips to mode selection for large trucks",
+      "kind": "structure",
+      "source": "The company can only choose two modes of transportation from these three options.",
+      "forall": "",
+      "expr": "trips['large_trucks'] <= 20 * use_mode['large_trucks']"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(pollution[m] * trips[m] for m in M)",
+     "label": "Total pollution units"
+    },
+    "views": [
+     {
+      "title": "Transportation Plan",
+      "variable": "trips",
+      "rows": "M",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.88,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.88,
+     "tokens_in": 311,
+     "tokens_out": 33,
+     "usd": 0.000176,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 3.12,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.12,
+     "tokens_in": 4056,
+     "tokens_out": 1031,
+     "usd": 0.003794,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 3.17,
+     "ok": true,
+     "status": "optimal",
+     "variables": 6,
+     "constraints": 7,
+     "notes": []
+    }
+   ],
+   "seconds": 3.19,
+   "usd": 0.00397,
+   "tokens": 5431,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_8",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 9800,
+   "final_model": {
+    "title": "Furniture Production Optimization",
+    "sets": [
+     {
+      "name": "P",
+      "elements": [
+       "Table",
+       "Chair",
+       "Bookshelf"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "price",
+      "index": [
+       "P"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Table"
+        ],
+        "value": 200.0
+       },
+       {
+        "key": [
+         "Chair"
+        ],
+        "value": 50.0
+       },
+       {
+        "key": [
+         "Bookshelf"
+        ],
+        "value": 150.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "cost",
+      "index": [
+       "P"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Table"
+        ],
+        "value": 120.0
+       },
+       {
+        "key": [
+         "Chair"
+        ],
+        "value": 20.0
+       },
+       {
+        "key": [
+         "Bookshelf"
+        ],
+        "value": 90.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "profit",
+      "index": [
+       "P"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Table"
+        ],
+        "value": 80.0
+       },
+       {
+        "key": [
+         "Chair"
+        ],
+        "value": 30.0
+       },
+       {
+        "key": [
+         "Bookshelf"
+        ],
+        "value": 60.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "space",
+      "index": [
+       "P"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Table"
+        ],
+        "value": 5.0
+       },
+       {
+        "key": [
+         "Chair"
+        ],
+        "value": 2.0
+       },
+       {
+        "key": [
+         "Bookshelf"
+        ],
+        "value": 3.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "produce",
+      "index": [
+       "P"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Number of items produced for product p"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Warehouse space limit",
+      "kind": "rule",
+      "source": "Due to limited warehouse space, the total space cannot exceed 500 square meters.",
+      "forall": "",
+      "expr": "sum(space[p] * produce[p] for p in P) <= 500"
+     },
+     {
+      "label": "Minimum table production",
+      "kind": "rule",
+      "source": "Additionally, due to market demand, the factory needs to produce at least 10 tables and 20 bookshelves.",
+      "forall": "",
+      "expr": "produce['Table'] >= 10"
+     },
+     {
+      "label": "Minimum bookshelf production",
+      "kind": "rule",
+      "source": "Additionally, due to market demand, the factory needs to produce at least 10 tables and 20 bookshelves.",
+      "forall": "",
+      "expr": "produce['Bookshelf'] >= 20"
+     },
+     {
+      "label": "Total items limit",
+      "kind": "rule",
+      "source": "Finally, the total number of items produced by the furniture factory cannot exceed 200.",
+      "forall": "",
+      "expr": "sum(produce[p] for p in P) <= 200"
+     }
+    ],
+    "objective": {
+     "sense": "maximize",
+     "expr": "sum(profit[p] * produce[p] for p in P)",
+     "label": "Total profit ($)"
+    },
+    "views": [
+     {
+      "title": "Production Plan",
+      "variable": "produce",
+      "rows": "P",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.73,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.73,
+     "tokens_in": 398,
+     "tokens_out": 24,
+     "usd": 0.000179,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.55,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.55,
+     "tokens_in": 4039,
+     "tokens_out": 898,
+     "usd": 0.003457,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.59,
+     "ok": true,
+     "status": "optimal",
+     "variables": 3,
+     "constraints": 4,
+     "notes": []
+    }
+   ],
+   "seconds": 2.61,
+   "usd": 0.003636,
+   "tokens": 5359,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_9",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 38000,
+   "final_model": {
+    "title": "R&D Candidate Selection",
+    "sets": [
+     {
+      "name": "C",
+      "elements": [
+       "F",
+       "G",
+       "H",
+       "I",
+       "J"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "salary",
+      "index": [
+       "C"
+      ],
+      "entries": [
+       {
+        "key": [
+         "F"
+        ],
+        "value": 12000.0
+       },
+       {
+        "key": [
+         "G"
+        ],
+        "value": 15000.0
+       },
+       {
+        "key": [
+         "H"
+        ],
+        "value": 18000.0
+       },
+       {
+        "key": [
+         "I"
+        ],
+        "value": 5000.0
+       },
+       {
+        "key": [
+         "J"
+        ],
+        "value": 10000.0
+       }
+      ],
+      "default": 0.0,
+      "from_table": null
+     },
+     {
+      "name": "skill",
+      "index": [
+       "C"
+      ],
+      "entries": [
+       {
+        "key": [
+         "F"
+        ],
+        "value": 2.0
+       },
+       {
+        "key": [
+         "G"
+        ],
+        "value": 3.0
+       },
+       {
+        "key": [
+         "H"
+        ],
+        "value": 4.0
+       },
+       {
+        "key": [
+         "I"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "J"
+        ],
+        "value": 2.0
+       }
+      ],
+      "default": 0.0,
+      "from_table": null
+     },
+     {
+      "name": "experience",
+      "index": [
+       "C"
+      ],
+      "entries": [
+       {
+        "key": [
+         "F"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "G"
+        ],
+        "value": 2.0
+       },
+       {
+        "key": [
+         "H"
+        ],
+        "value": 2.0
+       },
+       {
+        "key": [
+         "I"
+        ],
+        "value": 5.0
+       },
+       {
+        "key": [
+         "J"
+        ],
+        "value": 4.0
+       }
+      ],
+      "default": 0.0,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "hire",
+      "index": [
+       "C"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if candidate c is hired, 0 otherwise"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Budget limit",
+      "kind": "rule",
+      "source": "The company has a budget of $40,000",
+      "forall": "",
+      "expr": "sum(salary[c] * hire[c] for c in C) <= 40000"
+     },
+     {
+      "label": "Maximum new employees",
+      "kind": "rule",
+      "source": "wants to hire a maximum of 4 new employees.",
+      "forall": "",
+      "expr": "sum(hire[c] for c in C) <= 4"
+     },
+     {
+      "label": "Minimum total skill level",
+      "kind": "rule",
+      "source": "The company needs to ensure that the total skill level of the hired employees is at least 8.",
+      "forall": "",
+      "expr": "sum(skill[c] * hire[c] for c in C) >= 8"
+     },
+     {
+      "label": "Minimum project management experience",
+      "kind": "rule",
+      "source": "They want the total project management experience in the team to be at least 8 years.",
+      "forall": "",
+      "expr": "sum(experience[c] * hire[c] for c in C) >= 8"
+     },
+     {
+      "label": "Mutual exclusion for candidates G and J",
+      "kind": "rule",
+      "source": "Due to the similar technical backgrounds of candidates G and J, the company can only choose one of them at most.",
+      "forall": "",
+      "expr": "hire['G'] + hire['J'] <= 1"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(salary[c] * hire[c] for c in C)",
+     "label": "Total salary paid ($)"
+    },
+    "views": [
+     {
+      "title": "Hiring Decisions",
+      "variable": "hire",
+      "rows": "C",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.83,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.81,
+     "tokens_in": 317,
+     "tokens_out": 30,
+     "usd": 0.00017,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.8,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.78,
+     "tokens_in": 4143,
+     "tokens_out": 1006,
+     "usd": 0.003758,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.83,
+     "ok": true,
+     "status": "optimal",
+     "variables": 5,
+     "constraints": 5,
+     "notes": []
+    }
+   ],
+   "seconds": 2.84,
+   "usd": 0.003928,
+   "tokens": 5496,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_10",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 25000,
+   "final_model": {
+    "title": "Toy Company Production Plan",
+    "sets": [
+     {
+      "name": "Toys",
+      "elements": [
+       "Advanced",
+       "Intermediate",
+       "Basic"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "LaborHours",
+      "index": [
+       "Toys"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Advanced"
+        ],
+        "value": 17.0
+       },
+       {
+        "key": [
+         "Intermediate"
+        ],
+        "value": 10.0
+       },
+       {
+        "key": [
+         "Basic"
+        ],
+        "value": 2.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "InspectionHours",
+      "index": [
+       "Toys"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Advanced"
+        ],
+        "value": 8.0
+       },
+       {
+        "key": [
+         "Intermediate"
+        ],
+        "value": 4.0
+       },
+       {
+        "key": [
+         "Basic"
+        ],
+        "value": 2.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "ProfitPerUnit",
+      "index": [
+       "Toys"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Advanced"
+        ],
+        "value": 300.0
+       },
+       {
+        "key": [
+         "Intermediate"
+        ],
+        "value": 200.0
+       },
+       {
+        "key": [
+         "Basic"
+        ],
+        "value": 100.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "MaxDemand",
+      "index": [
+       "Toys"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Advanced"
+        ],
+        "value": 50.0
+       },
+       {
+        "key": [
+         "Intermediate"
+        ],
+        "value": 80.0
+       },
+       {
+        "key": [
+         "Basic"
+        ],
+        "value": 150.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "produce",
+      "index": [
+       "Toys"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Number of units of each toy type to produce"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Processing and assembly labor limit",
+      "kind": "rule",
+      "source": "There are 1000 hours of processing labor and 500 hours of inspection available.",
+      "forall": "",
+      "expr": "sum(LaborHours[t] * produce[t] for t in Toys) <= 1000"
+     },
+     {
+      "label": "Inspection labor limit",
+      "kind": "rule",
+      "source": "There are 1000 hours of processing labor and 500 hours of inspection available.",
+      "forall": "",
+      "expr": "sum(InspectionHours[t] * produce[t] for t in Toys) <= 500"
+     },
+     {
+      "label": "Market demand limit",
+      "kind": "rule",
+      "source": "market forecasts indicate that the demand for the advanced type does not exceed 50 units, for the intermediate type does not exceed 80 units, and for the basic type does not exceed 150 units.",
+      "forall": "for t in Toys",
+      "expr": "produce[t] <= MaxDemand[t]"
+     }
+    ],
+    "objective": {
+     "sense": "maximize",
+     "expr": "sum(ProfitPerUnit[t] * produce[t] for t in Toys)",
+     "label": "Total profit (yuan)"
+    },
+    "views": [
+     {
+      "title": "Production Quantities",
+      "variable": "produce",
+      "rows": "Toys",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.83,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.83,
+     "tokens_in": 401,
+     "tokens_out": 30,
+     "usd": 0.000195,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.72,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.72,
+     "tokens_in": 4042,
+     "tokens_out": 904,
+     "usd": 0.003473,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.75,
+     "ok": true,
+     "status": "optimal",
+     "variables": 3,
+     "constraints": 5,
+     "notes": []
+    }
+   ],
+   "seconds": 2.77,
+   "usd": 0.003668,
+   "tokens": 5377,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_12",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 4700,
+   "final_model": {
+    "title": "Wood Storage and Transportation Optimization",
+    "sets": [
+     {
+      "name": "Q",
+      "elements": [
+       "Winter",
+       "Spring",
+       "Summer",
+       "Autumn"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "buy_price",
+      "index": [
+       "Q"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Winter"
+        ],
+        "value": 410.0
+       },
+       {
+        "key": [
+         "Spring"
+        ],
+        "value": 430.0
+       },
+       {
+        "key": [
+         "Summer"
+        ],
+        "value": 460.0
+       },
+       {
+        "key": [
+         "Autumn"
+        ],
+        "value": 450.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "sell_price",
+      "index": [
+       "Q"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Winter"
+        ],
+        "value": 425.0
+       },
+       {
+        "key": [
+         "Spring"
+        ],
+        "value": 440.0
+       },
+       {
+        "key": [
+         "Summer"
+        ],
+        "value": 465.0
+       },
+       {
+        "key": [
+         "Autumn"
+        ],
+        "value": 455.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "max_sales",
+      "index": [
+       "Q"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Winter"
+        ],
+        "value": 100.0
+       },
+       {
+        "key": [
+         "Spring"
+        ],
+        "value": 140.0
+       },
+       {
+        "key": [
+         "Summer"
+        ],
+        "value": 200.0
+       },
+       {
+        "key": [
+         "Autumn"
+        ],
+        "value": 160.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "buy",
+      "index": [
+       "Q"
+      ],
+      "type": "continuous",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Wood purchased in quarter q (10,000 m3)"
+     },
+     {
+      "name": "sell",
+      "index": [
+       "Q"
+      ],
+      "type": "continuous",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Wood sold in quarter q (10,000 m3)"
+     },
+     {
+      "name": "inv",
+      "index": [
+       "Q"
+      ],
+      "type": "continuous",
+      "lower": 0.0,
+      "upper": 20.0,
+      "meaning": "Wood inventory at the end of quarter q (10,000 m3)"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Warehouse capacity limit",
+      "kind": "rule",
+      "source": "maximum wood storage capacity of the company's warehouse is 200,000 m3",
+      "forall": "for q in Q",
+      "expr": "inv[q] <= 20"
+     },
+     {
+      "label": "Sales cannot exceed projected maximum",
+      "kind": "rule",
+      "source": "projected maximum sales volume",
+      "forall": "for q in Q",
+      "expr": "sell[q] <= max_sales[q]"
+     },
+     {
+      "label": "Inventory balance Winter",
+      "kind": "structure",
+      "source": "",
+      "forall": "",
+      "expr": "inv['Winter'] == buy['Winter'] - sell['Winter']"
+     },
+     {
+      "label": "Inventory balance Spring",
+      "kind": "structure",
+      "source": "",
+      "forall": "",
+      "expr": "inv['Spring'] == inv['Winter'] + buy['Spring'] - sell['Spring']"
+     },
+     {
+      "label": "Inventory balance Summer",
+      "kind": "structure",
+      "source": "",
+      "forall": "",
+      "expr": "inv['Summer'] == inv['Spring'] + buy['Summer'] - sell['Summer']"
+     },
+     {
+      "label": "Inventory balance Autumn",
+      "kind": "structure",
+      "source": "",
+      "forall": "",
+      "expr": "inv['Autumn'] == inv['Summer'] + buy['Autumn'] - sell['Autumn']"
+     },
+     {
+      "label": "All inventory sold by end of autumn",
+      "kind": "rule",
+      "source": "all inventory wood should be sold by the end of each autumn",
+      "forall": "",
+      "expr": "inv['Autumn'] == 0"
+     }
+    ],
+    "objective": {
+     "sense": "maximize",
+     "expr": "sum(sell[q] * sell_price[q] - buy[q] * buy_price[q] for q in Q) - (inv['Winter'] * (70 + 100 * 1) + inv['Spring'] * (70 + 100 * 2) + inv['Summer'] * (70 + 100 * 3) + inv['Autumn'] * (70 + 100 * 4)) * 10",
+     "label": "Annual profit (10,000 yuan)"
+    },
+    "views": [
+     {
+      "title": "Quarterly Operations Plan",
+      "variable": "buy",
+      "rows": "Q",
+      "columns": ""
+     }
+    ],
+    "assumptions": [
+     "Inventory units in the storage cost calculation are scaled by 10 to match 10,000 m3 units."
+    ],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.81,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.81,
+     "tokens_in": 553,
+     "tokens_out": 37,
+     "usd": 0.000258,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.62,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.62,
+     "tokens_in": 4238,
+     "tokens_out": 833,
+     "usd": 0.003354,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.67,
+     "ok": true,
+     "status": "optimal",
+     "variables": 12,
+     "constraints": 13,
+     "notes": []
+    }
+   ],
+   "seconds": 2.7,
+   "usd": 0.003612,
+   "tokens": 5661,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_13",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 3,
+   "final_model": {
+    "title": "Convenience Store Location",
+    "sets": [
+     {
+      "name": "I",
+      "elements": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H",
+       "I",
+       "J",
+       "K",
+       "L"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "covers",
+      "index": [
+       "I",
+       "I"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A",
+         "A"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "A",
+         "C"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "A",
+         "E"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "A",
+         "G"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "A",
+         "H"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "A",
+         "I"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "B",
+         "B"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "B",
+         "H"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "B",
+         "I"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "C",
+         "A"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "C",
+         "C"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "C",
+         "G"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "C",
+         "H"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "C",
+         "I"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "D",
+         "D"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "D",
+         "J"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "E",
+         "A"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "E",
+         "E"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "E",
+         "G"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "F",
+         "F"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "F",
+         "J"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "F",
+         "K"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "G",
+         "A"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "G",
+         "C"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "G",
+         "E"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "G",
+         "G"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "H",
+         "A"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "H",
+         "B"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "H",
+         "C"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "H",
+         "H"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "H",
+         "I"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "I",
+         "A"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "I",
+         "B"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "I",
+         "C"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "I",
+         "H"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "I",
+         "I"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "J",
+         "D"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "J",
+         "F"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "J",
+         "J"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "J",
+         "K"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "J",
+         "L"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "K",
+         "F"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "K",
+         "J"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "K",
+         "K"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "K",
+         "L"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "L",
+         "J"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "L",
+         "K"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "L",
+         "L"
+        ],
+        "value": 1.0
+       }
+      ],
+      "default": 0.0,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "I"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if a store is built in area i, 0 otherwise"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Each area must be within 800m of a store",
+      "kind": "rule",
+      "source": "the distance from any residential area to one of the chain stores should not exceed 800 m",
+      "forall": "for i in I",
+      "expr": "sum(covers[i, j] * x[j] for j in I) >= 1"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(x[i] for i in I)",
+     "label": "Total number of chain stores built"
+    },
+    "views": [
+     {
+      "title": "Store Locations",
+      "variable": "x",
+      "rows": "I",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.77,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.75,
+     "tokens_in": 469,
+     "tokens_out": 30,
+     "usd": 0.000216,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 3.42,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.41,
+     "tokens_in": 4110,
+     "tokens_out": 1298,
+     "usd": 0.004478,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 3.45,
+     "ok": true,
+     "status": "optimal",
+     "variables": 12,
+     "constraints": 12,
+     "notes": []
+    }
+   ],
+   "seconds": 3.48,
+   "usd": 0.004694,
+   "tokens": 5907,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_14",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 37000,
+   "final_model": {
+    "title": "Device Selection and Production Allocation",
+    "sets": [
+     {
+      "name": "Devices",
+      "elements": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "setup_cost",
+      "index": [
+       "Devices"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 1000.0
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 920.0
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 800.0
+       },
+       {
+        "key": [
+         "D"
+        ],
+        "value": 700.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "unit_cost",
+      "index": [
+       "Devices"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 20.0
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 24.0
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 16.0
+       },
+       {
+        "key": [
+         "D"
+        ],
+        "value": 28.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "capacity",
+      "index": [
+       "Devices"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 900.0
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 1000.0
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 1200.0
+       },
+       {
+        "key": [
+         "D"
+        ],
+        "value": 1600.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "total_demand",
+      "index": [],
+      "entries": [],
+      "default": 2000.0,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "y",
+      "index": [
+       "Devices"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if device is activated, 0 otherwise"
+     },
+     {
+      "name": "x",
+      "index": [
+       "Devices"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "units produced on device"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Total production must meet demand",
+      "kind": "rule",
+      "source": "How can the total cost be minimized to produce 2000 units of the product?",
+      "forall": "",
+      "expr": "sum(x[i] for i in Devices) == total_demand[]"
+     },
+     {
+      "label": "Production cannot exceed capacity and respects activation",
+      "kind": "rule",
+      "source": "the maximum processing capacity for each device are known as shown in Table 5-7",
+      "forall": "for i in Devices",
+      "expr": "x[i] <= capacity[i] * y[i]"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(setup_cost[i] * y[i] + unit_cost[i] * x[i] for i in Devices)",
+     "label": "Total cost (yuan)"
+    },
+    "views": [
+     {
+      "title": "Device Production Plan",
+      "variable": "x",
+      "rows": "Devices",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.78,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.78,
+     "tokens_in": 438,
+     "tokens_out": 34,
+     "usd": 0.000216,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.52,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.52,
+     "tokens_in": 4079,
+     "tokens_out": 882,
+     "usd": 0.003429,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.53,
+     "ok": true,
+     "status": "optimal",
+     "variables": 8,
+     "constraints": 5,
+     "notes": []
+    }
+   ],
+   "seconds": 2.56,
+   "usd": 0.003645,
+   "tokens": 5433,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_17",
+   "passed": false,
+   "failure": "formulator returned error: I couldn't build a model that passes my checks. Last problem: Compile error in parameter 'demand': index set 'Materials' is not defined Try rephrasing or splitting the request.",
+   "final_model": null,
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.81,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.8,
+     "tokens_in": 398,
+     "tokens_out": 35,
+     "usd": 0.000207,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.78,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.77,
+     "tokens_in": 4039,
+     "tokens_out": 841,
+     "usd": 0.003314,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.78,
+     "ok": false,
+     "problem": "compile",
+     "detail": "Compile error in parameter 'demand': index set 'Materials' is not defined"
+    },
+    {
+     "agent": "formulator",
+     "t": 2.78,
+     "gave_up": true,
+     "last_problem": "Compile error in parameter 'demand': index set 'Materials' is not defined"
+    }
+   ],
+   "seconds": 2.78,
+   "usd": 0.003521,
+   "tokens": 5313,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 1
+  },
+  {
+   "id": "industryor_18",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 150,
+   "final_model": {
+    "title": "Bus Driver and Crew Scheduling",
+    "sets": [
+     {
+      "name": "S",
+      "elements": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "required",
+      "index": [
+       "S"
+      ],
+      "entries": [
+       {
+        "key": [
+         "1"
+        ],
+        "value": 60.0
+       },
+       {
+        "key": [
+         "2"
+        ],
+        "value": 70.0
+       },
+       {
+        "key": [
+         "3"
+        ],
+        "value": 60.0
+       },
+       {
+        "key": [
+         "4"
+        ],
+        "value": 50.0
+       },
+       {
+        "key": [
+         "5"
+        ],
+        "value": 20.0
+       },
+       {
+        "key": [
+         "6"
+        ],
+        "value": 30.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "S"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Number of staff starting work in shift s"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Shift 1 staffing requirement",
+      "kind": "rule",
+      "source": "The number of drivers and crew members required for each time period of a certain day and night service bus route is shown in Table 1-17.",
+      "forall": "",
+      "expr": "x['1'] + x['6'] >= required['1']"
+     },
+     {
+      "label": "Shift 2 staffing requirement",
+      "kind": "rule",
+      "source": "The number of drivers and crew members required for each time period of a certain day and night service bus route is shown in Table 1-17.",
+      "forall": "",
+      "expr": "x['1'] + x['2'] >= required['2']"
+     },
+     {
+      "label": "Shift 3 staffing requirement",
+      "kind": "rule",
+      "source": "The number of drivers and crew members required for each time period of a certain day and night service bus route is shown in Table 1-17.",
+      "forall": "",
+      "expr": "x['2'] + x['3'] >= required['3']"
+     },
+     {
+      "label": "Shift 4 staffing requirement",
+      "kind": "rule",
+      "source": "The number of drivers and crew members required for each time period of a certain day and night service bus route is shown in Table 1-17.",
+      "forall": "",
+      "expr": "x['3'] + x['4'] >= required['4']"
+     },
+     {
+      "label": "Shift 5 staffing requirement",
+      "kind": "rule",
+      "source": "The number of drivers and crew members required for each time period of a certain day and night service bus route is shown in Table 1-17.",
+      "forall": "",
+      "expr": "x['4'] + x['5'] >= required['5']"
+     },
+     {
+      "label": "Shift 6 staffing requirement",
+      "kind": "rule",
+      "source": "The number of drivers and crew members required for each time period of a certain day and night service bus route is shown in Table 1-17.",
+      "forall": "",
+      "expr": "x['5'] + x['6'] >= required['6']"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(x[s] for s in S)",
+     "label": "Total staff equipped"
+    },
+    "views": [
+     {
+      "title": "Staff Starting by Shift",
+      "variable": "x",
+      "rows": "S",
+      "columns": ""
+     }
+    ],
+    "assumptions": [
+     "Shift 4 time period in the source table (22:00 ~ 22:00) is assumed to be a typo for 18:00 ~ 22:00 to cover 4 hours consecutively with the other shifts."
+    ],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.75,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.75,
+     "tokens_in": 454,
+     "tokens_out": 29,
+     "usd": 0.000209,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.75,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.75,
+     "tokens_in": 4143,
+     "tokens_out": 998,
+     "usd": 0.003738,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.77,
+     "ok": true,
+     "status": "optimal",
+     "variables": 6,
+     "constraints": 6,
+     "notes": []
+    }
+   ],
+   "seconds": 2.8,
+   "usd": 0.003947,
+   "tokens": 5624,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_19",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 1030,
+   "final_model": {
+    "title": "Coal Transportation Optimization",
+    "sets": [
+     {
+      "name": "Mines",
+      "elements": [
+       "A",
+       "B"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "Areas",
+      "elements": [
+       "1",
+       "2",
+       "3"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "supply",
+      "index": [
+       "Mines"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 80.0
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 100.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "demand",
+      "index": [
+       "Areas"
+      ],
+      "entries": [
+       {
+        "key": [
+         "1"
+        ],
+        "value": 55.0
+       },
+       {
+        "key": [
+         "2"
+        ],
+        "value": 75.0
+       },
+       {
+        "key": [
+         "3"
+        ],
+        "value": 50.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "distance",
+      "index": [
+       "Mines",
+       "Areas"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A",
+         "1"
+        ],
+        "value": 10.0
+       },
+       {
+        "key": [
+         "A",
+         "2"
+        ],
+        "value": 5.0
+       },
+       {
+        "key": [
+         "A",
+         "3"
+        ],
+        "value": 6.0
+       },
+       {
+        "key": [
+         "B",
+         "1"
+        ],
+        "value": 4.0
+       },
+       {
+        "key": [
+         "B",
+         "2"
+        ],
+        "value": 8.0
+       },
+       {
+        "key": [
+         "B",
+         "3"
+        ],
+        "value": 15.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "Mines",
+       "Areas"
+      ],
+      "type": "continuous",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "tons of coal shipped from mine to residential area"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Mine A supply limit",
+      "kind": "rule",
+      "source": "monthly coal supplies of at least 80 tons and 100 tons",
+      "forall": "",
+      "expr": "sum(x['A', j] for j in Areas) <= supply['A']"
+     },
+     {
+      "label": "Mine B supply limit",
+      "kind": "rule",
+      "source": "monthly coal supplies of at least 80 tons and 100 tons",
+      "forall": "",
+      "expr": "sum(x['B', j] for j in Areas) <= supply['B']"
+     },
+     {
+      "label": "Area 1 demand",
+      "kind": "rule",
+      "source": "residential areas, which require 55 tons, 75 tons, and 50 tons of coal per month",
+      "forall": "",
+      "expr": "sum(x[i, '1'] for i in Mines) >= demand['1']"
+     },
+     {
+      "label": "Area 2 demand",
+      "kind": "rule",
+      "source": "residential areas, which require 55 tons, 75 tons, and 50 tons of coal per month",
+      "forall": "",
+      "expr": "sum(x[i, '2'] for i in Mines) >= demand['2']"
+     },
+     {
+      "label": "Area 3 demand",
+      "kind": "rule",
+      "source": "residential areas, which require 55 tons, 75 tons, and 50 tons of coal per month",
+      "forall": "",
+      "expr": "sum(x[i, '3'] for i in Mines) >= demand['3']"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(distance[i, j] * x[i, j] for i in Mines for j in Areas)",
+     "label": "Total ton-kilometers of transportation"
+    },
+    "views": [
+     {
+      "title": "Coal Transportation Plan",
+      "variable": "x",
+      "rows": "Mines",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.78,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.78,
+     "tokens_in": 360,
+     "tokens_out": 34,
+     "usd": 0.000193,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.78,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.78,
+     "tokens_in": 4001,
+     "tokens_out": 1017,
+     "usd": 0.003743,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.81,
+     "ok": true,
+     "status": "optimal",
+     "variables": 6,
+     "constraints": 5,
+     "notes": []
+    }
+   ],
+   "seconds": 2.83,
+   "usd": 0.003936,
+   "tokens": 5412,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_20",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 57,
+   "final_model": {
+    "title": "Product Production and Byproduct Optimization",
+    "sets": [
+     {
+      "name": "Products",
+      "elements": [
+       "A",
+       "B"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "Processes",
+      "elements": [
+       "front",
+       "back"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "hours_required",
+      "index": [
+       "Products",
+       "Processes"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A",
+         "front"
+        ],
+        "value": 2.0
+       },
+       {
+        "key": [
+         "A",
+         "back"
+        ],
+        "value": 3.0
+       },
+       {
+        "key": [
+         "B",
+         "front"
+        ],
+        "value": 3.0
+       },
+       {
+        "key": [
+         "B",
+         "back"
+        ],
+        "value": 4.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "process_capacity",
+      "index": [
+       "Processes"
+      ],
+      "entries": [
+       {
+        "key": [
+         "front"
+        ],
+        "value": 16.0
+       },
+       {
+        "key": [
+         "back"
+        ],
+        "value": 24.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "profit",
+      "index": [
+       "Products"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 4.0
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 10.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "prod",
+      "index": [
+       "Products"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Units of product produced"
+     },
+     {
+      "name": "sell_C",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": 5.0,
+      "meaning": "Units of byproduct C sold"
+     },
+     {
+      "name": "disposed_C",
+      "index": [],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Units of byproduct C disposed of"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Front process hours limit",
+      "kind": "rule",
+      "source": "There are 16 hours available for the front process",
+      "forall": "",
+      "expr": "sum(hours_required[p, 'front'] * prod[p] for p in Products) <= process_capacity['front']"
+     },
+     {
+      "label": "Back process hours limit",
+      "kind": "rule",
+      "source": "24 hours available for the back process",
+      "forall": "",
+      "expr": "sum(hours_required[p, 'back'] * prod[p] for p in Products) <= process_capacity['back']"
+     },
+     {
+      "label": "Byproduct generation and disposal balance",
+      "kind": "structure",
+      "source": "For each unit of product B produced, two units of byproduct C are generated, which do not require any additional cost. Up to 5 units of byproduct C can be sold, while the remaining units must be disposed of",
+      "forall": "",
+      "expr": "2 * prod['B'] == sell_C + disposed_C"
+     }
+    ],
+    "objective": {
+     "sense": "maximize",
+     "expr": "profit['A'] * prod['A'] + profit['B'] * prod['B'] + 3 * sell_C - 2 * disposed_C",
+     "label": "Total profit ($)"
+    },
+    "views": [
+     {
+      "title": "Production and Byproduct Plan",
+      "variable": "prod",
+      "rows": "Products",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.7,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.7,
+     "tokens_in": 310,
+     "tokens_out": 34,
+     "usd": 0.000178,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.67,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.67,
+     "tokens_in": 4066,
+     "tokens_out": 1005,
+     "usd": 0.003732,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.7,
+     "ok": true,
+     "status": "optimal",
+     "variables": 4,
+     "constraints": 3,
+     "notes": []
+    }
+   ],
+   "seconds": 2.73,
+   "usd": 0.00391,
+   "tokens": 5415,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_22",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 14,
+   "final_model": {
+    "title": "Task Assignment Problem",
+    "sets": [
+     {
+      "name": "Workers",
+      "elements": [
+       "I",
+       "II",
+       "III",
+       "IV",
+       "V"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "Tasks",
+      "elements": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "time",
+      "index": [
+       "Workers",
+       "Tasks"
+      ],
+      "entries": [
+       {
+        "key": [
+         "I",
+         "A"
+        ],
+        "value": 9.0
+       },
+       {
+        "key": [
+         "I",
+         "B"
+        ],
+        "value": 4.0
+       },
+       {
+        "key": [
+         "I",
+         "C"
+        ],
+        "value": 3.0
+       },
+       {
+        "key": [
+         "I",
+         "D"
+        ],
+        "value": 7.0
+       },
+       {
+        "key": [
+         "II",
+         "A"
+        ],
+        "value": 4.0
+       },
+       {
+        "key": [
+         "II",
+         "B"
+        ],
+        "value": 6.0
+       },
+       {
+        "key": [
+         "II",
+         "C"
+        ],
+        "value": 5.0
+       },
+       {
+        "key": [
+         "II",
+         "D"
+        ],
+        "value": 6.0
+       },
+       {
+        "key": [
+         "III",
+         "A"
+        ],
+        "value": 5.0
+       },
+       {
+        "key": [
+         "III",
+         "B"
+        ],
+        "value": 4.0
+       },
+       {
+        "key": [
+         "III",
+         "C"
+        ],
+        "value": 7.0
+       },
+       {
+        "key": [
+         "III",
+         "D"
+        ],
+        "value": 5.0
+       },
+       {
+        "key": [
+         "IV",
+         "A"
+        ],
+        "value": 7.0
+       },
+       {
+        "key": [
+         "IV",
+         "B"
+        ],
+        "value": 5.0
+       },
+       {
+        "key": [
+         "IV",
+         "C"
+        ],
+        "value": 2.0
+       },
+       {
+        "key": [
+         "IV",
+         "D"
+        ],
+        "value": 3.0
+       },
+       {
+        "key": [
+         "V",
+         "A"
+        ],
+        "value": 10.0
+       },
+       {
+        "key": [
+         "V",
+         "B"
+        ],
+        "value": 6.0
+       },
+       {
+        "key": [
+         "V",
+         "C"
+        ],
+        "value": 7.0
+       },
+       {
+        "key": [
+         "V",
+         "D"
+        ],
+        "value": 4.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "Workers",
+       "Tasks"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if worker is assigned to task, 0 otherwise"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Each task is assigned to exactly one worker",
+      "kind": "rule",
+      "source": "4 out of 5 workers to each complete one of the four tasks",
+      "forall": "for t in Tasks",
+      "expr": "sum(x[w, t] for w in Workers) == 1"
+     },
+     {
+      "label": "Each worker does at most one task",
+      "kind": "rule",
+      "source": "determine 4 out of 5 workers to each complete one of the four tasks",
+      "forall": "for w in Workers",
+      "expr": "sum(x[w, t] for t in Tasks) <= 1"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(time[w, t] * x[w, t] for w in Workers for t in Tasks)",
+     "label": "Total working hours"
+    },
+    "views": [
+     {
+      "title": "Task Assignment",
+      "variable": "x",
+      "rows": "Workers",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.81,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.81,
+     "tokens_in": 434,
+     "tokens_out": 27,
+     "usd": 0.000198,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.97,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.97,
+     "tokens_in": 4090,
+     "tokens_out": 887,
+     "usd": 0.003445,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 3.0,
+     "ok": true,
+     "status": "optimal",
+     "variables": 20,
+     "constraints": 9,
+     "notes": []
+    }
+   ],
+   "seconds": 3.03,
+   "usd": 0.003642,
+   "tokens": 5438,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_23",
+   "passed": false,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": null,
+   "failure": "got optimal None, want optimal 1000.0",
+   "final_model": {
+    "title": "Transportation and Pollution Optimization",
+    "sets": [
+     {
+      "name": "V",
+      "elements": [
+       "Trucks",
+       "Vans",
+       "Motorcycles",
+       "ElectricVehicles"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "capacity",
+      "index": [
+       "V"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Trucks"
+        ],
+        "value": 100.0
+       },
+       {
+        "key": [
+         "Vans"
+        ],
+        "value": 80.0
+       },
+       {
+        "key": [
+         "Motorcycles"
+        ],
+        "value": 40.0
+       },
+       {
+        "key": [
+         "ElectricVehicles"
+        ],
+        "value": 60.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "pollution",
+      "index": [
+       "V"
+      ],
+      "entries": [
+       {
+        "key": [
+         "Trucks"
+        ],
+        "value": 100.0
+       },
+       {
+        "key": [
+         "Vans"
+        ],
+        "value": 50.0
+       },
+       {
+        "key": [
+         "Motorcycles"
+        ],
+        "value": 10.0
+       },
+       {
+        "key": [
+         "ElectricVehicles"
+        ],
+        "value": 0.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "trips",
+      "index": [
+       "V"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Number of trips made by transportation option v"
+     },
+     {
+      "name": "use_van",
+      "index": [],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if vans are used, 0 otherwise"
+     },
+     {
+      "name": "use_ev",
+      "index": [],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if electric vehicles are used, 0 otherwise"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Total products transported must be at least 1800",
+      "kind": "rule",
+      "source": "The company needs to ensure that the total quantity of products transported is at least 1800 units.",
+      "forall": "",
+      "expr": "sum(capacity[v] * trips[v] for v in V) >= 1800"
+     },
+     {
+      "label": "Total pollution must not exceed 2000 units",
+      "kind": "rule",
+      "source": "The total pollution generated by all trips must not exceed 2000 units.",
+      "forall": "",
+      "expr": "sum(pollution[v] * trips[v] for v in V) <= 2000"
+     },
+     {
+      "label": "Trucks must be used at least 10 times",
+      "kind": "rule",
+      "source": "Trucks must be used at least 10 times.",
+      "forall": "",
+      "expr": "trips['Trucks'] >= 10"
+     },
+     {
+      "label": "Choose at most one of vans or electric vehicles",
+      "kind": "rule",
+      "source": "Due to the high energy consumption of vans and electric vehicles, the company wants to choose only one of these two transportation options.",
+      "forall": "",
+      "expr": "use_van + use_ev <= 1"
+     },
+     {
+      "label": "Link vans trips to use_van",
+      "kind": "structure",
+      "source": "",
+      "forall": "",
+      "expr": "trips['Vans'] <= 1000 * use_van"
+     },
+     {
+      "label": "Link electric vehicles trips to use_ev",
+      "kind": "structure",
+      "source": "",
+      "forall": "",
+      "expr": "trips['ElectricVehicles'] <= 1000 * use_ev"
+     }
+    ],
+    "objective": {
+     "sense": "none",
+     "expr": "0",
+     "label": "Find a feasible transportation plan"
+    },
+    "views": [
+     {
+      "title": "Transportation Plan",
+      "variable": "trips",
+      "rows": "V",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.73,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.73,
+     "tokens_in": 418,
+     "tokens_out": 29,
+     "usd": 0.000198,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.75,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.75,
+     "tokens_in": 4059,
+     "tokens_out": 1036,
+     "usd": 0.003808,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.78,
+     "ok": true,
+     "status": "optimal",
+     "variables": 6,
+     "constraints": 6,
+     "notes": []
+    }
+   ],
+   "seconds": 2.81,
+   "usd": 0.004006,
+   "tokens": 5542,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_25",
+   "passed": false,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 10755,
+   "failure": "got optimal 10755, want optimal 8505.0",
+   "final_model": {
+    "title": "Quarterly Production and Inventory Plan",
+    "sets": [
+     {
+      "name": "P",
+      "elements": [
+       "I",
+       "II",
+       "III"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "T",
+      "elements": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "demand",
+      "index": [
+       "P",
+       "T"
+      ],
+      "entries": [
+       {
+        "key": [
+         "I",
+         "1"
+        ],
+        "value": 1500.0
+       },
+       {
+        "key": [
+         "I",
+         "2"
+        ],
+        "value": 1000.0
+       },
+       {
+        "key": [
+         "I",
+         "3"
+        ],
+        "value": 2000.0
+       },
+       {
+        "key": [
+         "I",
+         "4"
+        ],
+        "value": 1200.0
+       },
+       {
+        "key": [
+         "II",
+         "1"
+        ],
+        "value": 1500.0
+       },
+       {
+        "key": [
+         "II",
+         "2"
+        ],
+        "value": 1500.0
+       },
+       {
+        "key": [
+         "II",
+         "3"
+        ],
+        "value": 1200.0
+       },
+       {
+        "key": [
+         "II",
+         "4"
+        ],
+        "value": 1500.0
+       },
+       {
+        "key": [
+         "III",
+         "1"
+        ],
+        "value": 1000.0
+       },
+       {
+        "key": [
+         "III",
+         "2"
+        ],
+        "value": 2000.0
+       },
+       {
+        "key": [
+         "III",
+         "3"
+        ],
+        "value": 1500.0
+       },
+       {
+        "key": [
+         "III",
+         "4"
+        ],
+        "value": 2500.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "hours",
+      "index": [
+       "P"
+      ],
+      "entries": [
+       {
+        "key": [
+         "I"
+        ],
+        "value": 2.0
+       },
+       {
+        "key": [
+         "II"
+        ],
+        "value": 4.0
+       },
+       {
+        "key": [
+         "III"
+        ],
+        "value": 3.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "comp_cost",
+      "index": [
+       "P"
+      ],
+      "entries": [
+       {
+        "key": [
+         "I"
+        ],
+        "value": 20.0
+       },
+       {
+        "key": [
+         "II"
+        ],
+        "value": 20.0
+       },
+       {
+        "key": [
+         "III"
+        ],
+        "value": 10.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "prod",
+      "index": [
+       "P",
+       "T"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Units of product p produced in quarter t"
+     },
+     {
+      "name": "inv",
+      "index": [
+       "P",
+       "T"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Units of product p in inventory at the end of quarter t"
+     },
+     {
+      "name": "short",
+      "index": [
+       "P",
+       "T"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Units of product p delayed/short in quarter t"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Production hours limit per quarter",
+      "kind": "rule",
+      "source": "It is known that the company has 15,000 hours of production time per quarter, and it takes 2 hours, 4 hours, and 3 hours to produce one unit of products I, II, and III, respectively.",
+      "forall": "for t in T",
+      "expr": "sum(hours[p] * prod[p,t] for p in P) <= 15000"
+     },
+     {
+      "label": "Product I cannot be produced in quarter 2",
+      "kind": "rule",
+      "source": "Due to the replacement of production equipment, product I cannot be produced in the second quarter.",
+      "forall": "",
+      "expr": "prod['I','2'] == 0"
+     },
+     {
+      "label": "Inventory and shortage balance for first quarter",
+      "kind": "structure",
+      "source": "At the beginning of the first quarter, there is no inventory",
+      "forall": "for p in P",
+      "expr": "inv[p,'1'] - short[p,'1'] == prod[p,'1'] - demand[p,'1']"
+     },
+     {
+      "label": "Inventory and shortage balance for subsequent quarters",
+      "kind": "structure",
+      "source": "At the beginning of the first quarter, there is no inventory",
+      "forall": "for p in P for i in range(1, len(T))",
+      "expr": "inv[p,T[i]] - short[p,T[i]] == inv[p,T[i-1]] - short[p,T[i-1]] + prod[p,T[i]] - demand[p,T[i]]"
+     },
+     {
+      "label": "Ending inventory requirement at fourth quarter",
+      "kind": "rule",
+      "source": "it is required to have 150 units of each product in inventory at the end of the fourth quarter.",
+      "forall": "for p in P",
+      "expr": "inv[p,'4'] == 150"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(comp_cost[p] * short[p,t] + 5 * inv[p,t] for p in P for t in T)",
+     "label": "Total compensation and storage fee ($)"
+    },
+    "views": [
+     {
+      "title": "Production Quantities",
+      "variable": "prod",
+      "rows": "P",
+      "columns": ""
+     },
+     {
+      "title": "Inventory Levels",
+      "variable": "inv",
+      "rows": "P",
+      "columns": ""
+     },
+     {
+      "title": "Shortages",
+      "variable": "short",
+      "rows": "P",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.66,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.66,
+     "tokens_in": 441,
+     "tokens_out": 28,
+     "usd": 0.000202,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 3.81,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.81,
+     "tokens_in": 4245,
+     "tokens_out": 1506,
+     "usd": 0.005038,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 3.88,
+     "ok": true,
+     "status": "optimal",
+     "variables": 36,
+     "constraints": 20,
+     "notes": []
+    }
+   ],
+   "seconds": 3.91,
+   "usd": 0.005241,
+   "tokens": 6220,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_26",
+   "passed": false,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 0.032436,
+   "failure": "got optimal 0.032436, want optimal 32.436",
+   "final_model": {
+    "title": "Animal Feed Cost Minimization",
+    "sets": [
+     {
+      "name": "F",
+      "elements": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "N",
+      "elements": [
+       "protein",
+       "minerals",
+       "vitamins"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "nutrient_content",
+      "index": [
+       "F",
+       "N"
+      ],
+      "entries": [
+       {
+        "key": [
+         "1",
+         "protein"
+        ],
+        "value": 3.0
+       },
+       {
+        "key": [
+         "1",
+         "minerals"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "1",
+         "vitamins"
+        ],
+        "value": 0.5
+       },
+       {
+        "key": [
+         "2",
+         "protein"
+        ],
+        "value": 2.0
+       },
+       {
+        "key": [
+         "2",
+         "minerals"
+        ],
+        "value": 0.5
+       },
+       {
+        "key": [
+         "2",
+         "vitamins"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "3",
+         "protein"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "3",
+         "minerals"
+        ],
+        "value": 0.2
+       },
+       {
+        "key": [
+         "3",
+         "vitamins"
+        ],
+        "value": 0.2
+       },
+       {
+        "key": [
+         "4",
+         "protein"
+        ],
+        "value": 6.0
+       },
+       {
+        "key": [
+         "4",
+         "minerals"
+        ],
+        "value": 2.0
+       },
+       {
+        "key": [
+         "4",
+         "vitamins"
+        ],
+        "value": 2.0
+       },
+       {
+        "key": [
+         "5",
+         "protein"
+        ],
+        "value": 18.0
+       },
+       {
+        "key": [
+         "5",
+         "minerals"
+        ],
+        "value": 0.5
+       },
+       {
+        "key": [
+         "5",
+         "vitamins"
+        ],
+        "value": 0.8
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "price",
+      "index": [
+       "F"
+      ],
+      "entries": [
+       {
+        "key": [
+         "1"
+        ],
+        "value": 0.2
+       },
+       {
+        "key": [
+         "2"
+        ],
+        "value": 0.7
+       },
+       {
+        "key": [
+         "3"
+        ],
+        "value": 0.4
+       },
+       {
+        "key": [
+         "4"
+        ],
+        "value": 0.3
+       },
+       {
+        "key": [
+         "5"
+        ],
+        "value": 0.8
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "min_need",
+      "index": [
+       "N"
+      ],
+      "entries": [
+       {
+        "key": [
+         "protein"
+        ],
+        "value": 700.0
+       },
+       {
+        "key": [
+         "minerals"
+        ],
+        "value": 30.0
+       },
+       {
+        "key": [
+         "vitamins"
+        ],
+        "value": 100.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "amount",
+      "index": [
+       "F"
+      ],
+      "type": "continuous",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Amount of feed f purchased in kg"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Protein requirement",
+      "kind": "rule",
+      "source": "animal needs at least 700 g of protein",
+      "forall": "",
+      "expr": "sum(nutrient_content[f, 'protein'] * amount[f] * 1000 for f in F) >= min_need['protein']"
+     },
+     {
+      "label": "Minerals requirement",
+      "kind": "rule",
+      "source": "at least 30 g of minerals",
+      "forall": "",
+      "expr": "sum(nutrient_content[f, 'minerals'] * amount[f] * 1000 for f in F) >= min_need['minerals']"
+     },
+     {
+      "label": "Vitamins requirement",
+      "kind": "rule",
+      "source": "100 mg of vitamins per day",
+      "forall": "",
+      "expr": "sum(nutrient_content[f, 'vitamins'] * amount[f] * 1000 for f in F) >= min_need['vitamins']"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(price[f] * amount[f] for f in F)",
+     "label": "Total feed cost (yuan)"
+    },
+    "views": [
+     {
+      "title": "Feed amounts to purchase",
+      "variable": "amount",
+      "rows": "F",
+      "columns": ""
+     }
+    ],
+    "assumptions": [
+     "Feed prices given per kg are multiplied by the feed amount in kg to compute total cost, with nutrient contents specified per gram."
+    ],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.81,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.81,
+     "tokens_in": 326,
+     "tokens_out": 31,
+     "usd": 0.000175,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 3.05,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.05,
+     "tokens_in": 4338,
+     "tokens_out": 1130,
+     "usd": 0.004126,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 3.06,
+     "ok": true,
+     "status": "optimal",
+     "variables": 5,
+     "constraints": 3,
+     "notes": []
+    }
+   ],
+   "seconds": 3.09,
+   "usd": 0.004302,
+   "tokens": 5825,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_28",
+   "passed": false,
+   "failure": "formulator returned error: I couldn't build a model that passes my checks. Last problem: These variables count whole things but came out fractional: 'prod' (Total units produced of component c) is continuous and the preview giv",
+   "final_model": null,
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.75,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.75,
+     "tokens_in": 297,
+     "tokens_out": 28,
+     "usd": 0.000159,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 3.06,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.06,
+     "tokens_in": 4088,
+     "tokens_out": 1134,
+     "usd": 0.004061,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 3.11,
+     "ok": false,
+     "problem": "fractional",
+     "detail": "These variables count whole things but came out fractional: 'prod' (Total units produced of component c) is continuous and the preview gives prod[1] = 2924.14. Make them integer (or binary). Keep a variable continuous only if fractions truly make sense, and then say so in its meaning."
+    },
+    {
+     "agent": "formulator",
+     "t": 3.11,
+     "gave_up": true,
+     "last_problem": "These variables count whole things but came out fractional: 'prod' (Total units produced of component c) is continuous and the preview gives prod[1] = 2924.14. Make them integer (or binary). Keep a variable continuous only if fractions truly make sense, and then say so in its meaning."
+    }
+   ],
+   "seconds": 3.11,
+   "usd": 0.00422,
+   "tokens": 5547,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 1
+  },
+  {
+   "id": "industryor_33",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 240000,
+   "final_model": {
+    "title": "Yarra Valley Farm Crop Allocation",
+    "sets": [
+     {
+      "name": "F",
+      "elements": [
+       "apples",
+       "pears",
+       "oranges",
+       "lemons"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "profit",
+      "index": [
+       "F"
+      ],
+      "entries": [
+       {
+        "key": [
+         "apples"
+        ],
+        "value": 2000.0
+       },
+       {
+        "key": [
+         "pears"
+        ],
+        "value": 1800.0
+       },
+       {
+        "key": [
+         "oranges"
+        ],
+        "value": 2200.0
+       },
+       {
+        "key": [
+         "lemons"
+        ],
+        "value": 3000.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "total_land",
+      "index": [],
+      "entries": [],
+      "default": 120.0,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "acres",
+      "index": [
+       "F"
+      ],
+      "type": "continuous",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Acres of land used to grow fruit f"
+     },
+     {
+      "name": "grow",
+      "index": [
+       "F"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if fruit f is grown, 0 otherwise"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Total land limit",
+      "kind": "rule",
+      "source": "The total land area is 120 acres.",
+      "forall": "",
+      "expr": "sum(acres[f] for f in F) == total_land[]"
+     },
+     {
+      "label": "Apples at least twice pears",
+      "kind": "rule",
+      "source": "The land area for growing apples should be at least twice the land area for growing pears.",
+      "forall": "",
+      "expr": "acres['apples'] >= 2 * acres['pears']"
+     },
+     {
+      "label": "Apples at least three times lemons",
+      "kind": "rule",
+      "source": "The land area for growing apples should be at least three times the land area for growing lemons.",
+      "forall": "",
+      "expr": "acres['apples'] >= 3 * acres['lemons']"
+     },
+     {
+      "label": "Oranges twice lemons",
+      "kind": "rule",
+      "source": "The land area for growing oranges must be twice the land area for growing lemons.",
+      "forall": "",
+      "expr": "acres['oranges'] == 2 * acres['lemons']"
+     },
+     {
+      "label": "Limit fruit types to at most two",
+      "kind": "rule",
+      "source": "Vicky and David are not willing to grow more than two types of fruit.",
+      "forall": "",
+      "expr": "sum(grow[f] for f in F) <= 2"
+     },
+     {
+      "label": "Link acres to growing decision apples",
+      "kind": "structure",
+      "source": "",
+      "forall": "",
+      "expr": "acres['apples'] <= total_land[] * grow['apples']"
+     },
+     {
+      "label": "Link acres to growing decision pears",
+      "kind": "structure",
+      "source": "",
+      "forall": "",
+      "expr": "acres['pears'] <= total_land[] * grow['pears']"
+     },
+     {
+      "label": "Link acres to growing decision oranges",
+      "kind": "structure",
+      "source": "",
+      "forall": "",
+      "expr": "acres['oranges'] <= total_land[] * grow['oranges']"
+     },
+     {
+      "label": "Link acres to growing decision lemons",
+      "kind": "structure",
+      "source": "",
+      "forall": "",
+      "expr": "acres['lemons'] <= total_land[] * grow['lemons']"
+     }
+    ],
+    "objective": {
+     "sense": "maximize",
+     "expr": "sum(profit[f] * acres[f] for f in F)",
+     "label": "Total farm profit ($)"
+    },
+    "views": [
+     {
+      "title": "Crop Allocation Plan",
+      "variable": "acres",
+      "rows": "F",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.67,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.67,
+     "tokens_in": 352,
+     "tokens_out": 25,
+     "usd": 0.000168,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 3.25,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.25,
+     "tokens_in": 4066,
+     "tokens_out": 1148,
+     "usd": 0.00409,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 3.28,
+     "ok": true,
+     "status": "optimal",
+     "variables": 8,
+     "constraints": 9,
+     "notes": []
+    }
+   ],
+   "seconds": 3.31,
+   "usd": 0.004258,
+   "tokens": 5591,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_34",
+   "passed": false,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 940,
+   "failure": "got optimal 940, want optimal 15000.0",
+   "final_model": {
+    "title": "Restaurant Table Procurement",
+    "sets": [
+     {
+      "name": "Suppliers",
+      "elements": [
+       "A",
+       "B",
+       "C"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "cost",
+      "index": [
+       "Suppliers"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 120.0
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 110.0
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 100.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "tables_per_order",
+      "index": [
+       "Suppliers"
+      ],
+      "entries": [
+       {
+        "key": [
+         "A"
+        ],
+        "value": 20.0
+       },
+       {
+        "key": [
+         "B"
+        ],
+        "value": 15.0
+       },
+       {
+        "key": [
+         "C"
+        ],
+        "value": 15.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "orders",
+      "index": [
+       "Suppliers"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Number of orders placed with supplier s"
+     },
+     {
+      "name": "active",
+      "index": [
+       "Suppliers"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if any orders are placed with supplier s, 0 otherwise"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Minimum total tables",
+      "kind": "rule",
+      "source": "The restaurant needs to order at least 150 tables.",
+      "forall": "",
+      "expr": "sum(tables_per_order[s] * orders[s] for s in Suppliers) >= 150"
+     },
+     {
+      "label": "Maximum total tables",
+      "kind": "rule",
+      "source": "The restaurant needs to order a maximum of 600 tables.",
+      "forall": "",
+      "expr": "sum(tables_per_order[s] * orders[s] for s in Suppliers) <= 600"
+     },
+     {
+      "label": "Link orders A to active A",
+      "kind": "structure",
+      "source": "",
+      "forall": "",
+      "expr": "orders['A'] <= 1000 * active['A']"
+     },
+     {
+      "label": "Link orders B to active B",
+      "kind": "structure",
+      "source": "",
+      "forall": "",
+      "expr": "orders['B'] <= 1000 * active['B']"
+     },
+     {
+      "label": "Link orders C to active C",
+      "kind": "structure",
+      "source": "",
+      "forall": "",
+      "expr": "orders['C'] <= 1000 * active['C']"
+     },
+     {
+      "label": "Supplier A requires supplier B tables",
+      "kind": "rule",
+      "source": "If the restaurant decides to order tables from supplier A, it must also order at least 30 tables from supplier B.",
+      "forall": "",
+      "expr": "tables_per_order['B'] * orders['B'] >= 30 * active['A']"
+     },
+     {
+      "label": "Supplier B requires supplier C",
+      "kind": "rule",
+      "source": "Furthermore, if the restaurant decides to order tables from supplier B, it must also order tables from supplier C.",
+      "forall": "",
+      "expr": "active['C'] >= active['B']"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(cost[s] * orders[s] for s in Suppliers)",
+     "label": "Total order cost ($)"
+    },
+    "views": [
+     {
+      "title": "Order Summary",
+      "variable": "orders",
+      "rows": "",
+      "columns": "Suppliers"
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.73,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.73,
+     "tokens_in": 285,
+     "tokens_out": 25,
+     "usd": 0.000148,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.72,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.72,
+     "tokens_in": 4071,
+     "tokens_out": 1024,
+     "usd": 0.003781,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.77,
+     "ok": true,
+     "status": "optimal",
+     "variables": 6,
+     "constraints": 7,
+     "notes": [
+      "view 'Order Summary': axes repaired to rows=Suppliers, columns="
+     ]
+    }
+   ],
+   "seconds": 2.8,
+   "usd": 0.003929,
+   "tokens": 5405,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_35",
+   "passed": false,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 479830000,
+   "failure": "got optimal 479830000, want optimal 435431000.0",
+   "final_model": {
+    "title": "Carelland Economic Optimization",
+    "sets": [
+     {
+      "name": "C",
+      "elements": [
+       "steel",
+       "engines",
+       "electronics",
+       "plastics"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "price",
+      "index": [
+       "C"
+      ],
+      "entries": [
+       {
+        "key": [
+         "steel"
+        ],
+        "value": 500.0
+       },
+       {
+        "key": [
+         "engines"
+        ],
+        "value": 1500.0
+       },
+       {
+        "key": [
+         "electronics"
+        ],
+        "value": 300.0
+       },
+       {
+        "key": [
+         "plastics"
+        ],
+        "value": 1200.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "req_steel",
+      "index": [
+       "C"
+      ],
+      "entries": [
+       {
+        "key": [
+         "engines"
+        ],
+        "value": 0.8
+       },
+       {
+        "key": [
+         "electronics"
+        ],
+        "value": 0.01
+       },
+       {
+        "key": [
+         "plastics"
+        ],
+        "value": 0.2
+       }
+      ],
+      "default": 0.0,
+      "from_table": null
+     },
+     {
+      "name": "req_engines",
+      "index": [
+       "C"
+      ],
+      "entries": [
+       {
+        "key": [
+         "steel"
+        ],
+        "value": 0.02
+       },
+       {
+        "key": [
+         "electronics"
+        ],
+        "value": 0.01
+       },
+       {
+        "key": [
+         "plastics"
+        ],
+        "value": 0.03
+       }
+      ],
+      "default": 0.0,
+      "from_table": null
+     },
+     {
+      "name": "req_electronics",
+      "index": [
+       "C"
+      ],
+      "entries": [
+       {
+        "key": [
+         "engines"
+        ],
+        "value": 0.15
+       },
+       {
+        "key": [
+         "plastics"
+        ],
+        "value": 0.05
+       }
+      ],
+      "default": 0.0,
+      "from_table": null
+     },
+     {
+      "name": "req_plastics",
+      "index": [
+       "C"
+      ],
+      "entries": [
+       {
+        "key": [
+         "steel"
+        ],
+        "value": 0.01
+       },
+       {
+        "key": [
+         "engines"
+        ],
+        "value": 0.11
+       },
+       {
+        "key": [
+         "electronics"
+        ],
+        "value": 0.05
+       }
+      ],
+      "default": 0.0,
+      "from_table": null
+     },
+     {
+      "name": "req_imports",
+      "index": [
+       "C"
+      ],
+      "entries": [
+       {
+        "key": [
+         "steel"
+        ],
+        "value": 250.0
+       },
+       {
+        "key": [
+         "engines"
+        ],
+        "value": 300.0
+       },
+       {
+        "key": [
+         "electronics"
+        ],
+        "value": 50.0
+       },
+       {
+        "key": [
+         "plastics"
+        ],
+        "value": 300.0
+       }
+      ],
+      "default": 0.0,
+      "from_table": null
+     },
+     {
+      "name": "req_labor",
+      "index": [
+       "C"
+      ],
+      "entries": [
+       {
+        "key": [
+         "steel"
+        ],
+        "value": 0.5
+       },
+       {
+        "key": [
+         "engines"
+        ],
+        "value": 1.0
+       },
+       {
+        "key": [
+         "electronics"
+        ],
+        "value": 0.5
+       },
+       {
+        "key": [
+         "plastics"
+        ],
+        "value": 2.0
+       }
+      ],
+      "default": 0.0,
+      "from_table": null
+     },
+     {
+      "name": "max_prod",
+      "index": [
+       "C"
+      ],
+      "entries": [
+       {
+        "key": [
+         "engines"
+        ],
+        "value": 650000.0
+       },
+       {
+        "key": [
+         "plastics"
+        ],
+        "value": 60000.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "C"
+      ],
+      "type": "continuous",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Total production of commodity c"
+     },
+     {
+      "name": "net_export",
+      "index": [
+       "C"
+      ],
+      "type": "continuous",
+      "lower": null,
+      "upper": null,
+      "meaning": "Net export of commodity c (production minus internal consumption)"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Net export definition for each commodity",
+      "kind": "structure",
+      "source": "",
+      "forall": "for c in C",
+      "expr": "net_export[c] == x[c] - sum(req_steel[c2] * x[c2] if c == 'steel' else (req_engines[c2] * x[c2] if c == 'engines' else (req_electronics[c2] * x[c2] if c == 'electronics' else req_plastics[c2] * x[c2])) for c2 in C)"
+     },
+     {
+      "label": "Engine production limit",
+      "kind": "rule",
+      "source": "The production limit for engines is 650,000 units",
+      "forall": "",
+      "expr": "x['engines'] <= max_prod['engines']"
+     },
+     {
+      "label": "Plastics production limit",
+      "kind": "rule",
+      "source": "the production limit for plastics is 60,000 units",
+      "forall": "",
+      "expr": "x['plastics'] <= max_prod['plastics']"
+     },
+     {
+      "label": "Total available labor force",
+      "kind": "rule",
+      "source": "The total available labor force per year is 830,000",
+      "forall": "",
+      "expr": "sum(req_labor[c] * x[c] for c in C) <= 830000"
+     }
+    ],
+    "objective": {
+     "sense": "maximize",
+     "expr": "sum(price[c] * net_export[c] for c in C) - sum(req_imports[c] * x[c] for c in C)",
+     "label": "Gross domestic product (Klunz)"
+    },
+    "views": [
+     {
+      "title": "Production and Net Exports",
+      "variable": "x",
+      "rows": "C",
+      "columns": ""
+     }
+    ],
+    "assumptions": [
+     "Person-months were converted to person-years by dividing by 12."
+    ],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.81,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.81,
+     "tokens_in": 582,
+     "tokens_out": 37,
+     "usd": 0.000267,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 3.98,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.98,
+     "tokens_in": 4223,
+     "tokens_out": 1533,
+     "usd": 0.005099,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 4.02,
+     "ok": true,
+     "status": "optimal",
+     "variables": 8,
+     "constraints": 7,
+     "notes": []
+    }
+   ],
+   "seconds": 4.05,
+   "usd": 0.005366,
+   "tokens": 6375,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_37",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 118400,
+   "final_model": {
+    "title": "Warehouse Rental Optimization",
+    "sets": [
+     {
+      "name": "M",
+      "elements": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "from_table": null
+     },
+     {
+      "name": "P",
+      "elements": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "demand",
+      "index": [
+       "M"
+      ],
+      "entries": [
+       {
+        "key": [
+         "1"
+        ],
+        "value": 1500.0
+       },
+       {
+        "key": [
+         "2"
+        ],
+        "value": 1000.0
+       },
+       {
+        "key": [
+         "3"
+        ],
+        "value": 2000.0
+       },
+       {
+        "key": [
+         "4"
+        ],
+        "value": 1200.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     },
+     {
+      "name": "cost",
+      "index": [
+       "P"
+      ],
+      "entries": [
+       {
+        "key": [
+         "1"
+        ],
+        "value": 28.0
+       },
+       {
+        "key": [
+         "2"
+        ],
+        "value": 45.0
+       },
+       {
+        "key": [
+         "3"
+        ],
+        "value": 60.0
+       },
+       {
+        "key": [
+         "4"
+        ],
+        "value": 73.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "M",
+       "P"
+      ],
+      "type": "continuous",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Warehouse area rented at the beginning of month m for period p (in m^2)"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Warehouse area requirement is met for each month",
+      "kind": "rule",
+      "source": "The required warehouse area for each month is listed in Table 1-14.",
+      "forall": "for m in M",
+      "expr": "sum(x[i, p] for i in M for p in P if int(i) <= int(m) and int(i) + int(p) - 1 >= int(m)) >= demand[m]"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(cost[p] * x[m, p] for m in M for p in P)",
+     "label": "Total warehouse rental cost ($)"
+    },
+    "views": [
+     {
+      "title": "Rental Contracts",
+      "variable": "x",
+      "rows": "M",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.66,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.66,
+     "tokens_in": 343,
+     "tokens_out": 24,
+     "usd": 0.000163,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.05,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.05,
+     "tokens_in": 4204,
+     "tokens_out": 665,
+     "usd": 0.002924,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.11,
+     "ok": true,
+     "status": "optimal",
+     "variables": 16,
+     "constraints": 4,
+     "notes": []
+    }
+   ],
+   "seconds": 2.12,
+   "usd": 0.003087,
+   "tokens": 5236,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_38",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 85,
+   "final_model": {
+    "title": "Traveling Salesman Problem",
+    "sets": [
+     {
+      "name": "C",
+      "elements": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "dist",
+      "index": [
+       "C",
+       "C"
+      ],
+      "entries": [
+       {
+        "key": [
+         "1",
+         "1"
+        ],
+        "value": 0.0
+       },
+       {
+        "key": [
+         "1",
+         "2"
+        ],
+        "value": 10.0
+       },
+       {
+        "key": [
+         "1",
+         "3"
+        ],
+        "value": 15.0
+       },
+       {
+        "key": [
+         "1",
+         "4"
+        ],
+        "value": 20.0
+       },
+       {
+        "key": [
+         "1",
+         "5"
+        ],
+        "value": 25.0
+       },
+       {
+        "key": [
+         "2",
+         "1"
+        ],
+        "value": 10.0
+       },
+       {
+        "key": [
+         "2",
+         "2"
+        ],
+        "value": 0.0
+       },
+       {
+        "key": [
+         "2",
+         "3"
+        ],
+        "value": 35.0
+       },
+       {
+        "key": [
+         "2",
+         "4"
+        ],
+        "value": 25.0
+       },
+       {
+        "key": [
+         "2",
+         "5"
+        ],
+        "value": 30.0
+       },
+       {
+        "key": [
+         "3",
+         "1"
+        ],
+        "value": 15.0
+       },
+       {
+        "key": [
+         "3",
+         "2"
+        ],
+        "value": 35.0
+       },
+       {
+        "key": [
+         "3",
+         "3"
+        ],
+        "value": 0.0
+       },
+       {
+        "key": [
+         "3",
+         "4"
+        ],
+        "value": 30.0
+       },
+       {
+        "key": [
+         "3",
+         "5"
+        ],
+        "value": 20.0
+       },
+       {
+        "key": [
+         "4",
+         "1"
+        ],
+        "value": 20.0
+       },
+       {
+        "key": [
+         "4",
+         "2"
+        ],
+        "value": 25.0
+       },
+       {
+        "key": [
+         "4",
+         "3"
+        ],
+        "value": 30.0
+       },
+       {
+        "key": [
+         "4",
+         "4"
+        ],
+        "value": 0.0
+       },
+       {
+        "key": [
+         "4",
+         "5"
+        ],
+        "value": 15.0
+       },
+       {
+        "key": [
+         "5",
+         "1"
+        ],
+        "value": 25.0
+       },
+       {
+        "key": [
+         "5",
+         "2"
+        ],
+        "value": 30.0
+       },
+       {
+        "key": [
+         "5",
+         "3"
+        ],
+        "value": 20.0
+       },
+       {
+        "key": [
+         "5",
+         "4"
+        ],
+        "value": 15.0
+       },
+       {
+        "key": [
+         "5",
+         "5"
+        ],
+        "value": 0.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "C",
+       "C"
+      ],
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0,
+      "meaning": "1 if the route goes directly from city i to city j"
+     },
+     {
+      "name": "u",
+      "index": [
+       "C"
+      ],
+      "type": "continuous",
+      "lower": 1.0,
+      "upper": 5.0,
+      "meaning": "Subtour elimination variable for city i"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Leave each city exactly once",
+      "kind": "rule",
+      "source": "It is required to visit each city exactly once and then return to the original starting city.",
+      "forall": "for i in C",
+      "expr": "sum(x[i,j] for j in C if i != j) == 1"
+     },
+     {
+      "label": "Enter each city exactly once",
+      "kind": "rule",
+      "source": "It is required to visit each city exactly once and then return to the original starting city.",
+      "forall": "for j in C",
+      "expr": "sum(x[i,j] for i in C if i != j) == 1"
+     },
+     {
+      "label": "Subtour elimination constraint",
+      "kind": "structure",
+      "source": "",
+      "forall": "for i in C for j in C if i != j and i != '1' and j != '1'",
+      "expr": "u[i] - u[j] + len(C) * x[i,j] <= len(C) - 1"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(dist[i,j] * x[i,j] for i in C for j in C)",
+     "label": "Total travel distance"
+    },
+    "views": [
+     {
+      "title": "Route Matrix",
+      "variable": "x",
+      "rows": "C",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.76,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.76,
+     "tokens_in": 493,
+     "tokens_out": 33,
+     "usd": 0.00023,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 3.08,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 3.08,
+     "tokens_in": 4134,
+     "tokens_out": 1148,
+     "usd": 0.00411,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 3.14,
+     "ok": true,
+     "status": "optimal",
+     "variables": 30,
+     "constraints": 22,
+     "notes": []
+    }
+   ],
+   "seconds": 3.17,
+   "usd": 0.004341,
+   "tokens": 5808,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_39",
+   "passed": true,
+   "critic": "skipped",
+   "status": "optimal",
+   "objective": 150,
+   "final_model": {
+    "title": "Bus Route Crew Scheduling",
+    "sets": [
+     {
+      "name": "S",
+      "elements": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "from_table": null
+     }
+    ],
+    "params": [
+     {
+      "name": "need",
+      "index": [
+       "S"
+      ],
+      "entries": [
+       {
+        "key": [
+         "1"
+        ],
+        "value": 60.0
+       },
+       {
+        "key": [
+         "2"
+        ],
+        "value": 70.0
+       },
+       {
+        "key": [
+         "3"
+        ],
+        "value": 60.0
+       },
+       {
+        "key": [
+         "4"
+        ],
+        "value": 50.0
+       },
+       {
+        "key": [
+         "5"
+        ],
+        "value": 20.0
+       },
+       {
+        "key": [
+         "6"
+        ],
+        "value": 30.0
+       }
+      ],
+      "default": null,
+      "from_table": null
+     }
+    ],
+    "variables": [
+     {
+      "name": "x",
+      "index": [
+       "S"
+      ],
+      "type": "integer",
+      "lower": 0.0,
+      "upper": null,
+      "meaning": "Number of staff starting their 8-hour shift at period s"
+     }
+    ],
+    "constraints": [
+     {
+      "label": "Staffing requirement for period 1",
+      "kind": "rule",
+      "source": "the number of drivers and crew members required during each time period is given in Table 1-2",
+      "forall": "",
+      "expr": "x['1'] + x['6'] >= need['1']"
+     },
+     {
+      "label": "Staffing requirement for period 2",
+      "kind": "rule",
+      "source": "the number of drivers and crew members required during each time period is given in Table 1-2",
+      "forall": "",
+      "expr": "x['1'] + x['2'] >= need['2']"
+     },
+     {
+      "label": "Staffing requirement for period 3",
+      "kind": "rule",
+      "source": "the number of drivers and crew members required during each time period is given in Table 1-2",
+      "forall": "",
+      "expr": "x['2'] + x['3'] >= need['3']"
+     },
+     {
+      "label": "Staffing requirement for period 4",
+      "kind": "rule",
+      "source": "the number of drivers and crew members required during each time period is given in Table 1-2",
+      "forall": "",
+      "expr": "x['3'] + x['4'] >= need['4']"
+     },
+     {
+      "label": "Staffing requirement for period 5",
+      "kind": "rule",
+      "source": "the number of drivers and crew members required during each time period is given in Table 1-2",
+      "forall": "",
+      "expr": "x['4'] + x['5'] >= need['5']"
+     },
+     {
+      "label": "Staffing requirement for period 6",
+      "kind": "rule",
+      "source": "the number of drivers and crew members required during each time period is given in Table 1-2",
+      "forall": "",
+      "expr": "x['5'] + x['6'] >= need['6']"
+     }
+    ],
+    "objective": {
+     "sense": "minimize",
+     "expr": "sum(x[s] for s in S)",
+     "label": "Total staff required"
+    },
+    "views": [
+     {
+      "title": "Staff starting each shift",
+      "variable": "x",
+      "rows": "S",
+      "columns": ""
+     }
+    ],
+    "assumptions": [],
+    "unsupported": []
+   },
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.7,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.7,
+     "tokens_in": 457,
+     "tokens_out": 31,
+     "usd": 0.000215,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 2.62,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 2.62,
+     "tokens_in": 4149,
+     "tokens_out": 885,
+     "usd": 0.003457,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 2.66,
+     "ok": true,
+     "status": "optimal",
+     "variables": 6,
+     "constraints": 6,
+     "notes": []
+    }
+   ],
+   "seconds": 2.69,
+   "usd": 0.003672,
+   "tokens": 5522,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 0
+  },
+  {
+   "id": "industryor_40",
+   "passed": false,
+   "failure": "formulator returned error: I couldn't build a model that passes my checks. Last problem: These variables count whole things but came out fractional: 'x' (Units of product p produced) is continuous and the preview gives x['I'] =",
+   "final_model": null,
+   "trace": [
+    {
+     "agent": "router",
+     "t": 0.0,
+     "rung": 0,
+     "reason": "pinned by eval"
+    },
+    {
+     "agent": "topic_guard",
+     "t": 0.84,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 0.84,
+     "tokens_in": 394,
+     "tokens_out": 41,
+     "usd": 0.000221,
+     "note": "input guardrail",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "formulator",
+     "t": 5.81,
+     "model": "gemini-3.5-flash-lite",
+     "effort": "low",
+     "seconds": 5.81,
+     "tokens_in": 4339,
+     "tokens_out": 2206,
+     "usd": 0.006817,
+     "note": "attempt 1",
+     "reasoning_tokens": 0,
+     "thoughts": ""
+    },
+    {
+     "agent": "checks",
+     "t": 5.84,
+     "ok": false,
+     "problem": "fractional",
+     "detail": "These variables count whole things but came out fractional: 'x' (Units of product p produced) is continuous and the preview gives x['I'] = 1430.05; 'xA' (Units of product p processed on equipment a in procedure A) is continuous and the preview gives xA['A2', 'I'] = 230.049; 'xB' (Units of product p "
+    },
+    {
+     "agent": "formulator",
+     "t": 5.84,
+     "gave_up": true,
+     "last_problem": "These variables count whole things but came out fractional: 'x' (Units of product p produced) is continuous and the preview gives x['I'] = 1430.05; 'xA' (Units of product p processed on equipment a in procedure A) is continuous and the preview gives xA['A2', 'I'] = 230.049; 'xB' (Units of product p "
+    }
+   ],
+   "seconds": 5.84,
+   "usd": 0.007037,
+   "tokens": 6980,
+   "llm_calls": 2,
+   "formulator_attempts": 1,
+   "escalated": false,
+   "check_failures": 1
+  }
+ ]
+}

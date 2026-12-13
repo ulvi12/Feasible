@@ -27,6 +27,8 @@
   .wordmark { font-weight: 700; font-size: 19px; letter-spacing: -0.2px; }
   .plain { background: none; border: none; color: var(--soft); padding: 6px 8px; border-radius: 6px; }
   .plain:hover { color: var(--ink); background: var(--side); }
+  a.plain { text-decoration: none; display: inline-block; }
+  .head-links { display: flex; gap: 4px; align-items: center; }
 
   main { display: grid; grid-template-columns: var(--chat-w, 480px) 9px 1fr; height: calc(100% - 56px); }
   #splitter { cursor: col-resize; position: relative; background: var(--page); touch-action: none; }
@@ -306,7 +308,7 @@
 <body>
 <header>
   <span class="wordmark">Feasible</span>
-  <button class="plain" id="reset" type="button">New problem</button>
+  <span class="head-links"><a class="plain" href="/results">Eval results</a><button class="plain" id="reset" type="button">New problem</button></span>
 </header>
 <main>
   <section id="chat" aria-label="Conversation">
